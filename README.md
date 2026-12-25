@@ -1,2 +1,48 @@
-# Offset-Works
-Unified Wheel Studio, Body Lab and Wind Tunnel with direct GLB transfers.
+# OFFSET WORKS — Design to Track
+
+A static, local-first workspace for the three original Offset apps. The app files remain independent and are never merged into one JavaScript namespace. Open the root URL and use the three tabs.
+
+## Workflow
+
+1. **Wheels:** design a wheel. Select Front axle, Rear axle or Both axles in the workspace toolbar, then **Send to Body Lab**. The assembled wheel GLB is exported in meter scale and imported through Body Lab's native wheel-import path; the wheel's editable design stays in its original tab.
+2. **Body Lab:** load your car, verify front/rear alignment, generate the bodykit and set wheel fitment. Click **Send to Wind Tunnel**. This makes three binary GLBs (stock host, cut/modified host, and complete kit including enabled wheel assemblies) in the same calibrated meter frame, +Y up and +Z forward. It does not download a ZIP or recenter parts independently.
+3. **Wind Tunnel:** A contains the unmodified stock vehicle and B the modified host plus kit. Choose test conditions and run. Going back to Body Lab or Wheels preserves their state. Sending again replaces tunnel A/B but retains prior run-register history. This is a qualitative flow tool, not validated engineering CFD.
+
+All handoffs occur locally through transferable ArrayBuffers over same-origin postMessage. No server-side model upload or API key is needed. Each destination loads on first use and remains mounted. Hidden rendering loops pause while the tab is inactive. Saving editable project JSON and downloading individual GLBs/ZIPs are still available; browser refresh/close is not a project save.
+
+## Repository layout
+
+```
+index.html
+shared/
+  bridge.js
+  shell.js
+wheels/index.html
+body/index.html
+tunnel/index.html
+vercel.json
+```
+
+## Deploy on Vercel
+
+Create a new repository (suggested: `Offset-Works`), extract this archive to its root, and commit every file with the folders intact. Import that repo in Vercel. Use Other framework, no build/install step, root output directory, no environment variables. The included `vercel.json` sets the static configuration. The three sub-app paths also work independently, but the root URL is what enables direct transfers. Do not open the root HTML using file://; the bridge needs an HTTP(S) same-origin website.
+
+Local test: from the extracted folder run `python -m http.server 8000` and open `http://localhost:8000/`.
+
+## Source snapshots
+
+The apps were copied from the current `main` branch of the original public repositories and patched only for integration.
+
+- Wheel Studio: [3b43725](https://github.com/Wastetoken/Offset-Works-Wheel-Studio/commit/3b43725dcfed78219693cee524a3971927a14a15)
+- Body Lab V11: [d516a45](https://github.com/Wastetoken/Offset-Body-Lab/commit/d516a453d45f50838fda62210b0bc6e22693e76b)
+- Wind Tunnel V2: [706219a](https://github.com/Wastetoken/Offset-Wind-Tunnel/commit/706219aeb382fbb65e77f19aa665d81f8776ac29)
+
+## Browser integration check
+
+- Renamed editable wheel to Bridge QA and selected front axle.
+- Sent wheel; Body Lab showed Bridge-QA.glb selected in the front rim selector and Stock wheel in the rear.
+- Switched back to Wheel Studio, verified the name persisted, and returned to Body Lab, verified the imported rim persisted.
+- Sent Body Lab's BMW to Wind Tunnel; stock A and modified B plus kit loaded, rendered the assembled car, and switched A/B successfully.
+- Syntax checks passed for each app and the shared bridge.
+
+The test used the built-in BMW host and the browser desktop preview. This does not establish fit for every car, aerodynamic accuracy, or actual mobile GPU memory/performance. The Vercel deployment itself has not been executed.
