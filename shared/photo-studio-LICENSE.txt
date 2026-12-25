@@ -1,0 +1,4 @@
+FernDale Studio 03 (ferndale_studio_03), Poly Haven.
+https://polyhaven.com/a/ferndale_studio_03
+1K Radiance HDR, CC0 1.0 Universal. https://polyhaven.com/license
+Bundled locally for measured studio reflections; no runtime service.
