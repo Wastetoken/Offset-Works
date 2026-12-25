@@ -2,7 +2,7 @@
   'use strict';
   const NS='offset-works/v1', ORIGIN=location.origin, ids=['wheels','body','tunnel'];
   const names={wheels:'Wheel Studio',body:'Body Lab',tunnel:'Wind Tunnel'};
-  const frames=new Map(), ready=new Set();
+  const frames=new Map(), ready=new Set(), photoReady=new Set(), photoOpen=new Set();
   let current=null, operation=null;
   const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[data-app]')];
   const status=(message,level='')=>{$('status').textContent=message;$('status').dataset.level=level};
@@ -16,6 +16,7 @@
   }
   function refresh(){
     $('axle').classList.toggle('hidden',current!=='wheels');
+    const ph=$('photoMode');ph.disabled=!photoReady.has(current)||!ready.has(current);ph.setAttribute('aria-pressed',String(photoOpen.has(current)));ph.querySelector('span').textContent=photoOpen.has(current)?'Exit Photo Mode':'Photo Mode';
     $('send').classList.toggle('hidden',current==='tunnel');
     $('send').textContent=current==='wheels'?'Send to Body Lab →':'Send to Wind Tunnel →';
     $('send').disabled=!!operation||!ready.has(current)||ORIGIN==='null';
@@ -46,6 +47,8 @@
     if(e.origin!==ORIGIN||ORIGIN==='null'||e.data?.ns!==NS)return;
     const from=[...frames].find(([,f])=>e.source===f.contentWindow)?.[0];if(!from)return;
     const m=e.data;
+    if(m.type==='photo-ready'){photoReady.add(from);refresh();return;}
+    if(m.type==='photo-state'){if(m.active)photoOpen.add(from);else photoOpen.delete(from);refresh();return;}
     if(m.type==='ready'){ready.add(from);refresh();if(operation)deliver();else if(from===current)status(names[from]+' · ready','ok');return;}
     const o=operation;if(!o||m.id!==o.id)return;
     if(m.type==='failure'&&((o.stage==='export'&&from===o.from)||(o.stage==='import'&&from===o.to))){finish(m.error||'Handoff failed','error');return;}
@@ -59,7 +62,7 @@
     }
   });
   tabs.forEach(b=>{b.onclick=()=>show(b.dataset.app);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const i=ids.indexOf(b.dataset.app),j=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;show(ids[j]);tabs[j].focus();}}});
-  $('send').onclick=begin;addEventListener('hashchange',()=>show(ids.includes(location.hash.slice(1))?location.hash.slice(1):'wheels'));
+  $('photoMode').onclick=()=>{if(photoReady.has(current))post(current,{type:'photo-toggle'});};$('send').onclick=begin;addEventListener('hashchange',()=>show(ids.includes(location.hash.slice(1))?location.hash.slice(1):'wheels'));
   if(ORIGIN==='null'){status('Serve this folder over HTTP or Vercel to enable handoffs.','error');}
   show(ids.includes(location.hash.slice(1))?location.hash.slice(1):'wheels');
 })();
