@@ -214,10 +214,16 @@ async function open(){
  const sampleRT=makeRT(),accum=[makeRT(),makeRT()];let samples=0,accIndex=0;
  const accumScene=new T.Scene(),displayScene=new T.Scene();
  const mixMat=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{previous:{value:accum[0].texture},current:{value:sampleRT.texture},weight:{value:1}},vertexShader:'varying vec2 uvP;void main(){uvP=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 uvP;uniform sampler2D previous,current;uniform float weight;void main(){vec3 c=texture2D(current,uvP).rgb;vec3 p=texture2D(previous,uvP).rgb;gl_FragColor=vec4(weight>=.99999?c:mix(p,c,weight),1.);}'});
- const displayMat=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{image:{value:accum[0].texture}},vertexShader:'varying vec2 uvP;void main(){uvP=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 uvP;uniform sampler2D image;void main(){gl_FragColor=texture2D(image,uvP);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
- }`});
+ // Single explicit linear-HDR → tone-mapped sRGB transform, identical on screen and PNG target.
+ const displayMat=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{image:{value:accum[0].texture},exposure:{value:1},neutral:{value:0}},vertexShader:'varying vec2 uvP;void main(){uvP=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
+ varying vec2 uvP;uniform sampler2D image;uniform float exposure,neutral;
+ vec3 aces(vec3 c){c=mat3(vec3(.59719,.076,.0284),vec3(.35458,.90834,.13383),vec3(.04823,.01566,.83777))*(c*exposure/.6);
+ c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);
+ return clamp(mat3(vec3(1.60475,-.10208,-.00327),vec3(-.53108,1.10813,-.07276),vec3(-.07367,-.00605,1.07602))*c,0.,1.);}
+ vec3 neutralMap(vec3 c){c*=exposure;float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float peak=max(c.r,max(c.g,c.b));if(peak<.76)return c;float d=.24;float np=1.-d*d/(peak+d-.76);c*=np/peak;return mix(c,vec3(np),1.-1./(.15*(peak-np)+1.));}
+ void main(){vec3 c=max(texture2D(image,uvP).rgb,vec3(0.));c=neutral>.5?neutralMap(c):aces(c);c=clamp(c,0.,1.);c=mix(pow(c,vec3(1./2.4))*1.055-.055,c*12.92,vec3(lessThanEqual(c,vec3(.0031308))));gl_FragColor=vec4(c,1.);}
+ `});
+ function present(target=null){displayMat.uniforms.image.value=accum[accIndex].texture;displayMat.uniforms.exposure.value=r.toneMappingExposure;displayMat.uniforms.neutral.value=$('tone').value==='neutral'?1:0;r.setRenderTarget(target);r.render(displayScene,pc);}
  const qMix=new T.Mesh(quad.geometry,mixMat),qOut=new T.Mesh(quad.geometry,displayMat);accumScene.add(qMix);displayScene.add(qOut);
  function halton(n,b){let f=1,v=0;while(n>0){f/=b;v+=f*(n%b);n=Math.floor(n/b)}return v;}
  const sampleLimit=()=> $('quality').value==='ultra'?48:$('quality').value==='studio'?24:1;
@@ -290,12 +296,12 @@ $('context')?.addEventListener('change',e=>{roomMode=e.target.checked;lighting()
   camera.updateProjectionMatrix();
   post.uniforms.nearP.value=camera.near;post.uniforms.farP.value=camera.far;
  }
- function draw(reset=false,show=true){if(reset){samples=0;accIndex=0;}updateDepthRange();if(roomMode&&a.kind==='tunnel'){context.traverse(o=>{
+ function draw(reset=false,show=true,sizeOverride=null){if(reset){samples=0;accIndex=0;}updateDepthRange();if(roomMode&&a.kind==='tunnel'){context.traverse(o=>{
  if(o.name==='offset-photo-left')o.visible=camera.position.x>-2.07;
  if(o.name==='offset-photo-right')o.visible=camera.position.x<2.07;
  if(o.name==='offset-photo-roof')o.visible=camera.position.y<3.018;
  if(o.name==='offset-photo-upstream')o.visible=camera.position.z<8.779;
- });}const sz=r.getDrawingBufferSize(new T.Vector2());if(postOK&&samples===0)reflection(sz);if(!postOK){r.setRenderTarget(null);r.render(scene,camera);samples=1;return;}
+ });}const sz=sizeOverride||r.getDrawingBufferSize(new T.Vector2());if(postOK&&samples===0)reflection(sz);if(!postOK){r.setRenderTarget(null);r.render(scene,camera);samples=1;return;}
   if(rt.width!==sz.x||rt.height!==sz.y){rt.setSize(sz.x,sz.y);sampleRT.setSize(sz.x,sz.y);accum.forEach(x=>x.setSize(sz.x,sz.y));samples=0;accIndex=0;}
   const u=post.uniforms;u.res.value.copy(sz);u.focusM.value=+$('focus').value;u.lens.value=+$('focal').value;u.fnum.value=+$('aperture').value;u.dof.value=$('dof').checked?1:0;u.vignette.value=+$('vignette').value;
   u.ao.value=+$('ao').value;u.aoRadius.value=isWheel?Math.min(base*.025,Math.max(.002,+$('focus').value*.035)):base*.055;u.aspect.value=camera.aspect;u.tanHalf.value=Math.tan(camera.fov*Math.PI/360);u.grain.value=+$('grain').value;u.dofTaps.value=+$('dofquality').value;u.bloom.value=+$('bloom').value;u.sampleIndex.value=samples;
@@ -306,28 +312,29 @@ $('context')?.addEventListener('change',e=>{roomMode=e.target.checked;lighting()
   r.setRenderTarget(rt);r.render(scene,lc);
   r.setRenderTarget(sampleRT);r.render(pp,pc);
   const next=1-accIndex;mixMat.uniforms.previous.value=accum[accIndex].texture;mixMat.uniforms.weight.value=1/(samples+1);r.setRenderTarget(accum[next]);r.render(accumScene,pc);accIndex=next;samples++;
-  if(show){displayMat.uniforms.image.value=accum[accIndex].texture;r.setRenderTarget(null);r.render(displayScene,pc);}
+  if(show)present();
  }
- function loop(now){if(disposed)return;raf=requestAnimationFrame(loop);if(window.OffsetBridge?.active===false||capturing)return;controls.update();if(dirty&&now-lastDraw>16){dirty=false;lastDraw=now;draw(true);}else if(!dirty&&postOK&&samples<sampleLimit()&&now-lastDraw>80){lastDraw=now;draw();if(samples===sampleLimit()&&!$('status').querySelector('a'))$('status').textContent='Refined · '+samples+' samples · '+r.domElement.width+' × '+r.domElement.height+' preview';}}
+ function loop(now){if(disposed)return;raf=requestAnimationFrame(loop);if(window.OffsetBridge?.active===false||capturing)return;controls.update();if(dirty&&now-lastDraw>16){dirty=false;lastDraw=now;draw(true);}else if(!dirty&&postOK&&samples<sampleLimit()&&now-lastDraw>80){lastDraw=now;draw();if(samples===sampleLimit()&&!$('status').querySelector('a')&&!$('status').dataset.error)$('status').textContent='Refined · '+samples+' samples · '+r.domElement.width+' × '+r.domElement.height+' preview';}}
  $('capture').onclick=async()=>{if(disposed||capturing)return;const b=$('capture');
  // Freeze all shot inputs, including orbit damping, resize and async lighting changes.
- controls.enabled=false;controls.update();capturing=true;let frozen=[...ui.querySelectorAll('button,input,select,textarea')].map(e=>[e,e.disabled]);frozen.forEach(([e])=>e.disabled=true);$('status').textContent='Locking shot and refining full-resolution PNG…';
+ delete $('status').dataset.error;controls.enabled=false;controls.update();capturing=true;let frozen=[...ui.querySelectorAll('button,input,select,textarea')].map(e=>[e,e.disabled]);frozen.forEach(([e])=>e.disabled=true);$('status').textContent='Locking shot and refining full-resolution PNG…';
  const old=r.getSize(new T.Vector2()),dpr=r.getPixelRatio(),oldSamples=rt.samples,ratio=+$('aspect').value,cap=Math.min(+$('size').value,r.capabilities.maxTextureSize,Math.max(1024,r.capabilities.maxRenderbufferSize||4096));const w=Math.round(ratio>=1?cap:cap*ratio),h=Math.round(ratio>=1?cap/ratio:cap);
  try{if(hdrWanted)await loadHDR(T).catch(()=>{});await new Promise(resolve=>requestAnimationFrame(resolve));if(disposed)return;clearTimeout(envTimer);panelEnv();
-  if(rt.samples!==0){rt.dispose();rt.samples=0;}r.setPixelRatio(1);r.setSize(w,h,false);camera.aspect=w/h;updateProjection();r.shadowMap.needsUpdate=true;
+  if(rt.samples!==0){rt.dispose();rt.samples=0;}if(!postOK){r.setPixelRatio(1);r.setSize(w,h,false);}camera.aspect=w/h;updateProjection();r.shadowMap.needsUpdate=true;
   const count=postOK?(+$('dofquality').value||64):1;
-  for(let sample=0;sample<count;sample++){if(disposed)throw Error('Photo Mode closed');$('status').textContent='Refining '+(sample+1)+' / '+count+' · '+w+' × '+h;draw(sample===0,sample+1===count||sample===0);if(sample+1<count)await new Promise(resolve=>requestAnimationFrame(resolve));}
-  // Read back the resolved framebuffer before yielding or resizing the renderer.
-  // Browser canvas snapshots may return transparent pixels after a context reset.
+  for(let sample=0;sample<count;sample++){if(disposed)throw Error('Photo Mode closed');$('status').textContent='Refining '+(sample+1)+' / '+count+' · '+w+' × '+h;draw(sample===0,!postOK,new T.Vector2(w,h));if(sample+1<count)await new Promise(resolve=>requestAnimationFrame(resolve));}
+  // Render the color-managed final image into a dedicated RGBA8 target. Capture never
+  // depends on a window's composited drawing buffer or browser canvas snapshot.
   const gl=r.getContext();if(gl.isContextLost())throw Error('GPU context lost during capture. Try 1600 px or lower AA.');
-  r.setRenderTarget(null);const actualW=gl.drawingBufferWidth,actualH=gl.drawingBufferHeight;if(actualW!==w||actualH!==h)throw Error('Capture framebuffer dimensions changed.');
-  const pixels=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+  const pixels=new Uint8Array(w*h*4);
+  if(postOK){const output=new T.WebGLRenderTarget(w,h,{type:T.UnsignedByteType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter});try{present(output);r.readRenderTargetPixels(output,0,0,w,h,pixels);}finally{r.setRenderTarget(null);output.dispose();}}
+  else{r.setRenderTarget(null);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);}
   let opaque=false,lit=false;for(let i=0;i<pixels.length;i+=4){opaque ||=pixels[i+3]>0;lit ||=pixels[i]+pixels[i+1]+pixels[i+2]>0;if(opaque&&lit)break;}
   if(!opaque||!lit||gl.isContextLost())throw Error('GPU returned an empty frame. Try lower AA or export resolution.');
   const exportCanvas=document.createElement('canvas');exportCanvas.width=w;exportCanvas.height=h;const ctx=exportCanvas.getContext('2d'),img=ctx.createImageData(w,h);for(let y=0;y<h;y++)img.data.set(pixels.subarray((h-y-1)*w*4,(h-y)*w*4),y*w*4);ctx.putImageData(img,0,0);
   const blob=await new Promise(resolve=>exportCanvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG capture failed.');
   const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Offset-'+a.name.replace(/\s+/g,'-')+'-'+w+'x'+h+'.png';link.textContent='Download '+w+' × '+h+' PNG';link.style.color='#ffad70';link.style.display='block';$('status').replaceChildren(document.createTextNode('Rendered '+count+' samples · '),link);link.click();setTimeout(()=>URL.revokeObjectURL(url),180000);
- }catch(e){if(!disposed)$('status').textContent=e.message;}finally{if(!disposed){capturing=false;frozen.forEach(([e,v])=>e.disabled=v);controls.enabled=true;if(rt.samples!==oldSamples){rt.dispose();rt.samples=oldSamples;}r.setPixelRatio(dpr);r.setSize(old.x,old.y,false);resize();dirty=true;}}};
+ }catch(e){if(!disposed){$('status').dataset.error='1';$('status').textContent=e.message;}}finally{if(!disposed){capturing=false;frozen.forEach(([e,v])=>e.disabled=v);controls.enabled=true;if(rt.samples!==oldSamples){rt.dispose();rt.samples=oldSamples;}r.setPixelRatio(dpr);r.setSize(old.x,old.y,false);resize();dirty=true;}}};
  let profiling=false,cancelProfile=false;$('cancelprofile').onclick=()=>{cancelProfile=true};
  $('profile').onclick=async()=>{
  if(capturing||profiling||disposed)return;const gl=r.getContext(),ext=gl.getExtension('EXT_disjoint_timer_query_webgl2'),el=$('profileresult');
