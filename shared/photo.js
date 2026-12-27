@@ -84,7 +84,7 @@ const range=(id,label,min,max,step,value)=>`<div class="phrow"><label for="ph-${
 async function open(){
  if(openState||!adapter)return;const a=adapter,T=a.THREE,src=(a.getPhotoSubject?.()||a.getSubject()),roots=(Array.isArray(src)?src:[src]).filter(Boolean);if(!roots.length)throw Error('Load or build a model first.');
  const ui=document.createElement('div');ui.id='offset-photo';ui.setAttribute('role','dialog');ui.setAttribute('aria-label','Offset Photo Studio');
- ui.innerHTML=`<div class="phbar"><div><strong>OFFSET / PHOTO STUDIO</strong><small>${a.name.toUpperCase()} · PRODUCT PHOTOGRAPHY / V2.3 · OPTICAL</small></div><div class="spacer"></div><button id="ph-reset">Reset shot</button><button class="primary" id="ph-capture">Save PNG</button><button id="ph-close">Close ✕</button></div><div class="phstage"><div class="phframe"></div><div class="phhint">Drag to orbit · pinch / scroll to zoom · click Focus pick for a focal point</div></div><aside class="phside"><section class="phsection"><h3>01 / Composition</h3><div class="phshots" id="ph-shots"></div><div class="phrow"><label for="ph-aspect">Frame</label><select id="ph-aspect"><option value="1.5">3:2 / Photo</option><option value="1.7777778">16:9 / Wide</option><option value="1">1:1 / Square</option><option value=".8">4:5 / Portrait</option><option value=".5625">9:16 / Story</option></select></div>${range('focal','Lens / full frame',24,135,1,55)}<button id="ph-focusPick" style="width:100%;margin-top:7px">Pick focus point</button>${range('focus','Focus distance',.1,30,.05,4)}${range('aperture','Aperture',1.4,16,.1,5.6)}<label class="phcheck"><input id="ph-dof" type="checkbox"> Lens depth of field</label></section><section class="phsection"><h3>02 / Lighting & set</h3><div class="phrow"><label for="ph-look">Setup</label><select id="ph-look">${Object.keys(presets).map(k=>'<option>'+k+'</option>').join('')}</select></div>${a.getContext?'<label class="phcheck"><input id="ph-context" type="checkbox" checked> Retain test chamber / solved ribbon</label>':''}<label class="phcheck"><input id="ph-ground" type="checkbox" checked> Studio floor / reflection</label><label class="phcheck"><input id="ph-hdr" type="checkbox"> Measured HDRI + adjustable softboxes</label>${range('key','Key',0,6,.1,2.5)}${range('fill','Fill',0,4,.1,1)}${range('rim','Rim',0,6,.1,2.8)}${range('strip','Reflection panels',0,6,.1,3.2)}${range('azimuth','Rig rotation',-180,180,1,0)}${range('environment','Environment strength',0,3,.025,1.4)}<div class="phrow"><label for="ph-background">Backdrop</label><input type="color" id="ph-background" value="#42474e"></div>${range('exposure','Exposure',-2,2,.05,0)}${range('vignette','Vignette',0,0.6,.01,.11)}<p class="phdesc">Softbox reflections, PBR materials and real shadow maps. Lighting controls affect the photo only.</p></section><section class="phsection"><h3>03 / Surface & optics</h3><div class="phrow"><label for="ph-material">Material</label><select id="ph-material"></select></div><div class="phrow"><label for="ph-color">Base color</label><input type="color" id="ph-color" value="#a0a0a0"></div>${range('rough','Roughness',.025,1,.005,.25)}${range('metal','Metalness',0,1,.01,1)}${range('coat','Clear coat',0,1,.01,.15)}${range('detail','Microdetail',0,1,.01,.25)}<button id="ph-material-reset" style="width:100%;margin-top:8px">Restore original material</button>${range('ao','Contact occlusion',0,1,.02,.60)}${range('softness','Softbox size',0,1,.02,.52)}${range('grain','Film grain',0,.035,.001,.006)}${range('bloom','Highlight bloom',0,.30,.005,.06)}<div class="phrow"><label for="ph-tone">Tone mapping</label><select id="ph-tone"><option value="aces">ACES Filmic</option><option value="neutral">Neutral</option></select></div><div class="phrow"><label for="ph-quality">Render quality</label><select id="ph-quality"><option value="fast">Interactive</option><option value="studio" selected>Studio / 24 samples</option><option value="ultra">Ultra / 48 samples</option></select></div><p class="phdesc">Studio and Ultra integrate an optical aperture when the camera is still. Interactive is a sharp preview. Original design/export materials do not change.</p></section><section class="phsection"><h3>04 / Performance</h3><div class="phrow"><label for="ph-aa">Anti-aliasing</label><select id="ph-aa"><option value="0">Off</option><option value="2">MSAA 2x</option><option value="4" selected>MSAA 4x</option></select></div><div class="phrow"><label for="ph-dofquality">Minimum optical samples</label><select id="ph-dofquality"><option value="12">Low / 12</option><option value="24">Medium / 24</option><option value="48" selected>High / 48</option></select></div><div class="phrow"><label for="ph-pixel">Preview pixel ratio cap</label><select id="ph-pixel"><option value="1">1.0</option><option value="1.5">1.5</option><option value="2" selected>2.0</option></select></div><div class="phrow"><label for="ph-aniso">Anisotropic filtering</label><select id="ph-aniso"><option value="1">1x</option><option value="4">4x</option><option value="8" selected>8x</option><option value="16">16x</option></select></div><button id="ph-profile" style="width:100%;margin-top:10px">Run GPU profiler</button><button id="ph-cancelprofile" style="display:none;width:100%;margin-top:4px">Cancel profiling</button><pre id="ph-profileresult" style="white-space:pre-wrap;font:10px/1.5 monospace;margin:8px 0;color:#97d5dd">GPU measurements on demand. Static preview stops drawing after refinement.</pre></section><section class="phsection"><h3>05 / Output</h3><div class="phrow"><label for="ph-size">Long edge</label><select id="ph-size"><option value="1600">1600 px</option><option value="2048" selected>2048 px</option><option value="3840">3840 px / 4K</option></select></div><div class="phstatus" id="ph-status" role="status">Preparing studio…</div><p class="phdesc">PNG export contains only the rendered image. Your lab geometry, fitment, settings and solver results are unchanged.</p><details style="margin-top:12px"><summary>Look / camera JSON</summary><div style="display:flex;gap:5px;margin:8px 0"><button id="ph-copylook">Build JSON</button><button id="ph-pastelook">Apply JSON</button></div><textarea id="ph-lookjson" rows="5" style="width:100%;background:#0f151b;color:#e5ebf0;font:11px monospace"></textarea></details></section></aside>`;
+ ui.innerHTML=`<div class="phbar"><div><strong>OFFSET / PHOTO STUDIO</strong><small>${a.name.toUpperCase()} · PRODUCT PHOTOGRAPHY / V2.4 · OPTICAL</small></div><div class="spacer"></div><button id="ph-reset">Reset shot</button><button class="primary" id="ph-capture">Save PNG</button><button id="ph-close">Close ✕</button></div><div class="phstage"><div class="phframe"></div><div class="phhint">Drag to orbit · pinch / scroll to zoom · click Focus pick for a focal point</div></div><aside class="phside"><section class="phsection"><h3>01 / Composition</h3><div class="phshots" id="ph-shots"></div><div class="phrow"><label for="ph-aspect">Frame</label><select id="ph-aspect"><option value="1.5">3:2 / Photo</option><option value="1.7777778">16:9 / Wide</option><option value="1">1:1 / Square</option><option value=".8">4:5 / Portrait</option><option value=".5625">9:16 / Story</option></select></div>${range('focal','Lens / full frame',24,135,1,55)}<button id="ph-focusPick" style="width:100%;margin-top:7px">Pick focus point</button>${range('focus','Focus distance',.1,30,.05,4)}${range('aperture','Aperture',1.4,16,.1,5.6)}<label class="phcheck"><input id="ph-dof" type="checkbox"> Lens depth of field</label></section><section class="phsection"><h3>02 / Lighting & set</h3><div class="phrow"><label for="ph-look">Setup</label><select id="ph-look">${Object.keys(presets).map(k=>'<option>'+k+'</option>').join('')}</select></div>${a.getContext?'<label class="phcheck"><input id="ph-context" type="checkbox" checked> Retain test chamber / solved ribbon</label>':''}<label class="phcheck"><input id="ph-ground" type="checkbox" checked> Studio floor / reflection</label><label class="phcheck"><input id="ph-hdr" type="checkbox"> Measured HDRI + adjustable softboxes</label>${range('key','Key',0,6,.1,2.5)}${range('fill','Fill',0,4,.1,1)}${range('rim','Rim',0,6,.1,2.8)}${range('strip','Reflection panels',0,6,.1,3.2)}${range('azimuth','Rig rotation',-180,180,1,0)}${range('environment','Environment strength',0,3,.025,1.4)}<div class="phrow"><label for="ph-background">Backdrop</label><input type="color" id="ph-background" value="#42474e"></div>${range('exposure','Exposure',-2,2,.05,0)}${range('vignette','Vignette',0,0.6,.01,.11)}<p class="phdesc">Softbox reflections, PBR materials and real shadow maps. Lighting controls affect the photo only.</p></section><section class="phsection"><h3>03 / Surface & optics</h3><div class="phrow"><label for="ph-material">Material</label><select id="ph-material"></select></div><div class="phrow"><label for="ph-color">Base color</label><input type="color" id="ph-color" value="#a0a0a0"></div>${range('rough','Roughness',.025,1,.005,.25)}${range('metal','Metalness',0,1,.01,1)}${range('coat','Clear coat',0,1,.01,.15)}${range('detail','Microdetail',0,1,.01,.25)}<button id="ph-material-reset" style="width:100%;margin-top:8px">Restore original material</button>${range('ao','Contact occlusion',0,1,.02,.60)}${range('softness','Softbox size',0,1,.02,.52)}${range('grain','Film grain',0,.035,.001,.006)}${range('bloom','Highlight bloom',0,.30,.005,.06)}<div class="phrow"><label for="ph-tone">Tone mapping</label><select id="ph-tone"><option value="aces">ACES Filmic</option><option value="neutral">Neutral</option></select></div><div class="phrow"><label for="ph-quality">Render quality</label><select id="ph-quality"><option value="fast">Interactive</option><option value="studio" selected>Studio / 24 samples</option><option value="ultra">Ultra / 48 samples</option></select></div><p class="phdesc">Studio and Ultra integrate an optical aperture when the camera is still. Interactive is a sharp preview. Original design/export materials do not change.</p></section><section class="phsection"><h3>04 / Performance</h3><div class="phrow"><label for="ph-aa">Anti-aliasing</label><select id="ph-aa"><option value="0">Off</option><option value="2">MSAA 2x</option><option value="4" selected>MSAA 4x</option></select></div><div class="phrow"><label for="ph-dofquality">Minimum optical samples</label><select id="ph-dofquality"><option value="12">Low / 12</option><option value="24">Medium / 24</option><option value="48" selected>High / 48</option></select></div><div class="phrow"><label for="ph-pixel">Preview pixel ratio cap</label><select id="ph-pixel"><option value="1">1.0</option><option value="1.5">1.5</option><option value="2" selected>2.0</option></select></div><div class="phrow"><label for="ph-aniso">Anisotropic filtering</label><select id="ph-aniso"><option value="1">1x</option><option value="4">4x</option><option value="8" selected>8x</option><option value="16">16x</option></select></div><button id="ph-profile" style="width:100%;margin-top:10px">Run GPU profiler</button><button id="ph-cancelprofile" style="display:none;width:100%;margin-top:4px">Cancel profiling</button><pre id="ph-profileresult" style="white-space:pre-wrap;font:10px/1.5 monospace;margin:8px 0;color:#97d5dd">GPU measurements on demand. Static preview stops drawing after refinement.</pre></section><section class="phsection"><h3>05 / Output</h3><div class="phrow"><label for="ph-size">Long edge</label><select id="ph-size"><option value="1600">1600 px</option><option value="2048" selected>2048 px</option><option value="3840">3840 px / 4K</option></select></div><div class="phstatus" id="ph-status" role="status">Preparing studio…</div><p class="phdesc">PNG export contains only the rendered image. Your lab geometry, fitment, settings and solver results are unchanged.</p><details style="margin-top:12px"><summary>Look / camera JSON</summary><div style="display:flex;gap:5px;margin:8px 0"><button id="ph-copylook">Build JSON</button><button id="ph-pastelook">Apply JSON</button></div><textarea id="ph-lookjson" rows="5" style="width:100%;background:#0f151b;color:#e5ebf0;font:11px monospace"></textarea></details></section></aside>`;
  document.body.appendChild(ui);const $=id=>ui.querySelector('#ph-'+id),frame=ui.querySelector('.phframe'),stage=ui.querySelector('.phstage');let r;
  openState={ui,close:()=>{ui.remove()}};a.onEnter?.();
  try{r=new T.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});}catch(e){throw Error('WebGL photo renderer unavailable on this device. Close other 3D tabs and retry.');}
@@ -159,28 +159,95 @@ async function open(){
   r.shadowMap.needsUpdate=true;dirty=true;
   if(rebuild){clearTimeout(envTimer);envTimer=setTimeout(panelEnv,150);}
  }
- // A proper depth-aware post pass: signed thin-lens CoC in pixels, nearer taps
- // don't bleed far background over a sharp edge. Only photo render is affected.
- // Low-resolution planar floor reflection, blurred and mixed with PBR shading.
- const mirrorRT=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:true,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
- const mirrorCam=camera.clone(),mirrorSize=new T.Vector2(1,1),mirrorReady={value:0};
+ // Planar reflection in linear HDR. Reflect the *same* optical camera
+ // used by this sample, not the unjittered orbit camera. Project actual
+ // floor world positions into that view, so a lens shift, zoom or resize
+ // cannot leave a stale screen-space imprint.
+ const mipFilter=T.LinearMipmapLinearFilter??1008; // Three.js enum, omitted by the small wheel bundle.
+ function mipTarget(depth=false){
+  const t=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:depth,minFilter:mipFilter,magFilter:T.LinearFilter});
+  t.texture.generateMipmaps=true;return t;
+ }
+ const mirrorRaw=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:true,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+ const mirrorRT=mipTarget(false);
+ const mirrorFilterScene=new T.Scene();
+ const mirrorFilterMat=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,
+  uniforms:{raw:{value:mirrorRaw.texture},fallback:{value:new T.Color(0x22262a)}},
+  vertexShader:'varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`varying vec2 vUV;uniform sampler2D raw;uniform vec3 fallback;
+  bool finiteColor(vec3 c){return !any(isnan(c))&&!any(isinf(c))&&all(greaterThanEqual(c,vec3(-.001)))&&all(lessThanEqual(c,vec3(65504.)));}
+  void main(){ivec2 size=textureSize(raw,0),p=clamp(ivec2(vUV*vec2(size)),ivec2(0),size-1);vec3 c=texelFetch(raw,p,0).rgb;
+    // Invalid specular arithmetic on tiny imported chrome/normal-map
+    // triangles must not contaminate an entire reflection mip texel.
+    // Repair only non-finite samples before spatial filtering.
+    if(!finiteColor(c)){vec3 sum=vec3(0.);float count=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){
+      vec3 q=texelFetch(raw,clamp(p+ivec2(x,y),ivec2(0),size-1),0).rgb;
+      if(finiteColor(q)){float w=1./(1.+float(x*x+y*y));sum+=clamp(q,vec3(0.),vec3(256.))*w;count+=w;}}
+      c=count>0.?sum/count:fallback;
+    }
+    gl_FragColor=vec4(clamp(c,vec3(0.),vec3(256.)),1.);
+  }`});
+ const mirrorCam=camera.clone(),mirrorVP=new T.Matrix4(),mirrorSize=new T.Vector2(1,1),mirrorReady={value:0};
+ let reflectionFrames=0;
  const floorGroup=context.getObjectByName('offset-photo-floor'),floorMats=new Set([floorMaterial]);
  floorGroup?.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.isMeshStandardMaterial)floorMats.add(m)});
- const mu={photoReflection:{value:mirrorRT.texture},photoScreen:{value:mirrorSize},photoReflectReady:mirrorReady};
- for(const m of floorMats){m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,mu);sh.fragmentShader='uniform sampler2D photoReflection;uniform vec2 photoScreen;uniform float photoReflectReady;\n'+sh.fragmentShader;
-  sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`vec2 uvR=gl_FragCoord.xy/photoScreen;uvR.x=1.-uvR.x;vec2 du=vec2(.003,.004);
-  vec3 refl=texture2D(photoReflection,uvR).rgb*.4+(texture2D(photoReflection,uvR+vec2(du.x,0.)).rgb+texture2D(photoReflection,uvR-vec2(du.x,0.)).rgb+texture2D(photoReflection,uvR+vec2(0.,du.y)).rgb+texture2D(photoReflection,uvR-vec2(0.,du.y)).rgb)*.15;
-  float fresnel=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),3.0);
-  outgoingLight=mix(outgoingLight,refl,photoReflectReady*(.035+.13*fresnel));
-  #include <opaque_fragment>`);};m.customProgramCacheKey=()=> 'offset-photo-floor-v1';}
- function reflection(sz){
-  if(!roomMode&&!floor.visible){mirrorReady.value=0;return;}const y=roomMode?.02:floor.position.y;if(camera.position.y<y+R*.02){mirrorReady.value=0;return;}
-  mirrorSize.copy(sz);let k=Math.min(.5,960/Math.max(sz.x,sz.y)),w=Math.max(1,Math.round(sz.x*k)),h=Math.max(1,Math.round(sz.y*k));if(mirrorRT.width!==w||mirrorRT.height!==h)mirrorRT.setSize(w,h);
-  mirrorCam.copy(camera,false);mirrorCam.position.y=2*y-camera.position.y;mirrorCam.up.set(camera.up.x,-camera.up.y,camera.up.z);const target=controls.target.clone();target.y=2*y-target.y;mirrorCam.lookAt(target);mirrorCam.updateMatrixWorld(true);
-  const fv=floor.visible,cv=floorGroup?.visible,clip=r.clippingPlanes,prev=r.getRenderTarget();floor.visible=false;if(floorGroup)floorGroup.visible=false;
-  // Three.Plane is absent in the small wheel bundle; hiding the ground is sufficient there.
+ const mu={photoReflection:{value:mirrorRT.texture},photoMirrorVP:{value:mirrorVP},photoMirrorSize:{value:mirrorSize},photoReflectReady:mirrorReady};
+ for(const m of floorMats){
+  const before=m.onBeforeCompile;
+  m.onBeforeCompile=sh=>{
+   before?.(sh);Object.assign(sh.uniforms,mu);
+   sh.vertexShader='uniform mat4 photoMirrorVP; varying vec4 photoMirrorClip;\n'+sh.vertexShader;
+   sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nphotoMirrorClip=photoMirrorVP*modelMatrix*vec4(transformed,1.);');
+   sh.fragmentShader='uniform sampler2D photoReflection; uniform vec2 photoMirrorSize; uniform float photoReflectReady; varying vec4 photoMirrorClip;\n'+sh.fragmentShader;
+   sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`if(photoReflectReady>.5 && photoMirrorClip.w>0.){
+    vec2 uvR=photoMirrorClip.xy/photoMirrorClip.w*.5+.5;
+    // A continuous mip-filtered footprint represents surface roughness.
+    // A five-tap cross at fixed UV offsets used to reproduce each small
+    // chrome/highlight detail five times, as visible detached speckles.
+    vec2 texel=uvR*photoMirrorSize;
+    float fp=max(length(dFdx(texel)),length(dFdy(texel)));
+    float roughPx=roughnessFactor*roughnessFactor*18.*max(photoMirrorSize.x,photoMirrorSize.y)/1200.;
+    float lod=clamp(log2(max(1.,sqrt(fp*fp+roughPx*roughPx))),0.,log2(max(1.,min(photoMirrorSize.x,photoMirrorSize.y)))-.5);
+    float valid=smoothstep(0.,.012,min(min(uvR.x,uvR.y),min(1.-uvR.x,1.-uvR.y)));
+    vec3 refl=textureLod(photoReflection,clamp(uvR,vec2(.001),vec2(.999)),lod).rgb;
+    float fresnel=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),3.0);
+    outgoingLight=mix(outgoingLight,refl,valid*(.035+.13*fresnel));
+   }
+   #include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey=()=> 'offset-photo-floor-v2-projective-mip';m.needsUpdate=true;
+ }
+ function reflection(sz,source){
+  if(!roomMode&&!floor.visible){mirrorReady.value=0;return;}
+  const y=roomMode?.02:floor.position.y;if(source.position.y<y+R*.02){mirrorReady.value=0;return;}
+  // Interactive/mobile use a bounded target; a still photo receives
+  // full-sized antialiased reflections up to a separate memory budget.
+  const limit=capturing?2048:(innerWidth<=900?960:1536),k=Math.min(1,limit/Math.max(sz.x,sz.y));
+  const w=Math.max(2,Math.round(sz.x*k)),h=Math.max(2,Math.round(sz.y*k));
+  const msaa=supportedAA(Math.min(4,+$('aa').value));
+  if(mirrorRaw.samples!==msaa){mirrorRaw.dispose();mirrorRaw.samples=msaa;}
+  if(mirrorRaw.width!==w||mirrorRaw.height!==h){mirrorRaw.setSize(w,h);mirrorRT.setSize(w,h);}
+  mirrorSize.set(w,h);
+  mirrorCam.copy(source,false);mirrorCam.position.y=2*y-source.position.y;
+  const dir=source.getWorldDirection(V(0,0,0));dir.y=-dir.y;
+  mirrorCam.up.setFromMatrixColumn(source.matrixWorld,1);mirrorCam.up.y=-mirrorCam.up.y;
+  mirrorCam.lookAt(mirrorCam.position.clone().add(dir));
+  // Reflecting the camera basis reverses its horizontal axis. Reflect
+  // the off-axis aperture and pixel offset too; projective UVs handle
+  // the corresponding texture orientation without a fragile screen flip.
+  mirrorCam.projectionMatrix.elements[8]*=-1;
+  mirrorCam.projectionMatrixInverse.copy(mirrorCam.projectionMatrix).invert();mirrorCam.updateMatrixWorld(true);
+  mirrorVP.multiplyMatrices(mirrorCam.projectionMatrix,mirrorCam.matrixWorldInverse);
+  const fv=floor.visible,cv=floorGroup?.visible,clip=r.clippingPlanes,prev=r.getRenderTarget();
+  floor.visible=false;if(floorGroup)floorGroup.visible=false;mirrorReady.value=0;
   if(T.Plane)r.clippingPlanes=[new T.Plane(V(0,1,0),-y)];
-  try{r.setRenderTarget(mirrorRT);r.render(scene,mirrorCam);mirrorReady.value=1;}
+  try{
+   r.setRenderTarget(mirrorRaw);r.render(scene,mirrorCam);
+   // Resolve MSAA into mirrorRaw, sanitize the linear result, and only
+   // then generate the mip chain on a single-sample color target.
+   r.clippingPlanes=[];mirrorFilterMat.uniforms.fallback.value.copy(scene.background);
+   r.setRenderTarget(mirrorRT);r.render(mirrorFilterScene,pc);mirrorReady.value=1;reflectionFrames++;
+  }
   finally{r.setRenderTarget(prev);r.clippingPlanes=clip;floor.visible=fv;if(floorGroup)floorGroup.visible=cv;}
  }
  const rt=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:true,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
@@ -190,10 +257,25 @@ async function open(){
   return color.filter(n=>depth.includes(n)&&n<=4)}catch{return []}})();
  const supportedAA=n=>Math.max(0,...aaModes.filter(x=>x<=n));rt.samples=supportedAA(4);rt.resolveDepthBuffer=true;
  const pp=new T.Scene(),pc=new T.OrthographicCamera(-1,1,1,-1,0,1);
- const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{colorTex:{value:rt.texture},depthTex:{value:rt.depthTexture},res:{value:new T.Vector2(1,1)},nearP:{value:camera.near},farP:{value:camera.far},unitScale:{value:unit},focusM:{value:base*3},lens:{value:55},fnum:{value:5.6},dof:{value:1},vignette:{value:.11},ao:{value:.60},aoRadius:{value:base*.055},tanHalf:{value:.5},aspect:{value:1.5},grain:{value:.006},dofTaps:{value:24},bloom:{value:.06},sampleIndex:{value:0}},vertexShader:`varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`
- precision highp float;varying vec2 vUV;uniform sampler2D colorTex,depthTex;uniform vec2 res;uniform float nearP,farP,unitScale,focusM,lens,fnum,dof,vignette,ao,aoRadius,tanHalf,aspect,grain,bloom,sampleIndex,dofTaps;
+ // Soft-knee HDR bright pass, integrated over a 3x3 tent, then mip
+ // prefilter. Unlike sparse radial offsets, every level is a contiguous
+ // low-pass footprint: a pinpoint highlight cannot create little copies.
+ const bloomRT=mipTarget(false),bloomScene=new T.Scene();
+ const bloomMat=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,
+  uniforms:{source:{value:rt.texture},texel:{value:new T.Vector2(1,1)}},
+  vertexShader:'varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`varying vec2 vUV;uniform sampler2D source;uniform vec2 texel;
+  vec3 bright(vec3 c){c=clamp(c,vec3(0.),vec3(32.));float l=max(max(c.r,c.g),c.b);float knee=.45,t=1.15;float soft=clamp(l-t+knee,0.,2.*knee);soft=soft*soft/(4.*knee+.0001);return c*max(soft,l-t)/max(l,.0001);}
+  void main(){vec3 sum=vec3(0.);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float w=float((2-abs(x))*(2-abs(y)));sum+=bright(texture2D(source,clamp(vUV+vec2(float(x),float(y))*texel,vec2(0.),vec2(1.))).rgb)*w;}gl_FragColor=vec4(sum/16.,1.);}`});
+ function prepareBloom(sz){
+  const w=Math.max(2,Math.ceil(sz.x*.5)),h=Math.max(2,Math.ceil(sz.y*.5));
+  if(bloomRT.width!==w||bloomRT.height!==h)bloomRT.setSize(w,h);
+  bloomMat.uniforms.texel.value.set(1/sz.x,1/sz.y);r.setRenderTarget(bloomRT);r.render(bloomScene,pc);
+ }
+ const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{colorTex:{value:rt.texture},bloomTex:{value:bloomRT.texture},projShift:{value:new T.Vector2()},depthTex:{value:rt.depthTexture},res:{value:new T.Vector2(1,1)},nearP:{value:camera.near},farP:{value:camera.far},unitScale:{value:unit},focusM:{value:base*3},lens:{value:55},fnum:{value:5.6},dof:{value:1},vignette:{value:.11},ao:{value:.60},aoRadius:{value:base*.055},tanHalf:{value:.5},aspect:{value:1.5},grain:{value:.006},dofTaps:{value:24},bloom:{value:.06},sampleIndex:{value:0}},vertexShader:`varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`
+ precision highp float;varying vec2 vUV;uniform sampler2D colorTex,depthTex,bloomTex;uniform vec2 res,projShift;uniform float nearP,farP,unitScale,focusM,lens,fnum,dof,vignette,ao,aoRadius,tanHalf,aspect,grain,bloom,sampleIndex,dofTaps;
  float depthAt(vec2 uv){float z=texture2D(depthTex,uv).r*2.-1.;return (2.*nearP*farP)/(farP+nearP-z*(farP-nearP))*unitScale;}
- vec3 viewP(vec2 uv,float d){vec2 xy=(uv*2.-1.)*vec2(aspect,1.)*tanHalf*d;return vec3(xy,-d);}
+ vec3 viewP(vec2 uv,float d){vec2 xy=(uv*2.-1.+projShift)*vec2(aspect,1.)*tanHalf*d;return vec3(xy,-d);}
  float occ(vec2 uv,float d){
  if(d>farP*unitScale*.96||ao<.001)return 1.;
  vec3 p=viewP(uv,d);vec2 px=vec2(1./res.x,0.),py=vec2(0.,1./res.y);
@@ -211,12 +293,13 @@ async function open(){
  void main(){vec3 original=texture2D(colorTex,vUV).rgb;float d=depthAt(vUV),c=coc(d),rad=abs(c);vec3 sum=original;float weight=1.;
  if(rad>.55){for(int j=0;j<48;j++){if(float(j)>=dofTaps)break;float i=float(j);float theta=(i+sampleIndex*.618034)*2.399963;vec2 off=vec2(cos(theta),sin(theta))*sqrt((i+.5)/dofTaps)*rad/res;vec2 uv=clamp(vUV+off,vec2(.001),vec2(.999));float sd=depthAt(uv),sc=coc(sd);float w=exp(-abs(sd-d)/max(.012,.12*d));if(c>0.&&sd<d*.94)w*=.04;w*=smoothstep(.25,1.,abs(sc));sum+=texture2D(colorTex,uv).rgb*w;weight+=w;}}
  vec2 q=(vUV-.5)*2.;vec3 rgb=mix(original,sum/weight,smoothstep(.4,1.5,rad));rgb*=occ(vUV,d);
- if(bloom>.001){vec3 halo=vec3(0.);for(int i=0;i<12;i++){float j=float(i);float angle=(j+sampleIndex*.618034)*2.399963;float rad=3.+19.*sqrt((j+.5)/12.);vec3 h=texture2D(colorTex,vUV+vec2(cos(angle),sin(angle))*rad/res).rgb;halo+=clamp(h-vec3(1.15),vec3(0.),vec3(3.));}rgb+=halo*(bloom/12.);}
+ if(bloom>.001){float scale=max(0.,log2(max(res.x,res.y)/1000.));vec3 halo=textureLod(bloomTex,vUV,1.+scale).rgb*.50+textureLod(bloomTex,vUV,2.5+scale).rgb*.32+textureLod(bloomTex,vUV,4.+scale).rgb*.18;rgb+=halo*bloom;}
+
  if(any(isnan(rgb))||any(isinf(rgb)))rgb=original;rgb=clamp(rgb,vec3(0.),vec3(256.));rgb*=1.-vignette*smoothstep(.45,1.35,length(q));float noise=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;rgb=max(vec3(0.),rgb+rgb*noise*grain);gl_FragColor=vec4(rgb,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`});
- const quad=new T.Mesh(new T.PlaneGeometry(2,2),post);pp.add(quad);
+ const quad=new T.Mesh(new T.PlaneGeometry(2,2),post);pp.add(quad);bloomScene.add(new T.Mesh(quad.geometry,bloomMat));mirrorFilterScene.add(new T.Mesh(quad.geometry,mirrorFilterMat));
  const makeRT=()=>new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
  const sampleRT=makeRT(),accum=[makeRT(),makeRT()];let samples=0,accIndex=0;
  const accumScene=new T.Scene(),displayScene=new T.Scene();
@@ -319,14 +402,17 @@ $('context')?.addEventListener('change',e=>{roomMode=e.target.checked;lighting()
  if(o.name==='offset-photo-right')o.visible=camera.position.x<2.07;
  if(o.name==='offset-photo-roof')o.visible=camera.position.y<3.018;
  if(o.name==='offset-photo-upstream')o.visible=camera.position.z<8.779;
- });}const sz=r.getDrawingBufferSize(new T.Vector2());if(postOK&&samples===0)reflection(sz);if(!postOK){r.setRenderTarget(null);r.render(scene,camera);samples=1;return;}
+ });}const sz=r.getDrawingBufferSize(new T.Vector2());if(!postOK){r.setRenderTarget(null);r.render(scene,camera);samples=1;return;}
   if(rt.width!==sz.x||rt.height!==sz.y){rt.setSize(sz.x,sz.y);sampleRT.setSize(sz.x,sz.y);accum.forEach(x=>x.setSize(sz.x,sz.y));samples=0;accIndex=0;}
   const u=post.uniforms;u.res.value.copy(sz);u.focusM.value=Math.max(+$('focus').value,focusTarget()-R*unit*1.06);u.lens.value=+$('focal').value;u.fnum.value=+$('aperture').value;u.dof.value=0;u.vignette.value=+$('vignette').value;
   u.ao.value=+$('ao').value;u.aspect.value=camera.aspect;u.tanHalf.value=Math.tan(camera.fov*Math.PI/360);u.grain.value=+$('grain').value;u.dofTaps.value=capturing?48:+$('dofquality').value;u.bloom.value=+$('bloom').value;u.sampleIndex.value=samples;
   const soft=+$('softness').value;
   if(samples>0){const theta=2*Math.PI*halton(samples,5),rad=Math.sqrt(halton(samples,7))*soft*R*.8;lights[0].position.copy(keyHome).add(V(Math.cos(theta)*rad,Math.sin(theta)*rad*.45,Math.sin(theta)*rad));}else lights[0].position.copy(keyHome);
   r.shadowMap.needsUpdate=true;
-  r.setRenderTarget(rt);r.render(scene,sampleCamera(samples,sz));
+  const optical=sampleCamera(samples,sz);u.projShift.value.set(optical.projectionMatrix.elements[8],optical.projectionMatrix.elements[9]);
+  reflection(sz,optical);
+  r.setRenderTarget(rt);r.render(scene,optical);
+  if(u.bloom.value>.001)prepareBloom(sz);
   r.setRenderTarget(sampleRT);r.render(pp,pc);
   const next=1-accIndex;mixMat.uniforms.previous.value=accum[accIndex].texture;mixMat.uniforms.weight.value=1/(samples+1);r.setRenderTarget(accum[next]);r.render(accumScene,pc);accIndex=next;samples++;
   displayMat.uniforms.image.value=accum[accIndex].texture;r.setRenderTarget(null);r.render(displayScene,pc);
@@ -373,10 +459,11 @@ $('context')?.addEventListener('change',e=>{roomMode=e.target.checked;lighting()
  $('reset').onclick=()=>{if(capturing)return;$('look').value=isWheel?'Dark studio':'Softbox';$('aspect').value='1.5';$('azimuth').value=0;$('vignette').value=.11;$('aperture').value=5.6;$('dof').checked=false;resize();applyLook($('look').value);shot('Hero');};
  if(a.getContextNote?.()){const note=document.createElement('p');note.className='phdesc';note.textContent=a.getContextNote();$('context')?.closest('label')?.after(note);}
  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close()}};window.addEventListener('keydown',onKey);
- openState.close=()=>{disposed=true;cancelAnimationFrame(raf);clearTimeout(envTimer);window.removeEventListener('keydown',onKey);ro.disconnect();controls.dispose();envTarget?.dispose();hdrTexture?.dispose();envgen.dispose();mirrorRT.dispose();rt.dispose();rt.depthTexture?.dispose();sampleRT.dispose();accum.forEach(t=>t.dispose());mixMat.dispose();displayMat.dispose();post.dispose();quad.geometry.dispose();floorGeo.dispose();floorMaterial.dispose();disposeMats(subject);disposeMats(context);ownedGeometry.forEach(g=>g.dispose());photoTextures.forEach(t=>t.dispose());lights[0].shadow.map?.dispose();r.dispose();r.forceContextLoss?.();ui.remove();a.onExit?.();a.onClose?.();};
+ openState.stats=()=>({samples,reflectionFrames,mirrorReady:!!mirrorReady.value,mirrorSize:[mirrorRT.width,mirrorRT.height],reflectionAA:mirrorRaw.samples,mainAA:rt.samples,reflectionMipmaps:mirrorRT.texture.generateMipmaps,bloomMipmaps:bloomRT.texture.generateMipmaps});
+ openState.close=()=>{disposed=true;cancelAnimationFrame(raf);clearTimeout(envTimer);window.removeEventListener('keydown',onKey);ro.disconnect();controls.dispose();envTarget?.dispose();hdrTexture?.dispose();envgen.dispose();mirrorRaw.dispose();mirrorRT.dispose();mirrorFilterMat.dispose();bloomRT.dispose();bloomMat.dispose();rt.dispose();rt.depthTexture?.dispose();sampleRT.dispose();accum.forEach(t=>t.dispose());mixMat.dispose();displayMat.dispose();post.dispose();quad.geometry.dispose();floorGeo.dispose();floorMaterial.dispose();disposeMats(subject);disposeMats(context);ownedGeometry.forEach(g=>g.dispose());photoTextures.forEach(t=>t.dispose());lights[0].shadow.map?.dispose();r.dispose();r.forceContextLoss?.();ui.remove();a.onExit?.();a.onClose?.();};
  $('close').onclick=close;resize();const initial=isWheel?'Dark studio':a.kind==='tunnel'?'Softbox':'Automotive';$('look').value=initial;applyLook(initial);panelEnv();shot('Hero');materialUI();$('status').textContent=postOK?'Ready · depth-aware lens and PBR studio.':'Ready · basic rendering on this GPU; depth effects unavailable.';
  raf=requestAnimationFrame(loop);
 }
 function close(){const s=openState;openState=null;try{s?.close();}catch(e){console.warn(e)}finally{reportPhoto('photo-state',false)}}
-window.OffsetPhoto={register,get active(){return!!openState},close};
+window.OffsetPhoto={register,get active(){return!!openState},diagnostics:()=>openState?.stats?.()||null,close};
 })();
