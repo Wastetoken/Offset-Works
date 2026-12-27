@@ -4215,7 +4215,23 @@ $('upload').onchange=async e=>{if(busy||importing)return;let files=[...e.target.
 $('copyA').onclick=()=>{if(busy||!slots.A)return;install('B',slots.A.base.clone(true),slots.A.name+' (copy)',slots.A.canonical);syncSettings()};
 $('align').onclick=()=>{if(busy)return;for(let k of ['A','B'])alignSlot(k,true);invalidateBoth();syncSettings();status('Alignment updated. Check nose direction before solving.')};
 async function ungzip(data){let bin=Uint8Array.from(atob(data),c=>c.charCodeAt(0));return await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
-async function demo(){if(busy||importing)return;importing=true;try{status('Loading actual BMW 1M reference and V10 kit…');let a=await parse(await ungzip(DEMO_A));install('A',a,'BMW 1M · stock');let b=await parse(await ungzip(DEMO_B));install('B',b,'BMW 1M · cut host',true);let k=await parse(await ungzip(DEMO_K));slots.B.root.add(k);slots.B.kits.push('Attack Aero V10');refreshSlot('B');setActive('A');syncSettings();status('Example ready. A = stock; B = Attack Aero V10.')}catch(err){status('Demo load failed: '+err.message)}finally{importing=false}}
+async function demo(){if(busy||importing)return;importing=true;try{status('Loading actual BMW 1M reference and V10 kit…');let a=await parse(await ungzip(DEMO_A));install('A',a,'BMW 1M · stock');let b=await parse(await ungzip(DEMO_B));// The bundled cut host omits texture images. Reuse its stock counterpart's
+// matching materials, including tread, glass trim and grille textures.
+const stockMaterials=new Map();
+a.traverse(o=>{if(o.isMesh)for(const mat of [o.material].flat())if(mat.name)stockMaterials.set(mat.name,mat)});
+const paint=mat=>{
+ const m=mat.clone();m.color.set(0x285888);m.metalness=.53;m.roughness=.28;
+ if('clearcoat' in m){m.clearcoat=.75;m.clearcoatRoughness=.16}
+ return m
+};
+const restore=mat=>{
+ const src=stockMaterials.get(mat.name)||mat;
+ return mat.name==='LIVREA'?paint(src):src.clone()
+};
+b.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(restore):restore(o.material)});
+install('B',b,'BMW 1M · cut host',true);let k=await parse(await ungzip(DEMO_K));
+k.traverse(o=>{if(o.isMesh&&o.material.name?.startsWith('Raw FRP |'))o.material=paint(o.material)});
+slots.B.root.add(k);slots.B.kits.push('Attack Aero V10');refreshSlot('B');setActive('A');syncSettings();status('Example ready. A = stock; B = Attack Aero V10.')}catch(err){status('Demo load failed: '+err.message)}finally{importing=false}}
 $('demo').onclick=demo;$('showA').onclick=()=>setActive('A');$('showB').onclick=()=>setActive('B');
 document.querySelectorAll('[data-view]').forEach(e=>e.onclick=()=>view(e.dataset.view));$('walls').onclick=()=>{visibleWalls=!visibleWalls;renderDirty=true;$('walls').classList.toggle('active',visibleWalls);$('walls').setAttribute('aria-pressed',String(visibleWalls))};
 function modelBounds(){let s=slots.A||slots[active]||slots.B;if(!s)return new T.Box3(vec(-1,0,-2.5),vec(1,1.5,2.5));return new T.Box3().setFromObject(s.root,true)}

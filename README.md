@@ -25,6 +25,7 @@ shared/
   shell.js
 wheels/index.html
 body/index.html
+body/vendor/  # Manifold 4.0.0 JS, WebAssembly and Apache-2.0 license
 tunnel/index.html
 vercel.json
 ```
@@ -60,3 +61,11 @@ The apps were copied from the current `main` branch of the original public repos
 - Syntax checks passed for each app and the shared bridge.
 
 The test used the built-in BMW host and the browser desktop preview. This does not establish fit for every car, aerodynamic accuracy, or actual mobile GPU memory/performance. The combined workspace and standalone apps are deployed on Vercel.
+
+## Assembly exports and wheel pivots
+
+Body Lab groups the kit by physical assembly. The manifest maps each editable detail to its parent GLB. The fitted wheel files share the selected vehicle coordinate frame. The separate Game hubs ZIP uses metres and places each spin pivot at the origin. Set a stationary parent at `mountCanonical`, rotate the parent around Z by `staticRotationZRadians`, then rotate the child around local X. Keep these transforms separate when importing into a game.
+
+Serve the entire body directory over HTTP, including the Manifold files in vendor. The solid fitting pass subtracts earlier shells from intersecting attachments, with primary skins first. Check `shellFit.unchecked` in kit-manifest.json for skipped solids. This pass covers generated panel shells. It does not certify clearances to the host, fasteners, wheel travel or moving components.
+
+For a regression check, load the BMW benchmark with V Wide and export the kit. Expect 14 kit assemblies plus enabled wheels. Import a Wheel Studio GLB, set front offset to 65 mm and camber to −8°, then compare Fitted ZIP and Game hubs ZIP. Check the Wind Lab modified demo in Low view at 59 mm and f/14.6 with depth of field enabled.
