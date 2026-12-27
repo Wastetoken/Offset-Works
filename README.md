@@ -2,6 +2,12 @@
 
 A static, local-first workspace for the three original Offset apps. The app files remain independent and are never merged into one JavaScript namespace. Open the root URL and use the three tabs.
 
+## Body Lab V16
+
+Open the Body Lab tab and choose **Kit → V Wide** for a faceted widebody with twin canards. Select **Open blister** under Front wheel opening for an exposed tire, or start with **D Pro** for a chassis-mounted swan neck. Check lens relief under **Sculpt → Front overfenders**. Use **PBR** for woven or forged carbon. Verify landmarks and clearances on each imported car before transferring the modified assembly.
+
+The recovered V16 also adds revised hood extractors, rear package geometry, countersunk hardware, body-contact reseating and scan refinements tested against BMW and Chevelle. Fit, fabrication and real aerodynamic performance remain unverified beyond visual and numerical checks.
+
 ## Workflow
 
 1. **Wheels:** design a wheel. Select Front axle, Rear axle or Both axles in the workspace toolbar, then **Send to Body Lab**. The assembled wheel GLB is exported in meter scale and imported through Body Lab's native wheel-import path; the wheel's editable design stays in its original tab.

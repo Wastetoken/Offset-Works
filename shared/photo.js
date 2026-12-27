@@ -64,7 +64,7 @@ const parentToolbar=()=>{try{return window.parent!==window&&location.origin!=='n
  async function togglePhoto(){if(openState){close();return;}if(opening||!adapter)return;opening=true;try{await open();reportPhoto('photo-state',true)}catch(e){console.error(e);if(openState)close();reportPhoto('photo-state',false);alert('Photo Mode: '+e.message)}finally{opening=false;}}
  window.addEventListener('message',e=>{if(parentToolbar()&&e.source===parent&&e.origin===location.origin&&e.data?.ns==='offset-works/v1'&&e.data?.type==='photo-toggle')togglePhoto();});
  function register(a){adapter=a;if(parentToolbar()){reportPhoto('photo-ready',false);return;}if(document.querySelector('.offset-photo-open'))return;const b=document.createElement('button');b.className='offset-photo-open';b.type='button';b.textContent='◉ Photo Mode';b.title='Open non-destructive photo studio';b.addEventListener('click',togglePhoto);
- const bar=document.querySelector('header .header-actions,header .actions,header .header-controls')||document.querySelector('header');if(bar){const anchor=bar.querySelector('#export,#exportAll');if(anchor?.parentElement===bar)bar.insertBefore(b,anchor);else bar.append(b);}else{document.body.prepend(b);}
+ const bar=document.querySelector('header .header-actions,header .actions,header .header-controls,header');if(bar){const anchor=bar.querySelector('#export,#exportAll');(anchor?.parentElement||bar).insertBefore(b,anchor||null);}else{document.body.prepend(b);}
  }
 function copyVisible(T,root){
  if(!root)return null;
