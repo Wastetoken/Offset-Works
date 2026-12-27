@@ -5694,7 +5694,7 @@ function openBlisterCuts(car, side, raw, p, front, E, mark) {
 
 // Inboard wheel tub and door-side return. Leave the full outboard tire
 // visible. A scan with no cavity model should never show sky through the car.
-function blisterTub(add, side, id, front, edge, foot, center, radius, halfWidth, support) {
+function blisterTub(car, add, side, id, front, edge, foot, center, radius, halfWidth, support) {
   const dir = front ? -1 : 1,
     wallX = side * halfWidth * 0.56;
   const high = Array.from({ length: 33 }, (_, i) => edge(i / 32));
@@ -5713,12 +5713,22 @@ function blisterTub(add, side, id, front, edge, foot, center, radius, halfWidth,
     minCoverage: 40,
     thickness: 0.004,
   });
+  // The outer flare can stand well proud of the door. Keep the inner
+  // wheelhouse beneath the stock side skin at every height of the jamb.
+  const stop=Array.from({length:33},(_,i)=>{
+    const v=i/32,y=bA(foot.y,end.y,v);
+    const z=center.z+dir*(dz+.012-.028*Math.sin(v*Math.PI));
+    const hits=[0,.025,.05,.085].map(offset=>car.sample(side>0?"R":"L",y,z+dir*offset))
+      .filter(x=>Number.isFinite(x)&&x>halfWidth*.68);
+    const skin=hits.length?Math.min(...hits):halfWidth*.85;
+    return Math.max(Math.abs(wallX)+.02,Math.min(Math.abs(end.x)-.014,skin-.012))
+  });
   const jamb = (u, v) => {
     const z = center.z + dir * (dz + 0.012 - 0.028 * Math.sin(v * Math.PI));
     return hA(
-      bA(wallX, side * (Math.abs(end.x) - 0.014), u),
-      bA(foot.y, end.y, v),
-      z + dir * 0.022 * (1 - u),
+      bA(wallX,side*oB(stop,v),u),
+      bA(foot.y,end.y,v),
+      z+dir*.022*(1-u)
     );
   };
   add(name + "_Return_Shadow", "Wheelhouse return " + id, family, jamb, hA(0, 0, -dir), support, {
@@ -8217,7 +8227,7 @@ if(made){
 }
 }
 if(closureMade&&!cutback&&T.shape==="Faceted")wideReturn(o,q,V,cA,l,U,nA,T,M);
-if(!closureMade)P.v6Cuts.splice(cutStart);else if(cutback)blisterTub(o,V,cA,l,cutEdge,rockerAt,{y:G,z:h},z,E,nA);
+if(!closureMade)P.v6Cuts.splice(cutStart);else if(cutback)blisterTub(P,o,V,cA,l,cutEdge,rockerAt,{y:G,z:h},z,E,nA);
 for(let j=0;j<slots.length;j++){
  if(!closureMade)break;
  const slot=slots[j],prefix=(l?"Front":"Rear")+"_Fender_"+cA+"_Vent_"+(j+1);
@@ -8309,7 +8319,27 @@ for(let j=0;j<slots.length;j++){
  }
  if(Q.enabled[l]&&des.full&&T.center&&T.corners&&(front?Q.enabled.splitter:Q.enabled.diffuser))v7LowTrim(P,des,U,front?A.fArch:A.rArch);
  j[U]={zc:front?A.fZ:A.rZ,angular:u=>(u-.5)*Math.PI*.94,base:[des.floor,des.floor],radius:[1,1],lowY:u=>des.surface(u,0).y,radiusAt:(u,v)=>des.surface(u,v).length(),bumper:des.surface,normal:des.normal,design:des,supportStat:W};
-}let r=j[1],a=Q.splitter;if(r&&Q.enabled.splitter){let U=kA(a.width/100,.6,1.14),l=(T,h)=>{let G=.5+(T-.5)*Math.min(1,U),z=r.angular(G),F=Math.abs(2*G-1),K=r.bumper(G,0),Y=$A(a.depth)*(1-a.sweep*.0048*F),H=$A(a.drop),dir=r.normal?r.normal(G,.025):hA(Math.sin(z),0,Math.cos(z));dir.y=0;dir.normalize();return K.x+=dir.x*(bA(-.045,Y,h)+Math.max(0,U-1)*E),K.z+=dir.z*bA(-.045,Y,h),K.y=Math.max(.023,K.y-H+.005*F*F),K};if(o("Front_Lip_Planform","Front splitter \u2022 measured contour","splitter",l,hA(0,1,0),r.supportStat,{nu:i*2,nv:9,thickness:$A(a.thickness)}),a.winglets)for(let[T,h]of wI){let G=T<0?0:1,z=(F,K)=>{let Y=l(G,bA(.28,1,F));return Y.y+=$A(a.winglet)*K*Math.sin($B*(.12+.76*F)),Y.x+=T*.018*K,Y};o("Front_Lip_Endplate_"+h,"Splitter fence "+h,"splitter",z,hA(T,0,0),r.supportStat,{nu:16,nv:10})}}if(r&&Q.enabled.canards){
+}let r=j[1],a=Q.splitter;if(r&&Q.enabled.splitter){let U=kA(a.width/100,.6,1.14),l=(T,h)=>{let G=.5+(T-.5)*Math.min(1,U),z=r.angular(G),F=Math.abs(2*G-1),K=r.bumper(G,0),Y=$A(a.depth)*(1-a.sweep*.0048*F),H=$A(a.drop),dir=r.normal?r.normal(G,.025):hA(Math.sin(z),0,Math.cos(z));dir.y=0;dir.normalize();return K.x+=dir.x*(bA(-.045,Y,h)+Math.max(0,U-1)*E),K.z+=dir.z*bA(-.045,Y,h),K.y=Math.max(.023,K.y-H+.005*F*F),K};if(o("Front_Lip_Planform","Front splitter \u2022 measured contour","splitter",l,hA(0,1,0),r.supportStat,{nu:i*2,nv:9,thickness:$A(a.thickness)}),a.winglets)for(let[T,h]of wI){
+ // Follow the outside contour toward the nose. Stop before the rail
+ // turns across the vehicle or doubles back on itself.
+ const steps=2*i,rail=[l(T<0?0:1,1)];
+ for(let k=1;k<=steps/4;k++){
+  const point=l(T<0?k/steps:1-k/steps,1),last=rail.at(-1),dz=point.z-last.z;
+  if(dz<.001||Math.abs(point.x-last.x)>.32*dz||point.z-rail[0].z>.24)break;
+  rail.push(point)
+ }
+ const run=rail.at(-1).z-rail[0].z;
+ if(run<.065)continue;
+ const fence=(u,v)=>{
+  const t=u*(rail.length-1),index=Math.min(Math.floor(t),rail.length-2);
+  const point=rail[index].clone().lerp(rail[index+1],t-index);
+  const fade=tC(u/.20)*tC((1-u)/.65);
+  point.x-=T*.002;
+  point.y+=v*(.002+Math.min($A(a.winglet),run*.4)*fade)-.0006;
+  return point
+ };
+ o("Front_Lip_Endplate_"+h,"Splitter fence "+h,"splitter",fence,hA(T,0,0),r.supportStat,{nu:8*(rail.length-1),nv:4,thickness:.003})
+}}if(r&&Q.enabled.canards){
  let U={...v6CanardDefaults,...Q.canards};for(let[l,T]of wI)for(let h=0;h<U.count;h++){
  let base=U.form==="Original"||!r.design.full?v8CanardSurface(r,l,h,U,A.fZ+A.fr):wideCorner(r.design,l,h,U,true),id="Canard_"+T+"_"+(h+1);
  o(id,"Sculpted canard "+T+" · "+(h+1),"canards",base,hA(0,1,0),r.supportStat,{nu:36,nv:16,thickness:Math.max(.005,M)});
