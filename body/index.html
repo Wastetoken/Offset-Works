@@ -7864,6 +7864,61 @@ function v8RockerBuild(add,car,A,Q,side,label,front,rear,z,F,K,Y,N,support,res,z
   }
  }
 }
+// Work in canonical metres. A front blade attaches to the fascia, then
+// leaves it before the arch. Its entire trailing edge must clear the side.
+function canardEnvelope(car,mark,parts,side){
+ let outside=0;
+ for(const part of parts){
+  if(part.family!=='frontFlare'&&part.family!=='frontBumper')continue;
+  outside=Math.max(outside,side>0?part.box.max.x:-part.box.min.x)
+ }
+ for(let j=0;j<=12;j++){
+  const z=mark.fZ+mark.fArch*j/12;
+  for(let k=0;k<=10;k++){
+   const x=car.sample(side>0?'R':'L',mark.fy+mark.fr*(k/6-.5),z);
+   if(x!=null&&x<car.bodyW*.65)outside=Math.max(outside,x)
+  }
+ }
+ let radius=mark.fr;
+ const corner=wfScanStock().corners.get(side>0?'FL':'FR');
+ if(corner?.valid){
+  const cfg=wfSettings(),p=cfg.enabled?cfg.front:wfDefault().front;
+  const {targetWidth,outer}=wheelDimensions(corner,p);
+  const tilt=Math.abs(Oo(p.camber));
+  outside=Math.max(outside,side*corner.center.x+$A(p.offset)+targetWidth*.5*Math.cos(tilt)+outer*Math.sin(tilt));
+  radius=Math.max(radius,outer)
+ }
+ return {outside:Math.max(outside,car.bodyW*.45),wheel:mark.fZ+radius}
+}
+function canardExit(source,side,p,slot,limit){
+ const width=$A(p.reach)*(1-.085*slot);
+ const exitWidth=kA(width*.46,.025,.078);
+ const endX=limit.outside+.016;
+ const last=source(1,0),start=source(.56,0);
+ const endZ=Math.min(last.z-.018,limit.wheel-.014)-.25*$A(p.sweep);
+ const rise=Math.max(.012,(start.z-endZ)*Math.tan(Oo(p.attack))*.42);
+ const blade=(u,v)=>{
+  const point=source(u,v);
+  // Begin the outside sweep early. The root stays seated through the
+  // mounting flange, then peels away and runs parallel to the tire.
+  const leave=bA(.58,.18,v);
+  const out=tC((u-leave)/(.88-leave));
+  const x=endX+exitWidth*v+.004*(u-1);
+  point.x=side*bA(side*point.x,x,out);
+  if(u>.56){
+   const t=(u-.56)/.44,from=source(.56,v);
+   point.z=bA(from.z,endZ-.008*v,t);
+   point.y=bA(point.y,last.y+rise+v*($A(p.cup)*.55+.005),tC(t));
+  }
+  return point
+ };
+ blade.mount=(u,v)=>{
+  const t=.58*u;
+  if(source.mount)return source.mount(t,v);
+  const point=source(t,0);point.y+=$A(p.rootFlange)*v;point.x-=side*.003*v;return point
+ };
+ return blade
+}
 function v8CanardSurface(r,side,slot,p,wheelFront){
  // Root advances from nose to wheel. The trailing tip sweeps up and out,
  // matching a formed aerodynamic blade instead of a short rectangular tab.
@@ -8340,12 +8395,14 @@ for(let j=0;j<slots.length;j++){
  };
  o("Front_Lip_Endplate_"+h,"Splitter fence "+h,"splitter",fence,hA(T,0,0),r.supportStat,{nu:8*(rail.length-1),nv:4,thickness:.003})
 }}if(r&&Q.enabled.canards){
- let U={...v6CanardDefaults,...Q.canards};for(let[l,T]of wI)for(let h=0;h<U.count;h++){
- let base=U.form==="Original"||!r.design.full?v8CanardSurface(r,l,h,U,A.fZ+A.fr):wideCorner(r.design,l,h,U,true),id="Canard_"+T+"_"+(h+1);
+ let U={...v6CanardDefaults,...Q.canards};for(let[l,T]of wI){
+ const limit=canardEnvelope(P,A,C,l);
+ for(let h=0;h<U.count;h++){
+ const source=U.form==="Original"||!r.design.full?v8CanardSurface(r,l,h,U,A.fZ+A.fr):wideCorner(r.design,l,h,U,true),base=canardExit(source,l,U,h,limit),id="Canard_"+T+"_"+(h+1);
  o(id,"Sculpted canard "+T+" · "+(h+1),"canards",base,hA(0,1,0),r.supportStat,{nu:36,nv:16,thickness:Math.max(.005,M)});
  if(U.rootFlange>0)o(id+"_Mount","Canard blended mounting flange "+T,"canards",base.mount||((a,b)=>{let p=base(a,0);p.y+=$A(U.rootFlange)*b;p.x-=l*.003*b;return p}),hA(l,0,0),r.supportStat,{nu:32,nv:5,thickness:Math.max(.002,M)});
  if(U.tipFence>0)o(id+"_Rolled_Edge","Swept carbon blade return "+T,"canards",(a,b)=>{let p=base(a,1);const h=$A(U.tipFence)*.62*tC(a);p.y+=h*b;p.x+=l*.003*b*tC(a);return p},hA(l,0,0),r.supportStat,{nu:32,nv:9,thickness:Math.max(.003,M)});
- }}
+ }}}
 if(j[-1]&&Q.enabled.canards&&Q.canards.rear)for(const [side,id] of wI){
  const blade=wideCorner(j[-1].design,side,0,Q.canards,false);
  o("Canard_Rear_"+id,"Rear corner blade "+id,"canards",blade,hA(0,1,0),j[-1].supportStat,{nu:32,nv:14,thickness:Math.max(.005,M)});
@@ -8734,16 +8791,20 @@ function wfOrientAsset(asset,p,side){
  return{M,width:asset.metadata?Number(asset.metadata.widthInch)*.0254:w,radius:asset.metadata?Number(asset.metadata.diameterInch)*.0127:r*.96,outer:r};
 }
 function wfMesh(p,g,name){const o=new GQ(g,p.material);o.name=name||p.sourceName||p.name||'Wheel geometry';o.castShadow=true;o.receiveShadow=true;return o;}
-function wfBuildCorner(c,p){
- const mount=new sB();mount.name='Mount_'+c.id;mount.position.copy(c.center);mount.position.x+=c.side*p.offset/1000;
- const cam=new sB();cam.name='Camber_'+c.id;cam.rotation.z=-c.side*p.camber*Math.PI/180;
- const spin=new sB();spin.name='Spin_'+c.id;spin.userData={role:'spin',localAxis:[1,0,0],rotationProperty:'rotation.x',positiveForward:true};mount.add(cam);cam.add(spin);
+function wheelDimensions(c,p){
  const asset=WF.assets.get(p.asset),orient=asset?wfOrientAsset(asset,p,c.side):null;
  const baseWidth=orient?orient.width+Math.max(.012,c.width-c.rimWidth):c.width;
  const targetWidth=kA(baseWidth+p.width/1000,.07,.62),xScale=targetWidth/c.width;
  const rimTarget=orient?kA(orient.width+p.width/1000,.055,.60):c.rimWidth*xScale;
  let outer=c.radius,bead=c.tireMin;
  if(orient){bead=Math.max(.07,orient.radius);outer=Math.max(c.radius,orient.outer+.024,bead+.027);}
+ return {asset,orient,targetWidth,xScale,rimTarget,outer,bead}
+}
+function wfBuildCorner(c,p){
+ const mount=new sB();mount.name='Mount_'+c.id;mount.position.copy(c.center);mount.position.x+=c.side*p.offset/1000;
+ const cam=new sB();cam.name='Camber_'+c.id;cam.rotation.z=-c.side*p.camber*Math.PI/180;
+ const spin=new sB();spin.name='Spin_'+c.id;spin.userData={role:'spin',localAxis:[1,0,0],rotationProperty:'rotation.x',positiveForward:true};mount.add(cam);cam.add(spin);
+ const {asset,orient,targetWidth,xScale,rimTarget,outer,bead}=wheelDimensions(c,p);
  // A welded wheel/tire mesh contains the old hub. Replace it as a unit.
  const useNative=c.nativeTire&&c.tireMin>c.radius*.45;
  for(const part of c.pieces){
@@ -8788,7 +8849,7 @@ function wfSchedule(){if(WF.pending)return;WF.pending=true;requestAnimationFrame
 function wfTick(){if(!WF.rolling||!wfSettings().enabled)return;const t=performance.now(),dt=Math.min(.05,(t-(WF.last||t))/1000);WF.last=t;WF.phase+=dt*2.4;for(const w of WF.slots)w.spin.rotation.x=WF.phase;pP=true;}
 function wfStatus(){const e=document.getElementById('wfStatus');if(!e)return;const cache=WF.cache,valid=cache?[...cache.corners.values()].filter(c=>c.valid):[];e.textContent=(wfSettings().enabled?WF.slots.filter(w=>w.mount.visible).length+' preview wheels • ':valid.length+' detected wheels • ')+ (WF.warnings.length?WF.warnings.join(' | '):'native wheel geometry retained; brakes unchanged');const d=document.getElementById('wfDimensions');if(d)d.innerHTML=['front','rear'].map(ax=>{const w=WF.slots.find(v=>v.corner.axle===ax),c=valid.find(v=>v.axle===ax);return '<div class="row"><span>'+ax+'</span><b>'+(w?w.info.widthMm+' mm ('+(w.info.widthMm/25.4).toFixed(1)+' in) • rim '+w.info.rimWidthMm+' mm':c?Math.round(c.width*1000)+' mm ('+(c.width/.0254).toFixed(1)+' in)':'—')+'</b></div>'}).join('')}
 async function wfImport(file,target='both'){
- if(!file)return;try{const buffer=await file.arrayBuffer();if(new DataView(buffer).getUint32(0,true)!==1179937895)throw Error('Choose one binary wheel GLB from Wheel Studio.');const result=await Kl.parseAsync(buffer,'');const key='wheel_'+lz(buffer),name=file.name||'Imported wheel';const a=wfReadAssetScene(result.scene,key,name,buffer);WF.assets.set(key,a);const c=wfSettings();c.enabled=true;if(target!=='rear'){c.front.asset=key;c.front.axis='Auto';c.front.flip=false}if(target!=='front'){c.rear.asset=key;c.rear.axis='Auto';c.rear.flip=false}UB();wfRefresh();if(GD==='wheels')mC();qQ(name+' imported • independent rim geometry');return key}catch(e){console.error(e);qQ('Wheel import failed: '+e.message);throw e}
+ if(!file)return;try{const buffer=await file.arrayBuffer();if(new DataView(buffer).getUint32(0,true)!==1179937895)throw Error('Choose one binary wheel GLB from Wheel Studio.');const result=await Kl.parseAsync(buffer,'');const key='wheel_'+lz(buffer),name=file.name||'Imported wheel';const a=wfReadAssetScene(result.scene,key,name,buffer);WF.assets.set(key,a);const c=wfSettings();c.enabled=true;if(target!=='rear'){c.front.asset=key;c.front.axis='Auto';c.front.flip=false}if(target!=='front'){c.rear.asset=key;c.rear.axis='Auto';c.rear.flip=false}UB();wfRefresh();if(target!=='rear'&&IQ.enabled.canards)Jl();if(GD==='wheels')mC();qQ(name+' imported • independent rim geometry');return key}catch(e){console.error(e);qQ('Wheel import failed: '+e.message);throw e}
 }
 function wfUI(P){
  const c=wfSettings();wfScanStock();
@@ -8797,11 +8858,11 @@ function wfUI(P){
  P.innerHTML=LD('Wheel fitment','FRONT / REAR')+'<p class="hint">Fit the wheels to your actual widebody in the viewport. Source meshes stay untouched; camber is a static parent above a centered local-X rolling pivot.</p><div class="row"><label><input id="wfEnable" type="checkbox" '+(c.enabled?'checked':'')+'> Enable wheel fitment</label></div><p id="wfStatus" class="hint"></p><div id="wfDimensions" class="stats"></div>'+VQ('Import Wheel Studio GLB','<input id="wfFile" type="file" accept=".glb,model/gltf-binary" hidden><label>Apply imported rim to <select id="wfTarget"><option value="both">Both axles</option><option value="front">Front axle</option><option value="rear">Rear axle</option></select></label><button id="wfImport" class="primary" style="width:100%;margin-top:8px">↑ Import assembled wheel .glb</button><p class="hint">Wheel Studio exports in meters with +Z facing outward. Stock tires are retained and reshaped to the imported bead where available.</p>')+
  ['front','rear'].map(ax=>VQ(ax==='front'?'Front axle':'Rear axle','<label>Rim <select data-wf="'+ax+'.asset" style="width:100%">'+opt(c[ax].asset)+'</select></label>'+slider(ax,'width','Width change (mm)',-100,180,1)+slider(ax,'offset','Outward offset (mm)',-100,150,1)+slider(ax,'camber','Camber (°)',-18,8,.1)+'<label>Imported rim axis <select data-wf="'+ax+'.axis">'+['Auto','X','Y','Z'].map(v=>'<option '+(c[ax].axis===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="row">Flip import face <input data-wf="'+ax+'.flip" type="checkbox" '+(c[ax].flip?'checked':'')+'></label><button data-resetwf="'+ax+'" style="width:100%">Reset axle fitment</button>')).join('')+
  VQ('Rolling test & export','<div class="tools"><button id="wfRoll">'+(WF.rolling?'Stop':'Preview')+' roll</button><button id="wfExport" class="primary">Fitted ZIP ↓</button><button id="wfGame">Game hubs ZIP ↓</button></div><p class="hint">Game hubs exports centered wheels in meters. Apply stance and camber to a stationary parent using wheel-fitment.json. Fitted ZIP retains vehicle placement. Drive Spin_FL / Spin_FR / Spin_RL / Spin_RR on local X, not the static Camber or Mount node. Whole-kit export includes the wheels when enabled. Positive offset moves outward. No physics or tire collision geometry is modified.</p>');
- DA('wfEnable').onchange=e=>{c.enabled=e.target.checked;UB();wfRefresh()};
+ DA('wfEnable').onchange=e=>{c.enabled=e.target.checked;UB();wfRefresh();if(IQ.enabled.canards)Jl()};
  DA('wfImport').onclick=()=>DA('wfFile').click();DA('wfFile').onchange=e=>{const file=e.target.files[0];e.target.value='';wfImport(file,DA('wfTarget').value).catch(()=>{})};
  P.querySelectorAll('[data-wf]').forEach(e=>{const [ax,key]=e.dataset.wf.split('.');const change=()=>{const val=e.type==='checkbox'?e.checked:e.type==='number'||e.type==='range'?Number(e.value):e.value;c[ax][key]=val;c.enabled=true;DA('wfEnable').checked=true;for(const other of P.querySelectorAll('[data-wf]'))if(other!==e&&other.dataset.wf===e.dataset.wf&&other.type!=='checkbox')other.value=val;
- if((key==='camber'||key==='offset')&&WF.slots.length&&!WF.pending)wfPose(ax);else wfSchedule()};e.oninput=change;e.onchange=()=>{change();UB()}});
- P.querySelectorAll('[data-resetwf]').forEach(e=>e.onclick=()=>{c[e.dataset.resetwf]=wfDefault()[e.dataset.resetwf];UB();wfRefresh();mC()});
+ if((key==='camber'||key==='offset')&&WF.slots.length&&!WF.pending)wfPose(ax);else wfSchedule()};e.oninput=change;e.onchange=()=>{change();UB();if(ax==="front"&&IQ.enabled.canards)Jl()}});
+ P.querySelectorAll('[data-resetwf]').forEach(e=>e.onclick=()=>{c[e.dataset.resetwf]=wfDefault()[e.dataset.resetwf];UB();wfRefresh();if(IQ.enabled.canards)Jl();mC()});
  DA('wfRoll').onclick=()=>{if(!c.enabled){c.enabled=true;UB();wfRefresh()}WF.rolling=!WF.rolling;WF.last=performance.now();if(!WF.rolling){WF.phase=0;for(const w of WF.slots)w.spin.rotation.x=0;pP=true}DA('wfRoll').textContent=(WF.rolling?'Stop':'Preview')+' roll'};
  DA('wfExport').onclick=()=>wfExportZip();DA('wfGame').onclick=()=>wfExportZip(true);wfStatus();
 }
