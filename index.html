@@ -18,6 +18,30 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}iframe{position:absol
 @media(max-width:900px){header{gap:10px;flex-wrap:wrap;padding:7px 9px;min-height:0}.brand{gap:6px}.brand small{display:none}.brand strong{font-size:11px}.symbol{width:24px;height:24px;border-width:2px;font-size:16px}.tabno{display:none}nav{margin-left:auto;gap:2px}nav button{padding:7px 8px;font-size:12px}.actions{width:100%;margin:0;justify-content:flex-end}.status{flex:1;max-width:none;font-size:10px}.send,.axle,.photo-action{font-size:11px;padding:6px 8px}}
 @media(max-width:550px){.actions{flex-wrap:wrap}.photo-action{margin-right:auto}.status{flex-basis:100%;order:2;min-height:12px}}
 @media(max-width:360px){.brand strong{font-size:10px}nav button{font-size:11px;padding:6px}.symbol{display:none}}
+@media(max-width:900px){
+ header{gap:4px;padding:4px max(6px,env(safe-area-inset-right)) 5px max(6px,env(safe-area-inset-left))}
+ header .brand .symbol{display:none}header .brand strong{font-size:10px;letter-spacing:1px}
+ nav button{font-size:12px;min-height:36px;padding:4px 7px}
+ header .actions{gap:5px;flex-wrap:nowrap}
+ header .actions :is(button,select){min-width:0;min-height:36px;font-size:11px;padding:4px 7px}
+ header .actions .status{display:none}
+ header .actions .status[data-level=error]{display:block;flex-basis:100%;order:2}
+ header .actions:has(.status[data-level=error]){flex-wrap:wrap}
+ header .photo-action{margin-right:auto}
+ header .axle{max-width:26vw}
+ body{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:375px){
+ header .brand{display:none}nav{width:100%}nav button{flex:auto}
+ .actions .camera-symbol{margin:0}
+ .photo-action span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ header .actions .photo-action{width:40px}
+ header .axle{max-width:32vw}
+}
+@media(max-height:450px) and (min-width:600px) and (max-width:900px){
+ header .brand{display:none}header nav{margin:0}header .actions{width:auto;flex:1}
+ header .photo-action{margin-right:0}
+}
 </style>
 </head>
 <body>

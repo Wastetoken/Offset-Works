@@ -90,3 +90,11 @@ In Body Lab → Kit, choose one of four complete setups. All use the loaded vehi
 - **Evo Track** sets the front extensions to 70 mm per side and the rear to 36 mm. It pairs louvered front panels with twin canards and a chassis-mounted wing.
 
 Fascia style and Step shape remain editable independently. For a reference scene with multiple cars, isolate a single vehicle before importing. The generator expects one wheelbase per scan.
+
+## Mobile editing
+
+Choose a camera angle from the view selector. In Wheels, **Edit cut** converts the current pattern to editable points. **Fit** fills the drawing area with the selected cut. Drag points, pinch to zoom, drag empty space to pan, or use the arrow buttons to select close points. **Wheel** brings back the full face and controls. Use the Face panel to mirror, smooth, sweep, resize or nudge points. Turbine, Fork, Diamond and Twin slots replace the cutting pattern while retaining wheel dimensions. JSON stores the editable coordinates.
+
+In Body Lab, choose **Scan map** to use the expanded tracing space. Choose another view to return to the panels. Wind Tunnel stacks its controls and results below the chamber on small screens.
+
+Run `python tests/mobile-studios.py` with the repo served on port 8000 and Python Playwright installed. Set `OFFSET_URL` or `CHROMIUM_PATH` to override the defaults.

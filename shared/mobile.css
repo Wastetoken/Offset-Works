@@ -1,0 +1,118 @@
+.mobileViews,.cutShortcut,.cutTools{display:none}
+@media(max-width:900px){
+ html,body{max-width:100%;-webkit-text-size-adjust:100%}
+ button,select{touch-action:manipulation}
+ body header .brand,body header .mark,body header .project{display:none}
+ body header{height:46px;min-height:0;padding:4px 7px;gap:0}
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:46px minmax(0,1fr) 24px}
+ #app header :is(.header-actions,.actions),header .header-controls{width:100%;display:flex;gap:4px;justify-content:space-between}
+ #app header button,body header .header-controls button{flex:1 1 auto;min-width:0;padding:0 5px;height:37px;white-space:nowrap;font-size:12px}
+ #app header :is(#undo,#redo){font-size:18px;flex:0 0 38px}
+ #app header :is(.desktop,#reset,.saveLabel){display:none}
+ #app .workbench{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55fr) minmax(0,45fr)}
+ #app .stage{grid-row:1;min-width:0;min-height:0}
+ #app .side{grid-row:2;min-width:0;border:0;border-top:1px solid #394049}
+ #app .workbench:not(.rightOpen) .right,#app .workbench.rightOpen .left{display:none}
+ #app .workbench.rightOpen .right{display:flex}
+ #app :is(.mobile,.mobile-panel){display:block}
+ #app .tabs{min-height:42px;flex-shrink:0}
+ #app .tabs button{min-width:0;padding:0 2px;letter-spacing:0;font-size:clamp(9px,2.7vw,12px);flex:1 1 auto}
+ #app .scroll,.panel{padding:12px 10px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+ #app .scroll button,.panel button,#app .scroll select,.panel select{min-height:36px}
+ #app .scroll input[type=range],.panel input[type=range]{min-height:26px}
+ #app .viewbar{left:7px;right:7px;top:6px;gap:4px;align-items:center;flex-wrap:nowrap}
+ #app .viewbar #viewButtons,#app .viewbar :is(.desktop,.desktopOnly){display:none}
+ #app .viewbar .mobileViews,#app .cutShortcut{display:block}
+ #app .viewbar .mobileViews{flex:1;min-width:0;max-width:165px;background:#181e25ed;color:#ffd1ae;border:1px solid #9c6849;padding:0 6px;border-radius:6px;height:37px;font:600 12px system-ui}
+ #app .viewbar :is(.tools,.view-buttons){margin-left:auto;flex-wrap:nowrap;gap:4px}
+ #app .viewbar button,#app .cutTools button{height:37px;min-width:41px;padding:0 8px;font-size:12px}
+ #app :is(.viewport-label,.stageTitle){top:50px;left:10px}
+ #app :is(.viewport-label h2,.stageTitle h1){font-size:14px}
+ #app :is(.viewport-label p,.stageTitle p,.measure,.legend,#statusDetail){display:none}
+ #app .statusbar{font-size:10px;padding:0 8px;gap:6px}
+ #app .statusbar>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app .bottom-overlay,#app .overlay{bottom:6px;left:7px;right:7px}
+ #app :is(.toolbox,.toolbar){padding:3px 6px;gap:5px}
+ #app :is(.toolbox,.toolbar) button{min-height:32px;padding:4px 7px;font-size:11px}
+ #app :is(.toolbox,.toolbar) input[type=range]{width:64px}
+ #app .sketch-help{bottom:6px;left:7px;right:7px;font-size:11px}
+ #app .drafting :is(.bottom-overlay,#wire,.cutShortcut){display:none}
+ #app .drawingCut .cutTools{display:flex;gap:4px}
+ #app .drawingCut .viewbar .mobileViews{max-width:125px}
+ #app .workbench.detail{grid-template-rows:minmax(0,1fr)}
+ #app .workbench.detail .side{display:none}
+ #app .aeroList{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .aeroCard{min-width:0}
+ #app #blueprint .zone-editor{top:48px;left:6px;right:6px;max-height:40%;overflow:auto}
+ body.wind .layout{display:flex;height:auto;flex-direction:column}
+ .wind #stage{height:51dvh;min-height:265px;flex:none}
+ .wind .overlay{flex-direction:column;top:7px;left:7px;right:7px;gap:6px}
+ .wind .views{order:-1;max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ .wind .views button{font-size:11px;padding:0;height:37px}
+ .wind .badge{width:fit-content;max-width:100%;font-size:10px;padding:4px 7px}
+ .wind .badge b,.wind .overlay br{display:none}
+ .wind .panel{width:100%;overflow:visible;min-width:0}
+ .wind .bottom{grid-template-columns:1fr;overflow:visible}
+ .wind .bottom>div{min-height:150px}
+ body #offset-photo{grid-template-columns:minmax(0,1fr);grid-template-rows:46px minmax(0,47fr) minmax(0,53fr)}
+ body #offset-photo .phbar{padding:4px 6px;gap:4px}
+ body #offset-photo .phbar :is(small,strong){display:none}
+ body #offset-photo .phbar button{min-height:36px;flex:auto;padding:4px 6px;font-size:12px}
+ body #offset-photo .phside{min-height:0;padding:10px}
+ body #offset-photo .phside button{min-height:36px}
+}
+@media(max-width:380px){
+ #app header button,#app .viewbar button,#app .cutTools button{font-size:11px;padding:0 4px}
+ #app .viewbar .mobileViews{padding:0 2px;font-size:11px}
+ #app header .offset-photo-open{font-size:10px}
+ #app .statusbar>*:last-child{display:none}
+}
+@media(max-height:450px) and (max-width:960px){
+ #app .workbench:not(.detail){grid-template-columns:minmax(0,1fr) minmax(270px,40%);grid-template-rows:minmax(0,1fr)}
+ #app .workbench .side{grid-row:1;grid-column:2}
+ #app .workbench .stage{grid-column:1;grid-row:1}
+ #app :is(.viewport-label,.stageTitle){display:none}
+ #app .tabs button{font-size:9px}
+ body #offset-photo{grid-template-columns:minmax(0,1fr) minmax(255px,42%);grid-template-rows:44px minmax(0,1fr)}
+}
+.cutDesign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0}
+.cutDesign span{grid-column:1/-1;color:#bbc6d2;font:11px system-ui;margin-top:7px}
+.cutDesign button{padding:7px 2px;font-size:12px}
+.stage.drafting .bottom-overlay{display:none}
+@media(min-width:901px){.stage.drawingCut .cutTools{display:flex;gap:4px}}
+@media(max-width:900px){
+ .cutDesign{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #app .stage.drawingCut .viewbar{gap:3px}
+ #app .stage.drawingCut .cutTools button{min-width:36px}
+}
+.nodeTools{display:none}
+@media(max-width:900px){
+ #app .detail .customDrawing .nodeTools{display:flex;align-items:center;position:absolute;bottom:5px;left:6px;right:6px;gap:5px;z-index:2;justify-content:center}
+ #app .nodeTools button{height:37px;min-width:40px;font-size:14px}
+ #pointReadout{font:11px var(--mono);color:#ffbc92;white-space:nowrap;background:#151920e6;padding:5px}
+ #app .detail .sketch-help{display:none}
+ #app .drafting:not(.customDrawing) .cutTools{display:none}
+ #app .drawingCut:not(.customDrawing) .cutShortcut{display:block}
+ #app .drafting:not(.customDrawing) .sketch-help{font-size:0}
+ #app .drawingCut:not(.customDrawing) .sketch-help:after{content:"Tap Edit cut to move points";font-size:11px}
+ #app .viewport-label{display:none}
+ #app .presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .preset{min-width:0}
+ #app .preset canvas{width:100%;max-width:125px}
+}
+@media(max-width:900px){
+ #app .workbench:has(#blueprint.open){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #app .workbench:has(#blueprint.open) :is(.side,.overlay,.bluehelp){display:none}
+ #app #blueprint .zone-editor :is(button,select){min-height:34px;font-size:11px;padding:4px 6px}
+ #app #blueprint .zone-primary>label{display:none}
+ #app #blueprint .zone-primary select{flex:1;min-width:125px}
+ #app #blueprint .zone-editor{max-height:36%;overscroll-behavior:contain}
+ #app #blueprint :is(.zone-actions,.zone-primary){gap:4px}
+ #app .side .scroll :is(input,select,button){max-width:100%}
+ #app .scroll,.wind .panel,body #offset-photo .phside{touch-action:pan-y pinch-zoom}
+ .wind .bottom>div{overflow-wrap:anywhere}
+ .wind .row select,body #offset-photo .phrow select{min-width:0;max-width:58%}
+}
+@media(max-width:900px) and (max-height:450px){
+ #app #blueprint .zone-editor{max-height:28%}
+}

@@ -227,7 +227,9 @@ async function open(){
  }`});
  const qMix=new T.Mesh(quad.geometry,mixMat),qOut=new T.Mesh(quad.geometry,displayMat);accumScene.add(qMix);displayScene.add(qOut);
  function halton(n,b){let f=1,v=0;while(n>0){f/=b;v+=f*(n%b);n=Math.floor(n/b)}return v;}
- const sampleLimit=()=> $('quality').value==='fast'?1:Math.max($('quality').value==='ultra'?48:24,$('dof').checked?+$('dofquality').value:0);
+ // Keep phone previews responsive. PNG capture has a separate full sample budget.
+ const sampleLimit=()=> $('quality').value==='fast'?1:
+  innerWidth<=900&&!$('dof').checked?($('quality').value==='ultra'?8:4):Math.max($('quality').value==='ultra'?48:24,$('dof').checked?+$('dofquality').value:0);
  const lensCamera=camera.clone();
  function sampleCamera(n,sz){
   lensCamera.copy(camera,false);lensCamera.updateMatrixWorld(true);const P=lensCamera.projectionMatrix.elements;
