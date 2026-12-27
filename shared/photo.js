@@ -97,11 +97,11 @@ async function open(){
  const unit=a.unitScale||1,base=Math.max(.01,R*unit),isWheel=a.kind==='wheel';
  const materialGroups=new Map(),materialDefaults=new Map(),photoDetail=new Map(),photoTextures=new Map();
  subject.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m?.isMeshStandardMaterial)continue;const name=m.name||('Material '+(materialGroups.size+1));if(!materialGroups.has(name))materialGroups.set(name,[]);materialGroups.get(name).push(m);
- const finish=a.getFinish?.(name),strength=finish?.grain??.25;materialDefaults.set(m,{color:m.color.clone(),roughness:m.roughness,metalness:m.metalness,clearcoat:m.clearcoat||0,normalScale:m.normalScale?.clone(),detail:strength});
+ a.configureSurfaceMaterial?.(m,o);const finish=a.getFinish?.(name),strength=finish?.grain??.25;materialDefaults.set(m,{color:m.color.clone(),roughness:m.roughness,metalness:m.metalness,clearcoat:m.clearcoat||0,normalScale:m.normalScale?.clone(),detail:strength});
  const u={value:strength};photoDetail.set(m,u);
  if(isWheel&&finish){m.normalMap=null;m.roughnessMap=null;m.metalnessMap=null;m.flatShading=false;m.envMapIntensity=1;
  // Millimetre-space analytic machining lines, bandlimited by actual projected footprint.
- const radial=name==='center'||name==='cap',axial=name==='barrel'||name==='lip';const prev=m.onBeforeCompile;
+ const radial=name==='center'||name==='cap',axial=name==='barrel'||name==='lip';const prev=m.onBeforeCompile,prevKey=m.customProgramCacheKey();
  m.onBeforeCompile=sh=>{prev?.(sh);sh.uniforms.photoDetail=u;sh.vertexShader='varying vec3 phPartP;\n'+sh.vertexShader;sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nphPartP=position;');
  sh.fragmentShader='varying vec3 phPartP;uniform float photoDetail;\n'+sh.fragmentShader;
  sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
@@ -112,7 +112,7 @@ async function open(){
  sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  vec3 phDx=dFdx(phPartP),phDy=dFdy(phPartP);vec3 phAxis=${radial?'normalize(vec3(phPartP.xy+vec2(1e-6),0.0))':axial?'vec3(0.,0.,1.)':'vec3(0.,1.,0.)'};
  float phH=cos(phPhase)*phFilter*photoDetail*.00038;vec3 phSX=dFdx(-vViewPosition),phSY=dFdy(-vViewPosition),phR1=cross(phSY,normal),phR2=cross(normal,phSX);float phDet=dot(phSX,phR1);vec3 phSurfGrad=sign(phDet)*(phH*dFdx(phPhase)*phR1+phH*dFdy(phPhase)*phR2)/max(abs(phDet),1e-8);normal=normalize(normal-phSurfGrad);`);
- };m.customProgramCacheKey=()=> 'offset-macro-metal-v2-'+name;m.needsUpdate=true;
+ };m.customProgramCacheKey=()=> 'offset-macro-metal-v2-'+name+'|'+prevKey;m.needsUpdate=true;
  }else {for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap','clearcoatNormalMap','clearcoatRoughnessMap','emissiveMap','alphaMap']){const t=m[key];if(!t?.isTexture)continue;let c=photoTextures.get(t);if(!c){c=t.clone();c.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy?.()||1);c.needsUpdate=true;photoTextures.set(t,c);}m[key]=c;}}
  }});
  const materialSelect=$('material');for(const name of materialGroups.keys()){const opt=document.createElement('option');opt.value=opt.textContent=name;materialSelect.append(opt)}
