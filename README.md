@@ -79,3 +79,14 @@ For a regression check, load the BMW benchmark with V Wide and export the kit. E
 - Browser regression with the embedded BMW: 11 presets, 44 fender seams, 28,168 contact samples, zero above 3 mm (worst 2.74 mm). V Wide: 106 generated shells independently rebuilt with Manifold; 353 overlapping-bounds pairs, no invalid shell, largest residual intersection 0.07465 mm³. ZIP integrity and the GLB container lengths passed for all 18 exported GLBs.
 - Contrasting stock Chevelle (game asset with upgrades excluded): S Touring, V Wide and R Time Attack all pass the same shoulder-contact limit; the original rear trailing terminal warnings remain, as does a maximum 1.111 mm³ residual intersection with the fascia upper mount. These are not silently treated as a universal fit pass. Body lab is an asset authoring tool, not fabrication validation.
 - Run the included browser audit with Python Playwright installed and a Playwright Chromium browser (or set CHROMIUM_PATH). Start a local server with `python -m http.server 8000`; then run `python tests/body-edge-audit.py`. The optional `--vehicle path-to-car.glb` records contrasting-car warnings and exits nonzero if fit checks fail. Test results are local; no external model upload required.
+
+## Evo X design study
+
+In Body Lab → Kit, choose one of four complete setups. All use the loaded vehicle’s mounting rails, wheel openings and panel measurements. No donor meshes or textures are included.
+
+- **Evo Club** widens the lower grille toward the chin and sets the brake ducts low. Open front arches, a shallow sill fold, rear gills and a high pedestal wing complete the package.
+- **Evo Sprint** sets a short rectangular core below a broad painted brow. Its rear bumper has two horizontal outlets and a four-fin diffuser.
+- **Evo Rally** narrows the grille toward the bottom and pairs it with slim arches, a raised rear sill end and a smaller wing. The bumper carries its own chin without a separate splitter.
+- **Evo Track** sets the front extensions to 70 mm per side and the rear to 36 mm. It pairs louvered front panels with twin canards and a chassis-mounted wing.
+
+Fascia style and Step shape remain editable independently. For a reference scene with multiple cars, isolate a single vehicle before importing. The generator expects one wheelbase per scan.

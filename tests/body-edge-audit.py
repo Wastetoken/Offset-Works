@@ -8,7 +8,7 @@ parser.add_argument("--preset",action="append",help="Repeat to restrict presets.
 args=parser.parse_args()
 out=pathlib.Path(args.output);out.mkdir(exist_ok=True,parents=True)
 vehicle=args.vehicle
-names=args.preset or ['S Touring','D Spec','Evo Club','V Wide','D Pro','R Time Attack','Rivet Circuit','Flush Street','Box Touring','Attack Aero','Retro Club']
+names=args.preset or ['S Touring','D Spec','Evo Club','Evo Sprint','Evo Rally','Evo Track','V Wide','D Pro','R Time Attack','Rivet Circuit','Flush Street','Box Touring','Attack Aero','Retro Club']
 failures=[]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
@@ -25,7 +25,11 @@ with sync_playwright() as p:
   print(name,[(x['id'],x['misses'],x['maxMm']) for x in r['seats']],'skipped',r['skipped'],'unchecked',r['fit']['unchecked'],flush=True)
   (out/(name+'.json')).write_text(json.dumps(r,indent=2))
   if not r['seats'] or any(seat['misses'] for seat in r['seats']) or r['fit']['unchecked'] or r['skipped']: failures.append(name)
-  if name=='V Wide':
+  if name in ('Evo Club','Evo Sprint','Evo Rally','Evo Track'):
+   style='Club' if name=='Evo Track' else name.split()[1]
+   actual=page.evaluate('()=>{const p=__bodylab.state.p;return [p.frontBumper.profile,p.skirts.profile]}')
+   if actual!=[style,'Club']: failures.append(name+' profile selection')
+  if name in ('V Wide','Evo Club','Evo Sprint','Evo Rally','Evo Track'):
    page.locator('[data-view=front]').click(timeout=120000);page.wait_for_timeout(400)
    page.locator('#viewport').screenshot(path=str(out/(name+'-front.png')),timeout=120000)
    # Rebuild real solid geometry from generated scene: bounds, positivity,
@@ -51,7 +55,8 @@ with sync_playwright() as p:
      return {solids:solids.length,pairs,triangles,nonFinite,bad,worst,overlaps}
    }''')
    if results['bad'] or results['nonFinite'] or results['worst']>.1: failures.append(name+' solid audit')
-   print('SOLID AUDIT',json.dumps(results),flush=True);(out/'solid-audit.json').write_text(json.dumps(results,indent=2))
+   print('SOLID AUDIT',json.dumps(results),flush=True);(out/('solid-audit.json' if name=='V Wide' else name+'-solids.json')).write_text(json.dumps(results,indent=2))
+   if name!='V Wide': continue
    with page.expect_download(timeout=180000) as d: page.locator('#exportAll').click(timeout=120000)
    path=out/'V-Wide.zip';d.value.save_as(path)
    with zipfile.ZipFile(path) as z:
