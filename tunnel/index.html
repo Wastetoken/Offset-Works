@@ -4325,7 +4325,18 @@ function smokeTransport(r,seedMode,wand){
  return {step,pixels,get density(){return src},seedCells}
 }
 
-const sceneTarget=new T.WebGLRenderTarget(1,1,{depthBuffer:true,stencilBuffer:false,type:T.HalfFloatType});sceneTarget.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
+// Volume mode uses an offscreen scene; the canvas AA does not apply to
+// that framebuffer. Resolve MSAA color and depth before the volume march.
+const sceneTarget=new T.WebGLRenderTarget(1,1,{depthBuffer:true,stencilBuffer:false,type:T.HalfFloatType});
+sceneTarget.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
+const volumeGL=renderer.getContext();
+const volumeSampleCounts=(()=>{try{
+ const color=Array.from(volumeGL.getInternalformatParameter(volumeGL.RENDERBUFFER,volumeGL.RGBA16F,volumeGL.SAMPLES));
+ const depth=Array.from(volumeGL.getInternalformatParameter(volumeGL.RENDERBUFFER,volumeGL.DEPTH_COMPONENT24,volumeGL.SAMPLES));
+ return color.filter(n=>depth.includes(n)&&n<=4&&n<=renderer.capabilities.maxSamples)
+}catch{return []}})();
+sceneTarget.samples=Math.max(0,...volumeSampleCounts);
+sceneTarget.resolveDepthBuffer=true;
 const postScene=new T.Scene(),postCam=new T.OrthographicCamera(-1,1,1,-1,0,1);
 const volumeMaterial=new T.ShaderMaterial({glslVersion:T.GLSL3,depthTest:false,depthWrite:false,uniforms:{
  colorTex:{value:sceneTarget.texture},depthTex:{value:sceneTarget.depthTexture},densityTex:{value:null},invProjection:{value:camera.projectionMatrixInverse},camWorld:{value:camera.matrixWorld},minBox:{value:vec()},maxBox:{value:vec()},densityGain:{value:1.4},clock:{value:0},cell:{value:.1}
