@@ -29,7 +29,15 @@ Create a new repository (suggested: `Offset-Works`), extract this archive to its
 
 Local test: from the extracted folder run `python -m http.server 8000` and open `http://localhost:8000/`.
 
-## Source snapshots
+## Release synchronization
+
+**Offset-Works main is the canonical production source.** Make and test app changes here, then merge to main. Each standalone repository has a GitHub Actions release workflow which pulls the canonical main every 15 minutes (and can be run manually with **Actions → Synchronize Offset Works release → Run workflow**). It copies the corresponding app and shared resources, adjusting only relative shared asset paths for the standalone root. A manifest at `/offset-release.json` records the canonical commit and file SHA-256 hashes. Vercel deploys the resulting standalone main commit. Do not edit mirrored application code directly in standalone repositories; it will be overwritten by the next successful sync.
+
+[Wheel Studio](https://offset-works-wheel-studio.vercel.app/) · [Body Lab](https://offset-body-lab.vercel.app/) · [Wind Tunnel](https://offset-wind-tunnel.vercel.app/) · [Combined workspace](https://offset-works.vercel.app/)
+
+Standalone import/export continues to work independently; direct GLB handoffs remain exclusive to the shared-origin combined workspace.
+
+## Original source snapshots
 
 The apps were copied from the current `main` branch of the original public repositories and patched only for integration.
 
@@ -45,4 +53,4 @@ The apps were copied from the current `main` branch of the original public repos
 - Sent Body Lab's BMW to Wind Tunnel; stock A and modified B plus kit loaded, rendered the assembled car, and switched A/B successfully.
 - Syntax checks passed for each app and the shared bridge.
 
-The test used the built-in BMW host and the browser desktop preview. This does not establish fit for every car, aerodynamic accuracy, or actual mobile GPU memory/performance. The Vercel deployment itself has not been executed.
+The test used the built-in BMW host and the browser desktop preview. This does not establish fit for every car, aerodynamic accuracy, or actual mobile GPU memory/performance. The combined workspace and standalone apps are deployed on Vercel.
