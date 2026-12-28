@@ -23,7 +23,7 @@ cases=[
 # front/back triangles, after deformation; exclude bevel/wall triangles.
 audit="""()=>{
  const w=__offsetWorks,d=w.dimensions(),g=w.root.getObjectByName('CNC face • radial cutouts + drilled bore').geometry,
- p=g.attributes.position,lo=d.hub*.86,hi=d.outer,dish=d.centerBack-d.offset;
+ p=g.attributes.position,lo=Math.max(d.hub*.86,d.lugR+d.mouth+.15),hi=d.outer,dish=d.centerBack-d.offset;
  const rad=(x,y)=>{let h=Math.max(0,Math.min(1,(Math.hypot(x,y)-lo)/(hi-lo)));return dish*h*h*(3-2*h)};
  let max=0,mean=0,N=0;
  for(let j=0;j<p.count;j+=3){

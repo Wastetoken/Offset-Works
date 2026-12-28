@@ -98,8 +98,16 @@ async function open(){
  const materialGroups=new Map(),materialDefaults=new Map(),photoDetail=new Map(),photoTextures=new Map();
  subject.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m?.isMeshStandardMaterial)continue;const name=m.name||('Material '+(materialGroups.size+1));if(!materialGroups.has(name))materialGroups.set(name,[]);materialGroups.get(name).push(m);
  a.configureSurfaceMaterial?.(m,o);const finish=a.getFinish?.(name),strength=finish?.grain??.25;materialDefaults.set(m,{color:m.color.clone(),roughness:m.roughness,metalness:m.metalness,clearcoat:m.clearcoat||0,normalScale:m.normalScale?.clone(),detail:strength});
- const u={value:strength};photoDetail.set(m,u);
- if(isWheel&&finish){m.normalMap=null;m.roughnessMap=null;m.metalnessMap=null;m.flatShading=false;m.envMapIntensity=1;
+ let amount=strength;
+ const coat=m.clearcoatNormalScale?.clone(),base=m.normalScale?.clone();
+ const u={get value(){return amount},set value(x){
+  amount=x;
+  if(isWheel&&m.normalMap&&base&&finish?.surface!=="Turned"){
+   m.normalScale.copy(base).multiplyScalar(x/Math.max(.001,strength));
+   if(coat)m.clearcoatNormalScale.copy(coat).multiplyScalar(x/Math.max(.001,strength));
+  }
+ }};photoDetail.set(m,u);
+ if(isWheel&&finish&&(!finish.surface||finish.surface==="Turned")){m.normalMap=null;m.roughnessMap=null;m.metalnessMap=null;m.flatShading=false;m.envMapIntensity=1;
  // Millimetre-space analytic machining lines, bandlimited by actual projected footprint.
  const radial=name==='center'||name==='cap',axial=name==='barrel'||name==='lip';const prev=m.onBeforeCompile,prevKey=m.customProgramCacheKey();
  m.onBeforeCompile=sh=>{prev?.(sh);sh.uniforms.photoDetail=u;sh.vertexShader='varying vec3 phPartP;\n'+sh.vertexShader;sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nphPartP=position;');
