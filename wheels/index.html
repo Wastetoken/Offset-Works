@@ -5007,7 +5007,7 @@ function updateLocalAssetStatus(){
   const key=el.dataset.localStatus,id=_[key],a=localAssets.attribution(id);
   const def=window.OffsetLocalAssets.definitions.find(x=>x.id===id),st=id&&localAssets.status(id);
   const ready=st&&st.startsWith('Original model');
-  if(key==='tireModel'&&!_.tirePrivate){const cat=window.OffsetTires.catalog[id];el.textContent=cat?cat.style+' · built in, ready to mount and export. Original Offset visual design, not a licensed scan.':'Custom built-in tire · ready.';el.classList.remove('warning');continue;}
+  if(key==='tireModel'){const cat=window.OffsetTires.catalog[id];el.textContent=_.tirePrivate&&ready?'Private model active · '+def.label:cat?cat.style+' · built in, ready to mount and export. Original Offset visual design, not a licensed scan.':'Custom built-in tire · ready.';el.classList.remove('warning');continue;}
   el.textContent=!id?'Built-in geometry ready.':def.label+': '+st+(ready?'':' A built-in '+(key==='tireModel'?'unbranded tire':'hardware')+' preview remains mounted. Import the exact file in Local model library to use the original.')+(a?.author?' · '+a.author.split(' (')[0]:'');
   el.classList.toggle('warning',!!id&&!ready);
   if(id&&!ready){const pick=document.createElement('button');pick.type='button';pick.textContent='Import original GLB / ZIP';pick.style.cssText='display:block;margin:6px 0 1px;width:100%;min-height:30px;border-color:var(--accent)';pick.onclick=()=>de('localAssetFiles')?.click();el.append(pick);}
@@ -5029,8 +5029,7 @@ function tirePanel(){
  assetPicker('tireModel','tire','Factory tire')+
  Rn('Fit & stance','<p class="hint">Choose a look, then fine-tune width and aspect independently. Width may be narrower than the rim for stretched drift fitment.</p><div class="presets" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">'+[['stretch','Stretched'],['low','Low profile'],['square','Square / balanced'],['meaty','Thick / meaty']].map(([k,v])=>'<button class="preset" type="button" data-tire-fit="'+k+'">'+v+'</button>').join('')+'</div>'+et('tireWidth','Nominal section width',5,'mm')+et('tireAspect','Sidewall / aspect ratio',5,'%')+'<div id="tireNote" class="hint"></div>')+
  Rn('Tire design',(_.tireModel?'':xl('tireBrand','Sidewall brand',t.brands)+xl('tirePattern','Tread family',t.patterns))+xl('tireLettering','Sidewall finish',t.lettering)+et('tireDepth','New groove depth',.5,'mm')+et('tireWear','Tread wear',1,'%')+et('tireRubber','Rubber roughness',.01,''))+
- '<p class="hint">Factory models include actual recessed tread geometry, molded model markings and dielectric rubber. Visual design only, not a certified tire specification or safe stretch recommendation.</p>'+
- '<details class="group"><summary>Optional private model library</summary><p class="hint">No import is needed for the factory catalog. Use this only if you want to replace the built-in design with your own authorized GLB locally.</p>'+yl('tirePrivate','Use my imported GLB instead')+assetImportPanel()+'</details>';
+ '<p class="hint">Factory models include actual recessed tread geometry, molded model markings and dielectric rubber. Visual design only, not a certified tire specification or safe stretch recommendation.</p>';
 }
 function applyTireFit(mode){
  const d=pn(),width=d.W;
@@ -5042,7 +5041,7 @@ function applyTireFit(mode){
 function updateTireNote(){
  const note=de('tireNote');if(!note)return;
  const f=tireFactory.fit(_,pn());
- note.textContent=f.label+' · sidewall '+f.height.toFixed(1)+' mm · overall Ø '+f.diameter.toFixed(1)+' mm · '+(f.stretchMm>0?f.stretchMm.toFixed(1)+' mm total stretch relative to bead width':'section '+(f.section-f.width).toFixed(1)+' mm wider than bead width')+' · grooves '+f.depth.toFixed(1)+' mm'+(Math.abs(f.section-f.requested)>.1?' · section adjusted within visual fit range':'')+(Math.abs(f.aspect-_.tireAspect)>.1?' · sidewall adjusted to clear flange':'');
+ note.textContent=f.label+' · sidewall '+f.height.toFixed(1)+' mm · overall Ø '+f.diameter.toFixed(1)+' mm · '+(f.stretchMm>0?f.stretchMm.toFixed(1)+' mm total stretch relative to bead width':'section '+(f.section-f.width).toFixed(1)+' mm wider than bead width')+' · grooves '+f.depth.toFixed(1)+' mm'+(Math.abs(f.section-f.requested)>.1?' · requested '+f.requested+' mm; visual limit '+f.section.toFixed(1)+' mm':'')+(Math.abs(f.aspect-_.tireAspect)>.1?' · sidewall adjusted to clear flange':'');
 }
 function stylePanel(){
  return '<div class="sectionTitle">Wheel presets <span>6 DESIGNS</span></div><div class="presets series">'+
@@ -5091,7 +5090,7 @@ function machiningPanel(){
   +'<p class="hint">Spoke marks follow continuous spokes. Choose Cap stamp for mesh or custom cuts.</p>');
 }
 function hardwarePanel(){
- return assetImportPanel()+Rn("Lug pockets",yl("showLugs","Install lug nuts")+assetPicker("lugModel","lug","Catalog lug nut")+(_.lugModel?"":xl("lugStyle","Nut style",choices.lugStyle))
+ return assetImportPanel()+Rn("Private model compatibility",yl("tirePrivate","Use stored private tire override (if available)"))+Rn("Lug pockets",yl("showLugs","Install lug nuts")+assetPicker("lugModel","lug","Catalog lug nut")+(_.lugModel?"":xl("lugStyle","Nut style",choices.lugStyle))
   +et("recess","Seat depth",.5,"mm")+et("pocket","Pocket Ø",.5,"mm")
   +et("lugSize","Nut outside Ø",.5,"mm")+(_.lugModel?"<p class=\"hint\">Source proportions are retained; nut diameter is fitted to the pocket.</p>":et("lugHeight","Nut height",.5,"mm"))
   +et("clock","Lug rotation",1,"°")+et("relief","Relief drill Ø",.5,"mm")

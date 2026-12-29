@@ -11,6 +11,7 @@ with sync_playwright() as pw:
  pg.locator('[data-tab=tires]').click()
  ids=pg.locator('[data-key=tireModel] option').evaluate_all('(es)=>es.map(e=>e.value).filter(Boolean)')
  assert len(ids)==8
+ assert pg.locator('#localAssetFiles').count()==0 and 'import' not in pg.locator('#leftContent').inner_text().lower()
  def mounted(id):pg.wait_for_function('id=>__offsetWorks.root.children.find(x=>x.userData.component==="tire")?.children[0]?.userData.factoryCatalog===id',arg=id,timeout=120000)
  def snap(id):
   for view in ['side','3d','front']:
