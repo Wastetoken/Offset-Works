@@ -87,6 +87,38 @@ with sync_playwright() as pw:
         verify()
         print(name, page.locator('#polyCount').inner_text(),flush=True)
     page.locator('[data-tab=hardware]').tap()
+    # Exercise both flange placements and the thickest shell in the UI.
+    for mount, profile, style, size, wall in [
+        ('Rear','Stepped','Round',14,9),('Front','Reverse','Hex',7,3),
+        ('Front','Stepped','12-point',9,5.5)
+    ]:
+        page.locator('[data-tab=fit]').tap()
+        change(dict(centerMount=mount))
+        page.locator('[data-tab=halves]').tap()
+        change(dict(profile=profile,wall=wall))
+        page.locator('[data-tab=hardware]').tap()
+        change(dict(boltStyle=style,boltSize=size))
+        clearance = page.evaluate("""()=>{
+          const w=__offsetWorks, d=w.dimensions(), s=w.state();
+          let gap=Infinity;
+          for(const name of ['Perimeter bolt heads','Perimeter washers']){
+            const attr=w.root.getObjectByName(name).geometry.attributes;
+            const p=attr.position, n=attr.normal;
+            const top=(s.centerMount==='Rear'?d.joint+4:d.centerTop+d.bevel)+(name.endsWith('heads')?6:1);
+            let land=0;
+            for(let i=0;i<p.count;i++){
+              gap=Math.min(gap,d.seatR-2-s.wall-Math.hypot(p.getX(i),p.getY(i)));
+              if(Math.abs(p.getZ(i)-top)<.0001){
+                land++;
+                if(n.getZ(i)<.99999)throw Error('Sloping fastener land');
+              }
+            }
+            if(!land)throw Error('Missing top land');
+          }
+          return gap;
+        }""")
+        assert clearance>=.999, (profile, mount, style, clearance)
+        print(mount,profile,style,'washer clearance (mm)',round(clearance,3),flush=True)
     change(dict(showLugs=False,lugs=4,pcd=90,lugHole=19,pocket=42,recess=26,relief=15,clock=-31))
     verify()
     assert page.evaluate('__offsetWorks.root.children.find(x=>x.userData.component==="lugs").children.length')==0
@@ -134,7 +166,14 @@ with sync_playwright() as pw:
     center=next(m for m in doc['materials'] if m.get('name')=='center')
     assert center['pbrMetallicRoughness']['metallicFactor']==0
     assert all('bufferView' in img for img in doc['images'])
-    assert center['normalTexture']['scale']>0
+    strength = recipe['finishes']['center']['grain']*.24
+    assert abs(center['normalTexture']['scale']-strength)<1e-6
+    coat = center['extensions']['KHR_materials_clearcoat']
+    assert abs(coat['clearcoatNormalTexture']['scale']-.68*strength)<1e-6
+    assert coat['clearcoatRoughnessFactor']>=.35
+    seal = next(m for m in doc['materials'] if m.get('name')=='EPDM seal')
+    assert seal['pbrMetallicRoughness']['metallicFactor']==0
+    assert seal['pbrMetallicRoughness']['roughnessFactor']>=.55
     assert 'metallicRoughnessTexture' in center['pbrMetallicRoughness']
     assert 'clearcoatNormalTexture' in center['extensions']['KHR_materials_clearcoat']
     assert next(n['extras']['designRecipe'] for n in doc['nodes'] if 'designRecipe' in n.get('extras',{}))==recipe

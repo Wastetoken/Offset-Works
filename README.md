@@ -130,3 +130,12 @@ The first six tiles under **Face** load complete editable designs. Bronze twin, 
 - The GLB includes the editable design in its root metadata. The millimeter DXF separates lug through-bores, counterbores and relief drills. Neither output certifies a wheel for manufacture or vehicle use.
 
 Run `python tests/wheel-design-audit.py --url http://127.0.0.1:8000/wheels/` with Python Playwright and Chromium. The same test accepts a standalone URL. The hub reflection check in `tests/wheel-hub-audit.py` includes the enlarged flat mounting pad.
+
+## Wheel Studio macro finishing
+
+- In **Face**, use **Inside radius** for the minimum tool radius on tight corners and **Window rounding** for the overall window shape. Both at zero give a pointed sketch. **Window chamfer** sets the width of the 45° edge on each side independently of **Hub & rim bevel**. The defaults are 3 mm inside radius and 1.2 mm chamfer. Short segments and narrow corners limit the cut. The DXF describes the face outline in 2D. Inspect the GLB for the edge profile.
+- Existing designs pick up the finer powder relief at half the previous normal strength. The satin coat spreads reflections over a wider area. Bolt heads and washers use flat lands with a fine steel grain. The assembly circle moves inward if the lip would clip a washer. The lug PCD stays fixed.
+- Photo Mode restores camera position before applying the focus distance. Wheel focus below one meter displays in millimeters. An imported metallic EPDM seal returns to a dielectric with roughness of at least 0.55. Look overrides stay local to Photo Mode.
+- Studio and Ultra integrate the optical samples in linear HDR. A depth-aware filter fills gaps between aperture samples and bypasses the focal plane. Fast uses a pinhole preview. PNG capture has its own sample budget, including 64 rays on Ultra. The profiler reports one redraw.
+
+Serve the repository over HTTP and run `python tests/wheel-macro-audit.py --capture --width 576` with Python Playwright, Chromium and Pillow for a reduced-size Ultra check. This size includes image checks for repeated edges and lettering sharpness. Omit `--width 576` for 3840 × 2560. The test reconstructs a custom three-spoke wheel from an older recipe and imports a 135 mm, f/16 macro look. Check the cap lettering and both defocused chrome rings in the resulting PNG. For the standalone app, pass its root URL with `--url`.
