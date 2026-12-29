@@ -9091,7 +9091,7 @@ function wfReadAssetScene(scene,key,name,buffer){
  scene.updateMatrixWorld(true);const box=new sE(),pieces=[];let metadata=null;
  scene.traverse(o=>{if(o.userData?.diameterInch&&o.userData?.widthInch)metadata=o.userData;if(!o.isMesh||!o.geometry?.attributes.position)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);
  if(o.matrixWorld.determinant()<0){const idx=g.index;if(idx){for(let i=0;i<idx.count;i+=3){const b=idx.getX(i+1);idx.setX(i+1,idx.getX(i+2));idx.setX(i+2,b)}}else{const ix=[];for(let i=0;i<g.attributes.position.count;i+=3)ix.push(i,i+2,i+1);g.setIndex(ix)}}
- g.computeBoundingBox();box.union(g.boundingBox);pieces.push({geo:g,material:o.material,name:o.name});});
+ g.computeBoundingBox();box.union(g.boundingBox);pieces.push({geo:g,material:o.material,name:o.name,isTire:(()=>{for(let x=o;x;x=x.parent){if(x.userData?.role==="tire"||/^Tire \|/.test(x.name))return true}return (Array.isArray(o.material)?o.material:[o.material]).some(m=>/^Tire (sidewall rubber|tread rubber|inner liner)/.test(m?.name||""))})()});});
  if(!pieces.length||box.isEmpty())throw Error('No usable wheel meshes in GLB');
  const size=box.getSize(hA()),axis=metadata?'Z':['X','Y','Z'].sort((a,b)=>size[a.toLowerCase()]-size[b.toLowerCase()])[0];
  let scale=1;const largest=Math.max(size.x,size.y,size.z);if(largest>10)scale=.001;else if(largest>2)scale=.01;
@@ -9110,11 +9110,12 @@ function wfOrientAsset(asset,p,side){
 function wfMesh(p,g,name){const o=new GQ(g,p.material);o.name=name||p.sourceName||p.name||'Wheel geometry';o.castShadow=true;o.receiveShadow=true;return o;}
 function wheelDimensions(c,p){
  const asset=WF.assets.get(p.asset),orient=asset?wfOrientAsset(asset,p,c.side):null;
- const baseWidth=orient?orient.width+Math.max(.012,c.width-c.rimWidth):c.width;
+ const importedTire=asset?.metadata?.tire&&asset.pieces.some(o=>o.isTire);
+ const baseWidth=orient?(importedTire?asset.metadata.tire.section*.001:orient.width+Math.max(.012,c.width-c.rimWidth)):c.width;
  const targetWidth=kA(baseWidth+p.width/1000,.07,.62),xScale=targetWidth/c.width;
  const rimTarget=orient?kA(orient.width+p.width/1000,.055,.60):c.rimWidth*xScale;
  let outer=c.radius,bead=c.tireMin;
- if(orient){bead=Math.max(.07,orient.radius);outer=Math.max(c.radius,orient.outer+.024,bead+.027);}
+ if(orient){bead=Math.max(.07,orient.radius);outer=importedTire?asset.metadata.tire.outer*.001:Math.max(c.radius,orient.outer+.024,bead+.027);}
  return {asset,orient,targetWidth,xScale,rimTarget,outer,bead}
 }
 function wfBuildCorner(c,p){
@@ -9123,17 +9124,18 @@ function wfBuildCorner(c,p){
  const spin=new sB();spin.name='Spin_'+c.id;spin.userData={role:'spin',localAxis:[1,0,0],rotationProperty:'rotation.x',positiveForward:true};mount.add(cam);cam.add(spin);
  const {asset,orient,targetWidth,xScale,rimTarget,outer,bead}=wheelDimensions(c,p);
  // A welded wheel/tire mesh contains the old hub. Replace it as a unit.
- const useNative=c.nativeTire&&c.tireMin>c.radius*.45;
+ const importedTire=asset?.metadata?.tire&&asset.pieces.some(o=>o.isTire);
+ const useNative=!importedTire&&c.nativeTire&&c.tireMin>c.radius*.45;
  for(const part of c.pieces){
   if(asset&&(part.kind!=='tire'||!useNative))continue;
   const radial=asset&&part.kind==='tire'?{oldMin:c.tireMin,oldMax:c.tireMax,newMin:bead,newMax:outer}:null;
   spin.add(wfMesh(part,wfBakedPiece(part.geo,c.center,xScale,radial),c.id+'_'+(part.sourceName||part.kind)));
  }
  if(asset&&orient){
-  for(const [i,part] of asset.pieces.entries()){const g=part.geo.clone();g.applyMatrix4(orient.M);g.scale(rimTarget/Math.max(.001,orient.width),1,1);g.computeBoundingBox();spin.add(wfMesh(part,g,c.id+'_Rim_'+(part.name||i)))}
-  if(!useNative)spin.add(wfMesh({material:wfRubber},wfTireGeometry(targetWidth,bead,outer),c.id+'_Fitted_Tire'));
+  for(const [i,part] of asset.pieces.entries()){const g=part.geo.clone();g.applyMatrix4(orient.M);g.scale(part.isTire&&importedTire?targetWidth/Math.max(.001,asset.metadata.tire.section*.001):rimTarget/Math.max(.001,orient.width),1,1);g.computeBoundingBox();spin.add(wfMesh(part,g,c.id+'_Rim_'+(part.name||i)))}
+  if(!useNative&&!importedTire)spin.add(wfMesh({material:wfRubber},wfTireGeometry(targetWidth,bead,outer),c.id+'_Fitted_Tire'));
  }
- mount.userData={role:'wheelMount',corner:c.id,axle:c.axle,sourceMountCanonical:c.center.toArray(),mountCanonical:mount.position.toArray(),widthMm:Math.round(targetWidth*1000),rimWidthMm:Math.round(rimTarget*1000),outwardOffsetMm:p.offset,camberDeg:p.camber,spinNode:spin.name,camberNode:cam.name,localRollAxis:[1,0,0],sourceMeshes:[...c.sources].map(o=>o.name),asset:asset?.name||'Stock wheel',assetWidthInch:asset?.metadata?.widthInch||null,tireMode:asset&&!useNative?'generated fitment tire':c.nativeTire?'source tire':'source assembly'};
+ mount.userData={role:'wheelMount',corner:c.id,axle:c.axle,sourceMountCanonical:c.center.toArray(),mountCanonical:mount.position.toArray(),widthMm:Math.round(targetWidth*1000),rimWidthMm:Math.round(rimTarget*1000),outwardOffsetMm:p.offset,camberDeg:p.camber,spinNode:spin.name,camberNode:cam.name,localRollAxis:[1,0,0],sourceMeshes:[...c.sources].map(o=>o.name),asset:asset?.name||'Stock wheel',assetWidthInch:asset?.metadata?.widthInch||null,tireMode:importedTire?'Wheel Studio tire':asset&&!useNative?'generated fitment tire':c.nativeTire?'source tire':'source assembly'};
  cam.userData={role:'staticCamber',camberDeg:p.camber};return {mount,cam,spin,info:mount.userData,corner:c};
 }
 function wfRefresh(){
@@ -9172,7 +9174,7 @@ function wfUI(P){
  const c=wfSettings();wfScanStock();
  const opt=(selected)=>'<option value="">Stock wheel</option>'+[...WF.assets.values()].map(a=>'<option value="'+a.key+'" '+(a.key===selected?'selected':'')+'>'+yB(a.name)+(a.metadata?' · '+a.metadata.diameterInch+'×'+a.metadata.widthInch+' in':'')+'</option>').join('')+(selected&&!WF.assets.has(selected)?'<option selected value="'+yB(selected)+'">Re-import missing rim</option>':'');
  const slider=(ax,key,label,min,max,step)=>'<label style="display:block;margin:10px 0 3px">'+label+' <input aria-label="'+label+' value" type="number" data-wf="'+ax+'.'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+c[ax][key]+'" style="float:right;width:72px"></label><input aria-label="'+ax+' '+label+'" type="range" data-wf="'+ax+'.'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+c[ax][key]+'" style="width:100%">';
- P.innerHTML=LD('Wheel fitment','FRONT / REAR')+'<p class="hint">Fit the wheels to your actual widebody in the viewport. Source meshes stay untouched; camber is a static parent above a centered local-X rolling pivot.</p><div class="row"><label><input id="wfEnable" type="checkbox" '+(c.enabled?'checked':'')+'> Enable wheel fitment</label></div><p id="wfStatus" class="hint"></p><div id="wfDimensions" class="stats"></div>'+VQ('Import Wheel Studio GLB','<input id="wfFile" type="file" accept=".glb,model/gltf-binary" hidden><label>Apply imported rim to <select id="wfTarget"><option value="both">Both axles</option><option value="front">Front axle</option><option value="rear">Rear axle</option></select></label><button id="wfImport" class="primary" style="width:100%;margin-top:8px">↑ Import assembled wheel .glb</button><p class="hint">Wheel Studio exports in meters with +Z facing outward. Stock tires are retained and reshaped to the imported bead where available.</p>')+
+ P.innerHTML=LD('Wheel fitment','FRONT / REAR')+'<p class="hint">Fit the wheels to your actual widebody in the viewport. Source meshes stay untouched; camber is a static parent above a centered local-X rolling pivot.</p><div class="row"><label><input id="wfEnable" type="checkbox" '+(c.enabled?'checked':'')+'> Enable wheel fitment</label></div><p id="wfStatus" class="hint"></p><div id="wfDimensions" class="stats"></div>'+VQ('Import Wheel Studio GLB','<input id="wfFile" type="file" accept=".glb,model/gltf-binary" hidden><label>Apply imported rim to <select id="wfTarget"><option value="both">Both axles</option><option value="front">Front axle</option><option value="rear">Rear axle</option></select></label><button id="wfImport" class="primary" style="width:100%;margin-top:8px">↑ Import assembled wheel .glb</button><p class="hint">Wheel Studio exports in meters with +Z facing outward. A mounted Wheel Studio tire is retained; otherwise stock tires are reshaped to the imported bead where available.</p>')+
  ['front','rear'].map(ax=>VQ(ax==='front'?'Front axle':'Rear axle','<label>Rim <select data-wf="'+ax+'.asset" style="width:100%">'+opt(c[ax].asset)+'</select></label>'+slider(ax,'width','Width change (mm)',-100,180,1)+slider(ax,'offset','Outward offset (mm)',-100,150,1)+slider(ax,'camber','Camber (°)',-18,8,.1)+'<label>Imported rim axis <select data-wf="'+ax+'.axis">'+['Auto','X','Y','Z'].map(v=>'<option '+(c[ax].axis===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="row">Flip import face <input data-wf="'+ax+'.flip" type="checkbox" '+(c[ax].flip?'checked':'')+'></label><button data-resetwf="'+ax+'" style="width:100%">Reset axle fitment</button>')).join('')+
  VQ('Rolling test & export','<div class="tools"><button id="wfRoll">'+(WF.rolling?'Stop':'Preview')+' roll</button><button id="wfExport" class="primary">Fitted ZIP ↓</button><button id="wfGame">Game hubs ZIP ↓</button></div><p class="hint">Game hubs exports centered wheels in meters. Apply stance and camber to a stationary parent using wheel-fitment.json. Fitted ZIP retains vehicle placement. Drive Spin_FL / Spin_FR / Spin_RL / Spin_RR on local X, not the static Camber or Mount node. Whole-kit export includes the wheels when enabled. Positive offset moves outward. No physics or tire collision geometry is modified.</p>');
  DA('wfEnable').onchange=e=>{c.enabled=e.target.checked;UB();wfRefresh();if(IQ.enabled.canards)Jl()};

@@ -95,7 +95,7 @@ async function open(){
  const box=new T.Box3().setFromObject(subject,true),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),R=Math.max(size.x,size.y,size.z)*.5;
  if(!Number.isFinite(R)||R<=0)throw Error('The current model has no renderable bounds.');
  const unit=a.unitScale||1,base=Math.max(.01,R*unit),isWheel=a.kind==='wheel';
- const rubber=m=>isWheel&&m.name==='EPDM seal';
+ const rubber=m=>(isWheel&&m.name==='EPDM seal')||/^Tire (sidewall rubber|tread rubber|inner liner)$/.test(m.name);
  function finishLimits(m){
   if(rubber(m)){
    m.metalness=0;m.roughness=Math.max(.55,m.roughness);
@@ -109,7 +109,7 @@ async function open(){
  }
  const materialGroups=new Map(),materialDefaults=new Map(),photoDetail=new Map(),photoTextures=new Map();
  subject.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m?.isMeshStandardMaterial)continue;const name=m.name||('Material '+(materialGroups.size+1));if(!materialGroups.has(name))materialGroups.set(name,[]);materialGroups.get(name).push(m);
- a.configureSurfaceMaterial?.(m,o);const finish=a.getFinish?.(name),strength=rubber(m)?0:finish?.grain??.25;materialDefaults.set(m,{color:m.color.clone(),roughness:m.roughness,metalness:m.metalness,clearcoat:m.clearcoat||0,normalScale:m.normalScale?.clone(),detail:strength,coatRough:m.clearcoatRoughness});finishLimits(m);
+ a.configureSurfaceMaterial?.(m,o);const finish=a.getFinish?.(name),strength=m.name==='EPDM seal'?0:finish?.grain??.25;materialDefaults.set(m,{color:m.color.clone(),roughness:m.roughness,metalness:m.metalness,clearcoat:m.clearcoat||0,normalScale:m.normalScale?.clone(),detail:strength,coatRough:m.clearcoatRoughness});finishLimits(m);
  let amount=strength;
  const coat=m.clearcoatNormalScale?.clone(),base=m.normalScale?.clone();
  const u={get value(){return amount},set value(x){
@@ -139,7 +139,7 @@ async function open(){
  function materialUI(){const ms=materialGroups.get(materialSelect.value)||[],m=ms[0];if(!m)return;
  const seal=rubber(m);$('rough').min=seal?.55:.025;
  $('metal').disabled=seal;$('coat').disabled=seal||!('clearcoat' in m);
- $('detail').disabled=seal;
+ $('detail').disabled=m.name==='EPDM seal'||m.name==='Tire inner liner';
  $('color').value='#'+m.color.getHexString();$('rough').value=m.roughness;$('metal').value=m.metalness;$('coat').value=m.clearcoat||0;$('detail').value=photoDetail.get(m)?.value??0;readouts();}
  materialSelect.onchange=materialUI;$('color').oninput=()=>{for(const m of materialGroups.get(materialSelect.value)||[])m.color.set($('color').value);dirty=true;};
  for(const [id,key] of [['rough','roughness'],['metal','metalness'],['coat','clearcoat'],['detail','detail']])$(id).oninput=()=>{for(const m of materialGroups.get(materialSelect.value)||[]){if(key==='detail'){const d=photoDetail.get(m);if(d)d.value=+$(id).value;if(!isWheel&&m.normalMap&&m.normalScale){const orig=materialDefaults.get(m).normalScale;m.normalScale.copy(orig).multiplyScalar(+$('detail').value/.25);}}else if(key in m)m[key]=+$(id).value;finishLimits(m);}dirty=true;materialUI();};
@@ -536,7 +536,7 @@ $('context')?.addEventListener('change',e=>{roomMode=e.target.checked;lighting()
  $('pastelook').onclick=()=>{try{const obj=JSON.parse($('lookjson').value);if(obj.version!==2||!obj.controls)throw Error('Expected Offset Photo JSON v2');const q=obj.controls;if(Object.hasOwn(presets,q.look))applyLook(q.look);
  for(const k of lookKeys){if(k==='focus'||q[k]==null)continue;const el=$(k);if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===String(q[k])))continue;if(el.type==='color'&&!/^#[0-9a-f]{6}$/i.test(q[k]))continue;if(el.type==='range'&&!Number.isFinite(+q[k]))continue;el.value=q[k];}
  for(const k of ['dof','ground','hdr'])if(typeof q[k]==='boolean')$(k).checked=q[k];
- for(const [name,arr] of materialGroups){const v=obj.materials?.[name];if(!v)continue;for(const m of arr){if(/^#[0-9a-f]{6}$/i.test(v.color))m.color.set(v.color);for(const k of ['roughness','metalness','clearcoat'])if(k in m&&Number.isFinite(v[k]))m[k]=Math.max(0,Math.min(1,v[k]));if(!rubber(m)&&Number.isFinite(v.detail))photoDetail.get(m).value=Math.max(0,Math.min(1,v.detail));finishLimits(m);}}
+ for(const [name,arr] of materialGroups){const v=obj.materials?.[name];if(!v)continue;for(const m of arr){if(/^#[0-9a-f]{6}$/i.test(v.color))m.color.set(v.color);for(const k of ['roughness','metalness','clearcoat'])if(k in m&&Number.isFinite(v[k]))m[k]=Math.max(0,Math.min(1,v[k]));if(m.name!=='EPDM seal'&&m.name!=='Tire inner liner'&&Number.isFinite(v.detail))photoDetail.get(m).value=Math.max(0,Math.min(1,v.detail));finishLimits(m);}}
  for(const [v,arr] of [[camera.position,obj.camera?.position],[controls.target,obj.camera?.target]])if(Array.isArray(arr)&&arr.length===3&&arr.every(Number.isFinite))v.fromArray(arr);
  $('tone').onchange();$('hdr').onchange();updateAA();updateAniso();lighting();resize();controls.update();
  // A saved macro may be much closer than the previous shot's slider minimum.
