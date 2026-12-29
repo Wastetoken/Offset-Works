@@ -5080,7 +5080,6 @@ function Ll(){Ks=!0;for(let[i,e]of Object.entries(Cl))e.visible=i==="tire"?_.tir
  if(vl==="face")bindSeries(i);
  if(vl==="tires"){i.querySelectorAll("[data-tire-fit]").forEach(b=>b.onclick=()=>applyTireFit(b.dataset.tireFit));updateTireNote();i.querySelector("[data-key=tireEnabled]").addEventListener("change",()=>requestAnimationFrame(()=>Fl()));}
  updatePocketNote();
- if(vl==='tires'||vl==='hardware')updateCatalogStatus();
   if(vl==="face"&&_.pattern==="Custom Cut"){
   // Freeform points define the widths and sweep directly.
   for(const key of ["rootWidth","midWidth","tipWidth","waist","sweep"]){
@@ -5090,25 +5089,17 @@ function Ll(){Ks=!0;for(let[i,e]of Object.entries(Cl))e.visible=i==="tire"?_.tir
   i.prepend(shape);
  }
 }
-function catalogLabel(x){return x.label+(x.kind==='tire'?' · factory model':' · built in')}
 function assetPicker(key,kind,label){
  const options=window.OffsetFactoryCatalog.definitions.filter(x=>x.kind===kind);
- return '<div class="control"><label>'+label+'</label><select data-key="'+key+'"><option value="">Custom / built-in</option>'+options.map(x=>'<option value="'+x.id+'" '+(_[key]===x.id?'selected':'')+'>'+catalogLabel(x)+'</option>').join('')+'</select><p class="hint" data-catalog-status="'+key+'" aria-live="polite"></p></div>';
-}
-function updateCatalogStatus(){
- for(const el of document.querySelectorAll('[data-catalog-status]')){
-  const key=el.dataset.catalogStatus,id=_[key],def=window.OffsetFactoryCatalog.definitions.find(x=>x.id===id);
-  const cat=key==='tireModel'&&window.OffsetTires.catalog[id];
-  el.textContent=def?(cat?cat.style+' · ':'')+'Built in · ready to mount and export.':'Custom built-in geometry ready.';
- }
+ return '<div class="control"><label>'+label+'</label><select data-key="'+key+'"><option value="">Custom</option>'+options.map(x=>'<option value="'+x.id+'" '+(_[key]===x.id?'selected':'')+'>'+x.label+'</option>').join('')+'</select></div>';
 }
 function tirePanel(){
  const t=tireFactory;
- return '<div class="sectionTitle">Tire Studio <span>FACTORY CATALOG</span></div>'+yl('tireEnabled','Mount tire on wheel')+
- assetPicker('tireModel','tire','Factory tire')+
+ return '<div class="sectionTitle">Tire Studio</div>'+yl('tireEnabled','Mount tire on wheel')+
+ assetPicker('tireModel','tire','Tire model')+
  Rn('Fit & stance','<p class="hint">Choose a look, then fine-tune width and aspect independently. Width may be narrower than the rim for stretched drift fitment.</p><div class="presets" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">'+[['stretch','Stretched'],['low','Low profile'],['square','Square / balanced'],['meaty','Thick / meaty']].map(([k,v])=>'<button class="preset" type="button" data-tire-fit="'+k+'">'+v+'</button>').join('')+'</div>'+et('tireWidth','Nominal section width',5,'mm')+et('tireAspect','Sidewall / aspect ratio',5,'%')+'<div id="tireNote" class="hint"></div>')+
  Rn('Tire design',(_.tireModel?'':xl('tireBrand','Sidewall brand',t.brands)+xl('tirePattern','Tread family',t.patterns))+xl('tireLettering','Sidewall finish',t.lettering)+et('tireDepth','New groove depth',.5,'mm')+et('tireWear','Tread wear',1,'%')+et('tireRubber','Rubber roughness',.01,''))+
- '<p class="hint">Factory models include actual recessed tread geometry, molded model markings and dielectric rubber. Visual design only, not a certified tire specification or safe stretch recommendation.</p>';
+ '<p class="hint">Visual design only, not a certified tire specification or safe stretch recommendation.</p>';
 }
 function applyTireFit(mode){
  const d=pn(),width=d.W;
@@ -5169,14 +5160,14 @@ function machiningPanel(){
   +'<p class="hint">Spoke marks follow continuous spokes. Choose Cap stamp for mesh or custom cuts.</p>');
 }
 function hardwarePanel(){
- return Rn("Lug pockets",yl("showLugs","Install lug nuts")+assetPicker("lugModel","lug","Catalog lug nut")+(_.lugModel?"":xl("lugStyle","Nut style",choices.lugStyle))
+ return Rn("Lug pockets",yl("showLugs","Install lug nuts")+assetPicker("lugModel","lug","Lug nut")+(_.lugModel?"":xl("lugStyle","Nut style",choices.lugStyle))
   +et("recess","Seat depth",.5,"mm")+et("pocket","Pocket Ø",.5,"mm")
   +et("lugSize","Nut outside Ø",.5,"mm")+et("lugHeight","Nut height",.5,"mm")
   +et("clock","Lug rotation",1,"°")+et("relief","Relief drill Ø",.5,"mm")
   +et("lugs","Lug count")+et("pcd","Bolt circle",.1,"mm")+et("lugHole","Through-bore Ø",.5,"mm")
   +'<p class="hint" id="pocketNote"></p>')
   +Rn("Center cap",yl("cap","Install cap")+xl("capStyle","Profile",choices.capStyle)+et("capLift","Cap height",.5,"mm"))
-  +Rn("Valve",yl("valve","Install valve")+assetPicker("valveModel","valve","Catalog valve / TPMS")+(_.valveModel?"":xl("valveStyle","Stem type",choices.valveStyle))+(!_.valveModel&&_.valveStyle==="Flush"?"":assetPicker("valveCapModel","cap","Catalog cap"))
+  +Rn("Valve",yl("valve","Install valve")+assetPicker("valveModel","valve","Valve / TPMS")+(_.valveModel?"":xl("valveStyle","Stem type",choices.valveStyle))+(!_.valveModel&&_.valveStyle==="Flush"?"":assetPicker("valveCapModel","cap","Valve cap"))
   +et("valveClock","Clock from 6 o’clock",1,"°")+et("valvePosition","Lip position",1,"%")
   +et("valveLean","Outward tilt",1,"°")+(!_.valveModel&&_.valveStyle==="Flush"?"":et("valveLength","Stem length",1,"mm"))
   +'<p class="hint">Mounted on the lip. Shallow rims move the valve to the outer shoulder. Flush valves have a fixed height.</p>')

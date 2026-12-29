@@ -16,7 +16,7 @@ with sync_playwright() as pw:
  page.locator('[data-tab=hardware]').click();page.locator('[data-key=lugModel]').select_option('bulge_acorn_lug_nut')
  page.wait_for_function('__offsetWorks.root.children.find(x=>x.userData.component==="lugs").children.some(x=>x.userData.factoryHardware==="bulge_acorn_lug_nut")')
  assert page.locator('#leftContent input[type=file]').count()==0
- page.locator('[data-tab=tires]').click();assert 'Built in' in page.locator('[data-catalog-status=tireModel]').inner_text()
+ page.locator('[data-tab=tires]').click();assert page.locator('[data-key=tireModel] option:checked').inner_text()=='Toyo Proxes R888R'
  page.screenshot(path=str(out/'wheel-clean-mobile.png'))
  page.locator('#status').click()
  page.wait_for_function("document.querySelector('.od-summary')?.textContent.includes('meshes scanned')",timeout=120000)

@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  def tab(t):
   pg.locator('[data-tab='+t+']').click()
   text=pg.locator('#leftContent').inner_text().lower()
-  assert not any(x in text for x in ('import required','import original','local model library','private model compatibility','choose files','preview remains')),text
+  assert not any(x in text for x in ('import required','import original','local model library','private model compatibility','choose files','preview remains','built in','built-in','factory model','ready to mount and export')),text
   assert pg.locator('#leftContent input[type=file]').count()==0
  def select(k,v):
   pg.locator('[data-key='+k+']').select_option(v)

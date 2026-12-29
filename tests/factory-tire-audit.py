@@ -20,7 +20,7 @@ with sync_playwright() as pw:
  for id in ids:
   pg.locator('[data-key=tireModel]').select_option(id);mounted(id)
   assert pg.locator('#leftContent input[type=file]').count()==0
-  assert 'factory model' in pg.locator('[data-key=tireModel] option:checked').inner_text()
+  assert pg.locator('[data-key=tireModel] option:checked').inner_text()==pg.evaluate('id=>__offsetWorks.factoryCatalog.definitions.find(x=>x.id===id).label',id)
   q=pg.evaluate("""()=>{const w=__offsetWorks,f=w.tireFit(),m=w.root.children.find(x=>x.userData.component==='tire').children[0],g=m.geometry,p=g.attributes.position;let finite=true;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i);if(!Number.isFinite(a+b+c))finite=false;}let hash=0;for(let i=0;i<p.count;i+=11)hash+=Math.hypot(p.getX(i),p.getY(i))*(i%127+1);return {f,mesh:m.userData,finite,hash,tri:g.index.count/3,metal:m.material.map(m=>m.metalness)}}""")
   assert q['finite'] and q['metal']==[0,0,0] and q['mesh']['treadDepthMm']>2
   snap(id);print(id,q,flush=True)
