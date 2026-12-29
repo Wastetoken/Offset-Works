@@ -143,3 +143,10 @@ Serve the repository over HTTP and run `python tests/wheel-macro-audit.py --capt
 ### Factory wheel accessories
 
 Wheel Studio includes eight tire designs, twelve lug nut profiles, nine valve/TPMS profiles and a machined cap. All use original generated geometry and work in a fresh browser with no user asset files, uploads, IndexedDB library or source downloads. Catalog names describe visual styling; the parts are not manufacturer-certified scans or structural specifications. Legacy wheel recipes retain their catalog IDs and migrate to the built-in profile; recipe dimensions and finishes remain editable. Run `python tests/factory-hardware-audit.py` with a local web server and Chromium (set CHROMIUM_PATH if needed) to check all 30 choices, saved state, GLB export and mobile UI.
+
+### Body Lab V17 — construction details
+
+- Hood ventilation offers recessed louvers, twin slots, NACA ducts, open extractor and single/twin slash-cut titanium hood exits. Hood exits generate hollow fitted metal tubes, welded heat bands, surround plates and fasteners, cut the actual preview/export hood and suppress identifiable rear exhaust geometry. Changing to a vent restores the original host exhaust. Unidentified merged geometry is preserved rather than destructively guessed.
+- A chassis-mounted wing supports an independent duckbill with its own span/chord/rise/curve/setback and two trunk-contact stays. The two aero assemblies export separately; blade height is adjusted when needed to clear the duckbill.
+- Bolt-on fenders retain a flat 24 mm arch land, convex lower terminations, continuous wheelhouse returns and modeled 5 mm black T-profile attachment seals. Rocker upper seams and enabled door trim also have fitted rubber geometry. This is visual modeling, not structural or manufacturing certification.
+- `tests/body-construction-audit.py` exercises all three features simultaneously, verifies actual generated solids and GLB nodes, and accepts an optional contrasting host GLB for local QA.
