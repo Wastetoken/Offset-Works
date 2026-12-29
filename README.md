@@ -150,3 +150,10 @@ Wheel Studio includes eight tire designs, twelve lug nut profiles, nine valve/TP
 - A chassis-mounted wing supports an independent duckbill with its own span/chord/rise/curve/setback and two trunk-contact stays. The two aero assemblies export separately; blade height is adjusted when needed to clear the duckbill.
 - Bolt-on fenders retain a flat 24 mm arch land, convex lower terminations, continuous wheelhouse returns and modeled 5 mm black T-profile attachment seals. Rocker upper seams and enabled door trim also have fitted rubber geometry. This is visual modeling, not structural or manufacturing certification.
 - `tests/body-construction-audit.py` exercises all three features simultaneously, verifies actual generated solids and GLB nodes, and accepts an optional contrasting host GLB for local QA.
+
+### Body Lab V18 — front aero construction
+
+- Front canards now sample the actual generated bumper and front-fender solids (or stock surfaces when a kit panel is disabled), with continuous mounting stations across both panels, a rising rearward blade and tire clearance. The selected styling and dimensions remain adjustable. No donor geometry is used.
+- Front intake liners use a continuous radiused return and coherent rear mounting plane. The lower OEM grille is clipped only where an identified interfering piece meets the generated fascia; the upper grille, lamps and source mesh remain intact. The wide surround defaults to satin graphite, with independent material controls.
+- Hood exits use finer physical TIG weld puddle relief, narrower local oxidation, brushed satin titanium, thin slash-cut walls and flatter fastened surround plates.
+- `tests/body-v18-audit.py` verifies these features together on BMW and an optional second host; `tests/hood-detail-audit.py` verifies hood solids and macro capture. `tests/hood-exhaust-assembly-audit.py` compares actual exported GLB host geometry before, during and after hood exits with other optional trim cuts disabled, so exhaust removal is isolated.

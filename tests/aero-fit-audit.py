@@ -32,12 +32,13 @@ with sync_playwright() as p:
       const part=parts.find(p=>p.id===f.id);if(!part)continue;
       const fascia=parts.filter(p=>p.family===(f.front?'frontBumper':'rearBumper')&&/_(Fascia|Corner_[LR])$/.test(p.id));
       let blade=0,host=0,n=0;
-      for(const root of f.root){let q=new V(...root);
+      for(const [i,root] of f.root.entries()){let q=new V(...root);
         blade=Math.max(blade,tree(part).closestPointToPoint(q)?.distance??99);
-        host=Math.max(host,f.installed?Math.min(...fascia.map(p=>tree(p).closestPointToPoint(q)?.distance??99)):c.body.bvh.closestPointToPoint(q)?.distance??99);n++;
+        const actualHost=f.wrap?parts.find(p=>p.id===f.rootHosts[i]):null;
+        host=Math.max(host,f.wrap?(actualHost?tree(actualHost).closestPointToPoint(q)?.distance??99:c.body.bvh.closestPointToPoint(q)?.distance??99):f.installed?Math.min(...fascia.map(p=>tree(p).closestPointToPoint(q)?.distance??99)):c.body.bvh.closestPointToPoint(q)?.distance??99);n++;
       }
       const box=part.box;
-      contact.push({id:f.id,n,bladeMm:blade*1000,hostMm:host*1000,clearanceMm:(f.front?box.min.z-f.wheelLimit:f.wheelLimit-box.max.z)*1000})
+      contact.push({id:f.id,n,front:f.front,wrap:f.wrap,bumperMm:(f.mountLengths?.bumper||0)*1000,fenderMm:(f.mountLengths?.fender||0)*1000,bladeMm:blade*1000,hostMm:host*1000,clearanceMm:(f.front?box.min.z-f.wheelLimit:f.wheelLimit-box.max.z)*1000})
     }
     let duckBounds=null;if(c.ducktailFit){const part=parts.find(p=>p.id==='Rear_Ducktail'),d=c.ducktailFit;if(part)duckBounds={width:part.box.max.x-part.box.min.x,leftLimit:d.left,rightLimit:d.right,left:part.box.min.x,right:part.box.max.x}}
     return {p:s.p.spoiler,enabled:s.p.enabled,canards:s.p.canards,duck:c.ducktailFit,blades:c.canardFit,parts:result,contact,duckBounds,skip:c.generationSkipped,fit:c.shellFit,seats:c.seats}}''')
@@ -51,6 +52,7 @@ with sync_playwright() as p:
   if r['duckBounds'] and (r['duckBounds']['left']<r['duckBounds']['leftLimit']-.001 or r['duckBounds']['right']>r['duckBounds']['rightLimit']+.001):failures.append(name+' deck width')
   if name.startswith(('V-Wide-duck','Duck-max')) and not r['duckBounds']:failures.append(name+' missing ducktail')
   if len(r['blades'])!=expected:failures.append(name+' missing blades')
+  if any(x['front'] and (not x.get('wrap') or x['bumperMm']<58 or x['fenderMm']<14) for x in r['contact']):failures.append(name+' missing physical bumper-to-fender mounting length')
   if screens:
    for v in (['rear','side','tail'] if r['duckBounds'] else ['front','side','3d']):
     el=page.locator('[data-view="'+v+'"]')
