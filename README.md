@@ -164,3 +164,9 @@ Wheel Studio includes eight tire designs, twelve lug nut profiles, nine valve/TP
 - The fascia opening, surrounding trim and intake return share physically rounded corner stations instead of pinched diagonal approximations. The intercooler remains independently fitted.
 - Titanium heat-affected zones restore visibly localized gold, violet and cobalt coloration around modeled TIG beads. The material and vertex colors are retained in GLB exports.
 - Serve the repo with Python HTTP server and run `tests/fender-hardware-audit.py` and `tests/hood-heat-audit.py` with Chromium and Python Playwright. The fender test verifies actual panel mesh equality with and without fasteners, positive solid geometry, surface mounting and GLB hardware nodes.
+
+### Body Lab V20 — rear wing fit and surface audit
+
+- Endplates carry their own six-millimetre beveled laminate solid; the foil terminates 5.5 mm inboard of the exterior, so its cap can no longer share the visible carbon surface. A small internal seating overlap is fitted away by the existing solid solver; the plate and foil meet without an exposed gap.
+- Both faces use a physical planar carbon UV projection with isolated bevel normals. Endplate sizing covers the actual tip section even at high chord and incidence. The default wing finish uses lower normal relief and anisotropic response.
+- `tests/wing-endplate-audit.py` verifies actual generated wing solids, tip contact/coverage, flat face normals and GLB assemblies, with a same-camera V19 baseline.
