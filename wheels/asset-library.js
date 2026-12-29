@@ -10,6 +10,7 @@ window.OffsetLocalAssets=(()=>{
  ['tire','kumho_ecsta_v730_tire','Kumho Ecsta V730','205/55 R16'],
  ['tire','nexen_nfera_sur4g_tire',"Nexen N’Fera SUR4G",'275/40 R20'],
  ['tire','nitto_nt555_g2_tire','Nitto NT555 G2','225/45 R17'],
+ ['tire','toyo_proxes_r888r','Toyo Proxes R888R'],
  ['lug','bulge_acorn_lug_nut','Bulge acorn'],
  ['lug','extended_thread_acorn_lug_nut','Extended thread acorn'],
  ['lug','inner_hex_tuner_lug_nut','Inner hex tuner',null,'nut-only'],
@@ -34,6 +35,21 @@ window.OffsetLocalAssets=(()=>{
  ['cap','valve_caps','Aluminum valve cap',null,'aluminum']
  ].map(([kind,id,label,size,variant])=>({kind,id,label,size,variant}));
  const table=new Map(definitions.map(x=>[x.id,x]));
+ function catalogId(name){
+  const id=name.replace(/\.glb$/i,'').replace(/\s*\(\d+\)$/,'').toLowerCase();
+  return /^toyo_proxes_r888r(?:_8k_texture_pbr_workflow)?$/.test(id)?'toyo_proxes_r888r':id;
+ }
+ const decoderURL=new URL('./draco/',document.currentScript.src);
+ let decoderPromise;
+ function draco(){
+  if(!decoderPromise)decoderPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src=new URL('draco_wasm_wrapper.js',decoderURL);
+   script.onerror=()=>reject(Error('Unable to load local Draco decoder'));
+   script.onload=()=>window.DracoDecoderModule({locateFile:file=>new URL(file.endsWith('.wasm')?'draco_decoder.wasm':file,decoderURL).href,onModuleLoaded:resolve,onAbort:reject});
+   document.head.appendChild(script);
+  }).catch(e=>{decoderPromise=null;throw e});
+  return decoderPromise;
+ }
  const defaults={tireModel:'',lugModel:'',valveModel:'',valveCapModel:''};
  const maxFile=48*1024*1024, maxArchive=128*1024*1024;
  function parseGLB(buffer){
@@ -41,7 +57,7 @@ window.OffsetLocalAssets=(()=>{
   if(buffer.byteLength<28||dv.getUint32(0,true)!==0x46546c67||dv.getUint32(4,true)!==2||dv.getUint32(8,true)!==buffer.byteLength)throw Error('Invalid GLB container');
   const n=dv.getUint32(12,true);if(n>buffer.byteLength-28||dv.getUint32(16,true)!==0x4e4f534a||dv.getUint32(24+n,true)!==0x004e4942)throw Error('GLB needs its embedded JSON and BIN');
   const j=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,n)));
-  if(j.buffers?.length!==1||j.buffers[0].uri||j.images?.some(x=>x.uri)||j.extensionsRequired?.length)throw Error('Only self-contained static GLBs are supported here');
+  if(j.buffers?.length!==1||j.buffers[0].uri||j.images?.some(x=>x.uri)||j.extensionsRequired?.some(x=>!['KHR_draco_mesh_compression','EXT_texture_webp'].includes(x)))throw Error('Only self-contained static GLBs are supported here');
   return {j,bin:28+n,buffer};
  }
  async function zipEntries(file){
@@ -56,7 +72,7 @@ window.OffsetLocalAssets=(()=>{
    const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),raw=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);
    const name=new TextDecoder().decode(new Uint8Array(b,p+46,nl)).split(/[\\/]/).pop();
    p+=46+nl+xl+cl;
-   if(!name.toLowerCase().endsWith('.glb')||!table.has(name.slice(0,-4)))continue;
+   if(!name.toLowerCase().endsWith('.glb')||!table.has(catalogId(name)))continue;
    total+=raw;if(raw>maxFile||total>maxArchive)throw Error('Unpacked models exceed safe import budget');
    if(v.getUint32(off,true)!==0x04034b50)throw Error('Invalid ZIP member');
    const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true);
@@ -68,7 +84,7 @@ window.OffsetLocalAssets=(()=>{
     data=await new Blob(chunks).arrayBuffer();
    }else if(method!==0)throw Error('ZIP compression not supported');
    if(data.byteLength!==raw)throw Error('Truncated ZIP member');
-   out.push({id:name.slice(0,-4),data});
+   out.push({id:catalogId(name),data});
   }
   return out;
  }
@@ -88,7 +104,7 @@ window.OffsetLocalAssets=(()=>{
    for(const file of files){
     progress='Reading '+file.name+'…';notify();
     try{
-     const id=file.name.replace(/\.glb$/i,'');
+     const id=catalogId(file.name);
      const entries=file.name.toLowerCase().endsWith('.zip')?await zipEntries(file):(table.has(id)&&file.size<=maxFile?[{id,data:await file.arrayBuffer()}]:[]);
      if(!entries.length)throw Error('No recognized catalog GLBs');
      for(const {id,data} of entries){
@@ -118,7 +134,7 @@ window.OffsetLocalAssets=(()=>{
     if(!ref)return null;
     const key=ref.index+':'+(ref.texCoord||0)+':'+srgb;
     if(!textureCache.has(key))textureCache.set(key,(async()=>{
-     const t=j.textures[ref.index],im=j.images[t.source],view=j.bufferViews[im.bufferView];
+     const t=j.textures[ref.index],im=j.images[t.extensions?.EXT_texture_webp?.source??t.source],view=j.bufferViews[im.bufferView];
      const bytes=data.slice(glb.bin+(view.byteOffset||0),glb.bin+(view.byteOffset||0)+view.byteLength);
      const url=URL.createObjectURL(new Blob([bytes],{type:im.mimeType}));
      try{
@@ -135,14 +151,15 @@ window.OffsetLocalAssets=(()=>{
      const m=j.materials[i]||{},p=m.pbrMetallicRoughness||{},f=p.baseColorFactor||[1,1,1,1];
      const spec=m.extensions?.KHR_materials_specular, C=spec?MeshPhysicalMaterial:MeshStandardMaterial;
      const mat=new C({name:def.kind==='tire'?(/sidewall/i.test(m.name||'')?'Tire sidewall rubber':'Tire tread rubber'):(m.name||def.label),roughness:p.roughnessFactor??1,metalness:def.kind==='tire'?0:p.metallicFactor??1,vertexColors:col});
-     mat.color.setRGB(...f.slice(0,3));mat.map=await texture(p.baseColorTexture,true);mat.normalMap=await texture(m.normalTexture,false);
+     mat.color.setRGB(...f.slice(0,3));if(m.doubleSided)mat.side=2;if(m.alphaMode==='BLEND'){mat.transparent=true;mat.opacity=f[3]??1;}else if(m.alphaMode==='MASK')mat.alphaTest=m.alphaCutoff??.5;mat.map=await texture(p.baseColorTexture,true);mat.normalMap=await texture(m.normalTexture,false);
      if(spec){mat.specularIntensity=spec.specularFactor??1;mat.specularIntensityMap=await texture(spec.specularTexture,false);mat.specularColor.setRGB(...(spec.specularColorFactor||[1,1,1]));mat.specularColorMap=await texture(spec.specularColorTexture,true)}
      mat.roughnessMap=mat.metalnessMap=await texture(p.metallicRoughnessTexture,false);if(m.normalTexture?.scale!=null)mat.normalScale.setScalar(m.normalTexture.scale);
      mat.userData={sourceMaterial:m.name||'',sourceAsset:def.label};return mat;
     })());return materialCache.get(key);
    }
-   const root=j.nodes[3];if(!root?.children?.length)throw Error('Missing catalog model root');
-   let start=3;
+   const proxes=id==='toyo_proxes_r888r';
+   const rootIndex=proxes?j.scenes[j.scene??0].nodes[0]:3,root=j.nodes[rootIndex];if(!root?.children?.length)throw Error('Missing catalog model root');
+   let start=rootIndex;
    if(def.kind!=='tire'){
     start=def.variant?root.children.find(i=>j.nodes[i].name.toLowerCase().includes(def.variant)):root.children[0];
     if(start==null)throw Error('Missing catalog hardware variant');
@@ -153,11 +170,31 @@ window.OffsetLocalAssets=(()=>{
    }
    async function walk(i,parent,ignore=false,name=''){
     const n=j.nodes[i],world=ignore?parent:parent.clone().multiply(matrix(n)),label=n.name||name;
+    // Shipping/display stickers are not molded rubber or tread.
+    if(proxes&&/sticker/i.test(label))return;
     if(n.mesh!=null)for(const p of j.meshes[n.mesh].primitives){
      if(p.mode!=null&&p.mode!==4)throw Error('Non-triangle primitive');
      const g=new BufferGeometry(),names={POSITION:'position',NORMAL:'normal',TANGENT:'tangent',TEXCOORD_0:'uv',TEXCOORD_1:'uv1',COLOR_0:'color'};
-     for(const [src,dst] of Object.entries(names))if(p.attributes[src]!=null)g.setAttribute(dst,attr(glb,p.attributes[src]));
-     if(p.indices!=null)g.setIndex(attr(glb,p.indices));if(!g.attributes.normal)g.computeVertexNormals();
+     const ext=p.extensions?.KHR_draco_mesh_compression;
+     if(ext){
+      const D=await draco(),dec=new D.Decoder(),dm=new D.Mesh(),v=j.bufferViews[ext.bufferView],bytes=new Int8Array(data,glb.bin+(v.byteOffset||0),v.byteLength);
+      try{
+       const result=dec.DecodeArrayToMesh(bytes,bytes.length,dm);
+       if(!result.ok()||!dm.ptr||dm.num_points()>3e6||dm.num_faces()>3e6)throw Error('Invalid compressed triangles');
+       for(const [src,dst] of Object.entries(names)){
+        if(p.attributes[src]==null)continue;
+        if(ext.attributes[src]==null){g.setAttribute(dst,attr(glb,p.attributes[src]));continue}
+        const a=dec.GetAttributeByUniqueId(dm,ext.attributes[src]),count=dm.num_points(),size=a.num_components(),tmp=new D.DracoFloat32Array();
+        try{if(!dec.GetAttributeFloatForAllPoints(dm,a,tmp))throw Error('Invalid compressed attribute');const arr=new Float32Array(count*size);for(let k=0;k<arr.length;k++)arr[k]=tmp.GetValue(k);g.setAttribute(dst,new BufferAttribute(arr,size))}finally{D.destroy(tmp)}
+       }
+       const count=dm.num_faces()*3,ptr=D._malloc(count*4);
+       try{if(!dec.GetTrianglesUInt32Array(dm,count*4,ptr))throw Error('Invalid compressed index');g.setIndex(new BufferAttribute(new Uint32Array(D.HEAPF32.buffer,ptr,count).slice(),1))}finally{D._free(ptr)}
+      }finally{D.destroy(dm);D.destroy(dec)}
+     }else{
+      for(const [src,dst] of Object.entries(names))if(p.attributes[src]!=null)g.setAttribute(dst,attr(glb,p.attributes[src]));
+      if(p.indices!=null)g.setIndex(attr(glb,p.indices));
+     }
+     if(!g.attributes.normal)g.computeVertexNormals();
      g.applyMatrix4(world);g.computeBoundingBox();const mat=await material(p.material,!!g.attributes.color);
      parts.push({g,mat,name:label});
     }
@@ -172,8 +209,18 @@ window.OffsetLocalAssets=(()=>{
     // The selected cap is inside a millimeter CAD assembly; geometry itself is mm.
     initial.makeScale(.001,.001,.001);
    }
-   await walk(start,initial,true);
+   await walk(start,initial,!proxes);
    if(!parts.length)throw Error('No model triangles');
+   if(proxes){
+    // Source is centimeters, with wheel axle on X. Center from the actual
+    // carcass, not its scene origin or decorative balance marks.
+    const core=parts.filter(p=>/sidewall|treads_outer|inner/i.test(p.name)),lo=new Vector3(Infinity,Infinity,Infinity),hi=new Vector3(-Infinity,-Infinity,-Infinity);
+    for(const p of core){lo.min(p.g.boundingBox.min);hi.max(p.g.boundingBox.max)}
+    const center=lo.clone().add(hi).multiplyScalar(.5);
+    center.x=(Math.min(...parts.map(p=>p.g.boundingBox.min.x))+Math.max(...parts.map(p=>p.g.boundingBox.max.x)))/2;
+    const axis=new Matrix4().set(0,.01,0,0,0,0,.01,0,.01,0,0,0,0,0,0,1);
+    for(const {g} of parts){g.translate(-center.x,-center.y,-center.z);g.applyMatrix4(axis);g.computeBoundingBox()}
+   }
    const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
    let rMin=Infinity,rMax=0,beadZ=0;
    if(def.kind==='tire'){
