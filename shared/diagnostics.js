@@ -16,7 +16,7 @@ function wheelNotes(){
  }
  if(!w.checks().length)issues.push(issue('ok','Wheel design clearances','No dimension warnings in the built-in clearance checks.','These are geometric preview checks, not a load or safety certification.'));
  const s=w.state(),lib=w.localAssets;
- const keys=[['tireModel',s.tireEnabled,'Tire'],['lugModel',s.showLugs,'Lug nuts'],['valveModel',s.valve,'Valve stem'],['valveCapModel',s.valve&&!s.valveModel&&s.valveStyle!=='Flush','Valve cap']];
+ const keys=[['tireModel',s.tireEnabled&&s.tirePrivate,'Tire'],['lugModel',s.showLugs,'Lug nuts'],['valveModel',s.valve,'Valve stem'],['valveCapModel',s.valve&&!s.valveModel&&s.valveStyle!=='Flush','Valve cap']];
  for(const [key,enabled,part] of keys){
   const id=s[key];if(!id||!enabled)continue;const name=window.OffsetLocalAssets.definitions.find(d=>d.id===id)?.label||id,status=lib.status(id);
   if(!status.startsWith('Original model'))issues.push(issue('warning',part+' · '+name,status+' A procedural preview is fitted instead; the original model is not present.','Import the original ZIP/GLB in '+(key==='tireModel'?'Tires':'Hardware')+', or select Procedural / built-in. Export requires an explicit loaded original or built-in selection.'));
