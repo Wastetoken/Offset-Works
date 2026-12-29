@@ -23,7 +23,7 @@
  const spec=s=>catalog[s.tireModel]||null;
  const catalogState=s=>{const a=spec(s);return a?{...s,tireBrand:a.brand,tirePattern:a.style}:s};
  function fit(s,d){
-  const requested=+s.tireWidth, min=s.tirePrivate?d.W+4:Math.max(155,d.W*.72), max=d.W+85;
+  const requested=+s.tireWidth, min=Math.max(155,d.W*.72), max=d.W+85;
   const section=clamp(requested,min,max);
   const height=Math.max(s.tireAspect*.01*section,s.flange+24);
   const outer=d.bead+height;

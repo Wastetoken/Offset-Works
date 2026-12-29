@@ -4085,12 +4085,12 @@ void main() {
  "Blue steel":{color:"#354764",metal:1,rough:.31,coat:.16,grain:.23},
 
 Polished:{color:"#dce0e3",metal:1,rough:.12,coat:.18,grain:.12},Brushed:{color:"#bac1c6",metal:1,rough:.28,coat:.1,grain:.62},"Satin gunmetal":{color:"#5c6269",metal:.98,rough:.32,coat:.1,grain:.3},"Gloss black":{color:"#17191e",metal:0,rough:.18,coat:.9,coatRough:.21,grain:.19,surface:"Fine powder"},Bronze:{color:"#ad8958",metal:1,rough:.3,coat:.15,grain:.35},Gold:{color:"#d3a45a",metal:1,rough:.22,coat:.2,grain:.24},"White pearl":{color:"#d6d9dd",metal:0,rough:.26,coat:.72,coatRough:.25,grain:.30,surface:"Fine powder"},"Candy red":{color:"#9f1c20",metal:0,rough:.22,coat:.92,coatRough:.22,grain:.24,surface:"Fine powder"},Titanium:{color:"#8f949a",metal:1,rough:.24,coat:.16,grain:.32}},wi=i=>({surface:"Turned",coatRough:Math.max(.05,Dh[i].rough*.6),scale:.5,...Dh[i],preset:i}),$r={
- ...window.OffsetTires.defaults,...window.OffsetLocalAssets.defaults,
+ ...window.OffsetTires.defaults,...window.OffsetFactoryCatalog.defaults,
  lugStyle:"Open hex",lugSize:22,lugHeight:16,recess:12,pocket:31,clock:0,relief:0,
  capStyle:"Stepped",capLift:5,valveStyle:"Alloy",valveClock:0,valveLength:19,valveLean:14,valvePosition:45,
  construction:"Exposed",bowl:0,arch:0,archPeak:50,splitGap:21,rootFlare:0,tipFlare:0,
  rimStamp:false,sideTone:0,lipLines:2,band:0,signature:"None",series:"",
- name:"Street Spec 01",pattern:"Split Y",spokes:5,rootWidth:39,tipWidth:23,midWidth:25,sweep:12,waist:50,split:60,windowBevel:1.2,cornerRadius:3,windowRound:23,hubRadius:37,faceThickness:17,bevel:1.8,web:12,rotation:0,diameter:18,width:10.5,lipDepth:76,offset:-5,bore:73.1,pcd:114.3,lugs:5,lugHole:15,stepDepth:12,flange:12,wall:5.5,drop:9,profile:"Stepped",centerMount:"Front",bolts:36,boltSize:9,boltStyle:"12-point",boltHole:5.8,showBolts:!0,showLugs:!0,cap:!0,valve:!0,quality:192,custom:null,customExtra:[],finishes:{center:wi("Satin gunmetal"),lip:wi("Polished"),barrel:wi("Brushed"),bolts:wi("Gold"),lugs:wi("Polished"),cap:wi("Satin gunmetal"),valve:wi("Titanium")}},wl={"Split Y":{spokes:5,rootWidth:38,tipWidth:21,midWidth:26,sweep:8,waist:48,split:55,windowRound:32,hubRadius:39,web:12},"Classic 5":{spokes:5,rootWidth:46,tipWidth:33,midWidth:36,sweep:0,waist:48,windowRound:40,hubRadius:38,web:12},"Touring 6":{spokes:6,rootWidth:35,tipWidth:28,midWidth:26,sweep:0,waist:48,windowRound:28,hubRadius:37,web:11},"Forged 10":{spokes:10,rootWidth:38,tipWidth:33,midWidth:30,sweep:0,waist:50,windowRound:24,hubRadius:39,web:11},Directional:{spokes:7,rootWidth:49,tipWidth:31,midWidth:28,sweep:37,waist:54,windowRound:20,hubRadius:39,web:12},Mesh:{spokes:10,rootWidth:35,tipWidth:27,midWidth:29,sweep:13,waist:45,windowRound:35,hubRadius:37,web:11},"Aero Disc":{spokes:8,rootWidth:64,tipWidth:65,midWidth:66,sweep:12,waist:55,windowRound:60,hubRadius:57,web:12},"Custom Cut":{spokes:5,rootWidth:36,tipWidth:26,midWidth:28,sweep:0,waist:50,windowRound:18,hubRadius:38,web:12}},Rl=[["center","CNC center","Machined face / cutouts"],["lip","Outer half","Stepped or reverse lip"],["barrel","Inner half","Rolled barrel"],["bolts","Assembly bolts","Perimeter hardware"],["lugs","Lug hardware","Hub fasteners"],["cap","Center cap","Bore cover"],["valve","Valve stem","Outer flange detail"]],_=Qs($r),ns="center",vl="face",na="finish",Kt="3d",El=0,Ml=!1,Sl=!1,bl=!1,Fh=Object.fromEntries(Rl.map(([i])=>[i,!0]));function hf(i){let e=Qs($r);if(!i||typeof i!="object")return e;for(let t of Object.keys($r)){if(t==="finishes"||t==="custom"||t==="customExtra")continue;let n=i[t];typeof n==typeof e[t]&&(typeof n!="number"||Number.isFinite(n))&&(e[t]=n)}for(const [key,kind] of [["tireModel","tire"],["lugModel","lug"],["valveModel","valve"],["valveCapModel","cap"]])if(e[key]&&!window.OffsetLocalAssets.definitions.some(x=>x.id===e[key]&&x.kind===kind))e[key]="";Object.hasOwn(wl,e.pattern)||(e.pattern=$r.pattern);for(const [k,v] of Object.entries(choices))if(!v.includes(e[k]))e[k]=$r[k];for(let t of Object.keys(e.finishes)){let n=i.finishes?.[t];if(n){
+ name:"Street Spec 01",pattern:"Split Y",spokes:5,rootWidth:39,tipWidth:23,midWidth:25,sweep:12,waist:50,split:60,windowBevel:1.2,cornerRadius:3,windowRound:23,hubRadius:37,faceThickness:17,bevel:1.8,web:12,rotation:0,diameter:18,width:10.5,lipDepth:76,offset:-5,bore:73.1,pcd:114.3,lugs:5,lugHole:15,stepDepth:12,flange:12,wall:5.5,drop:9,profile:"Stepped",centerMount:"Front",bolts:36,boltSize:9,boltStyle:"12-point",boltHole:5.8,showBolts:!0,showLugs:!0,cap:!0,valve:!0,quality:192,custom:null,customExtra:[],finishes:{center:wi("Satin gunmetal"),lip:wi("Polished"),barrel:wi("Brushed"),bolts:wi("Gold"),lugs:wi("Polished"),cap:wi("Satin gunmetal"),valve:wi("Titanium")}},wl={"Split Y":{spokes:5,rootWidth:38,tipWidth:21,midWidth:26,sweep:8,waist:48,split:55,windowRound:32,hubRadius:39,web:12},"Classic 5":{spokes:5,rootWidth:46,tipWidth:33,midWidth:36,sweep:0,waist:48,windowRound:40,hubRadius:38,web:12},"Touring 6":{spokes:6,rootWidth:35,tipWidth:28,midWidth:26,sweep:0,waist:48,windowRound:28,hubRadius:37,web:11},"Forged 10":{spokes:10,rootWidth:38,tipWidth:33,midWidth:30,sweep:0,waist:50,windowRound:24,hubRadius:39,web:11},Directional:{spokes:7,rootWidth:49,tipWidth:31,midWidth:28,sweep:37,waist:54,windowRound:20,hubRadius:39,web:12},Mesh:{spokes:10,rootWidth:35,tipWidth:27,midWidth:29,sweep:13,waist:45,windowRound:35,hubRadius:37,web:11},"Aero Disc":{spokes:8,rootWidth:64,tipWidth:65,midWidth:66,sweep:12,waist:55,windowRound:60,hubRadius:57,web:12},"Custom Cut":{spokes:5,rootWidth:36,tipWidth:26,midWidth:28,sweep:0,waist:50,windowRound:18,hubRadius:38,web:12}},Rl=[["center","CNC center","Machined face / cutouts"],["lip","Outer half","Stepped or reverse lip"],["barrel","Inner half","Rolled barrel"],["bolts","Assembly bolts","Perimeter hardware"],["lugs","Lug hardware","Hub fasteners"],["cap","Center cap","Bore cover"],["valve","Valve stem","Outer flange detail"]],_=Qs($r),ns="center",vl="face",na="finish",Kt="3d",El=0,Ml=!1,Sl=!1,bl=!1,Fh=Object.fromEntries(Rl.map(([i])=>[i,!0]));function hf(i){let e=Qs($r);if(!i||typeof i!="object")return e;for(let t of Object.keys($r)){if(t==="finishes"||t==="custom"||t==="customExtra")continue;let n=i[t];typeof n==typeof e[t]&&(typeof n!="number"||Number.isFinite(n))&&(e[t]=n)}e.tirePrivate=false;for(const [key,kind] of [["tireModel","tire"],["lugModel","lug"],["valveModel","valve"],["valveCapModel","cap"]])if(e[key]&&!window.OffsetFactoryCatalog.definitions.some(x=>x.id===e[key]&&x.kind===kind))e[key]="";Object.hasOwn(wl,e.pattern)||(e.pattern=$r.pattern);for(const [k,v] of Object.entries(choices))if(!v.includes(e[k]))e[k]=$r[k];for(let t of Object.keys(e.finishes)){let n=i.finishes?.[t];if(n){
  if(Object.hasOwn(Dh,n.preset))e.finishes[t]=wi(n.preset);
  if(surfaceTypes.includes(n.surface))e.finishes[t].surface=n.surface;
  for(let s of["metal","rough","coat","grain","coatRough","scale"])Number.isFinite(n[s])&&(e.finishes[t][s]=nt(n[s],0,1));/^#[0-9a-f]{6}$/i.test(n.color)&&(e.finishes[t].color=n.color),Object.hasOwn(Dh,n.preset)&&(e.finishes[t].preset=n.preset)}}Array.isArray(i.custom)&&i.custom.length>=4&&i.custom.length<=20&&i.custom.every(t=>Array.isArray(t)&&t.length===2&&t.every(Number.isFinite))&&(e.custom=i.custom.map(t=>[nt(t[0],.03,.97),nt(t[1],-.72,.72)])),Array.isArray(i.customExtra)&&(e.customExtra=i.customExtra.slice(0,3).filter(t=>Array.isArray(t)&&t.length>=4&&t.length<=20&&t.every(n=>Array.isArray(n)&&n.length===2&&n.every(Number.isFinite))).map(t=>t.map(n=>[nt(n[0],.02,.98),nt(n[1],-.72,.72)])));for(let[t,n,s]of Nh)e[t]=nt(e[t],n,s);for(let t of["spokes","lugs","bolts","quality","lipLines"])e[t]=Math.round(e[t]);return e.pattern==="Custom Cut"&&!e.custom&&(e.custom=$s()),e}var Nh=[
@@ -4139,7 +4139,7 @@ const seriesPresets={
 };
 function seriesRecipe(name){
  const {paints,...spec}=seriesPresets[name],out=Qs($r);
- for(const key of ["name","diameter","width","offset","bore","pcd","lugs","lugHole","quality","custom","customExtra",...Object.keys(window.OffsetTires.defaults),...Object.keys(window.OffsetLocalAssets.defaults)])out[key]=_[key];
+ for(const key of ["name","diameter","width","offset","bore","pcd","lugs","lugHole","quality","custom","customExtra",...Object.keys(window.OffsetTires.defaults),...Object.keys(window.OffsetFactoryCatalog.defaults)])out[key]=_[key];
  Object.assign(out,wl[spec.pattern],spec,{series:name,sweep:0});
  Rl.forEach(([key],idx)=>out.finishes[key]=wi(paints[idx]));
  return out;
@@ -4790,16 +4790,47 @@ function lugGeometry(d){
  }
  g.computeVertexNormals();return g;
 }
+// Lathe poles include unreferenced vertices after degenerate faces are
+// removed. Preserve their analytical normals when recalculating shaped parts.
+function hardwareNormals(g){
+ const prev=g.attributes.normal?.array.slice();g.computeVertexNormals();
+ const n=g.attributes.normal;
+ for(let j=0;j<n.count;j++){
+  if(Math.hypot(n.getX(j),n.getY(j),n.getZ(j))>.01)continue;
+  const x=prev?.[j*3]||0,y=prev?.[j*3+1]||0,z=prev?.[j*3+2]||0,l=Math.hypot(x,y,z);
+  n.setXYZ(j,l>1e-6?x/l:0,l>1e-6?y/l:0,l>1e-6?z/l:1);
+ }
+ return g;
+}
+function factoryLugGeometry(d,style){
+ const r=d.headR,h=_.lugHeight,through=Math.min(d.lugH*.76,r*.60);
+ const shape=style.profile.map(([x,z])=>[r*x,h*z]);
+ if(style.closed)shape.push([0,0]);
+ else shape.push([through+.35,h],[through,h-.65],[through,0]);
+ const g=ei(shape,photoBuild?192:96),p=g.attributes.position;
+ const fade=(z,lo,hi)=>Math.max(0,Math.min(1,(z-lo)/.06,(hi-z)/.06));
+ for(let k=0;k<p.count;k++){
+  const x=p.getX(k),y=p.getY(k),rad=Math.hypot(x,y),z=p.getZ(k)/h,a=Math.atan2(y,x);
+  let q=1;
+  if(style.drive&&rad>r*.69){
+   const weight=fade(z,style.from,style.to);
+   const angle=Math.acos(nt(Math.cos(style.drive*a),-1,1))/style.drive;
+   const fac=style.spline||style.drive===8?.90+.095*Math.cos(style.drive*a):Math.cos(Math.PI/style.drive)/Math.cos(angle);
+   q=1-weight*(1-fac);
+  }else if(style.innerHex&&rad<r*.70&&z>.72){
+   const angle=Math.acos(nt(Math.cos(6*a),-1,1))/6;
+   q=1-Math.min(1,(z-.72)/.15)*(1-Math.cos(Math.PI/6)/Math.cos(angle));
+  }
+  p.setXY(k,x*q,y*q);
+ }
+ hardwareNormals(g);return g;
+}
 const sealMaterial=new ks({name:"EPDM seal",color:0x212328,roughness:.73,metalness:0});
 function hubParts(part,d){
  const nuts=part("lugs"),cap=part("cap");
- const localLug=_.showLugs&&_.lugModel?localAssets.hardware(_.lugModel,'lug',d,_,Ml):null;
- if(localLug){
-  const source=localLug;
-  for(let k=0;k<_.lugs;k++){const a=lugAngle(_,k),copy=source.clone(true);copy.position.set(d.lugR*Math.cos(a),d.lugR*Math.sin(a),d.seat);copy.rotation.z=a;nuts.add(copy)}
- }
- if(_.showLugs&&!localLug){
-  const heads=[],studs=[],proto=lugGeometry(d),open=!["Acorn","Closed hex"].includes(_.lugStyle);
+ const model=window.OffsetFactoryCatalog.lugs[_.lugModel],definition=window.OffsetFactoryCatalog.definitions.find(x=>x.id===_.lugModel);
+ if(_.showLugs){
+  const heads=[],studs=[],proto=model?factoryLugGeometry(d,model):lugGeometry(d),open=model?!model.closed:!["Acorn","Closed hex"].includes(_.lugStyle);
   for(let k=0;k<_.lugs;k++){
    const a=lugAngle(_,k),x=d.lugR*Math.cos(a),y=d.lugR*Math.sin(a);
    heads.push(Kr(proto.clone(),x,y,d.seat,a));
@@ -4809,7 +4840,9 @@ function hubParts(part,d){
    }
   }
   proto.dispose();
-  nuts.add(on(jr(heads),"lugs",_.lugStyle+" lug nuts"));
+  const m=on(jr(heads),"lugs",(definition?.label||_.lugStyle)+" lug nuts");
+  if(model)m.userData.factoryHardware=_.lugModel;
+  nuts.add(m);
   if(open)nuts.add(on(jr(studs),"lugs","Recessed stud ends",rf));
  }
  if(_.cap){
@@ -4838,26 +4871,71 @@ function valveLayout(i,d){
 }
 function valveParts(part,d){
  const mount=part("valve");if(!_.valve)return;
- const {r,z,angle,tilt}=valveLayout(_,d),h=_.valveStyle==="Flush"?6:_.valveLength;
- const rubber=_.valveStyle==="Rubber";
- if(_.valveModel){const source=localAssets.hardware(_.valveModel,'valve',d,_,Ml);if(source){source.rotation.order='ZYX';source.rotation.set(0,tilt-Math.PI/2,angle);source.position.set(r*Math.cos(angle),r*Math.sin(angle),z);mount.add(source);return}}
- function stem(path,name,material,segments=32){
-  let g=ei(path,segments);
+ const {r,z,angle,tilt}=valveLayout(_,d);
+ const model=window.OffsetFactoryCatalog.valves[_.valveModel],h=!model&&_.valveStyle==="Flush"?6:_.valveLength;
+ const kind=model?.kind||(_.valveStyle==="Rubber"?"rubber":_.valveStyle==="Flush"?"flush":"clamp"),rubber=kind==="rubber"||kind==="reinforced"||kind==="sleeve";
+ const isElbow=kind==="elbow",R=Math.max(4.8,(h-10)/2.1),start=3.8,stop=start+R*Math.PI/2;
+ // Curved centerline with continuous tangent at both ends. Apply the same
+ // transform to the threaded tip and cap so the 90-degree fitting is one assembly.
+ function bend(g){
+  if(!isElbow)return g;
+  const p=g.attributes.position,n=g.attributes.normal;
+  for(let j=0;j<p.count;j++){
+   const x=p.getX(j),y=p.getY(j),t=p.getZ(j);
+   if(t<=start)continue;
+   const a=Math.min(Math.PI/2,(t-start)/R),extra=Math.max(0,t-stop);
+   p.setXYZ(j,R*(1-Math.cos(a))+x*Math.cos(a)+extra*Math.sin(a),y,start+R*Math.sin(a)-x*Math.sin(a)+extra*Math.cos(a));
+   const nx=n.getX(j),nz=n.getZ(j);n.setXYZ(j,nx*Math.cos(a)+nz*Math.sin(a),n.getY(j),-nx*Math.sin(a)+nz*Math.cos(a));
+  }hardwareNormals(g);return g;
+ }
+ function place(g,name,material,bendable=true){
+  if(bendable)bend(g);
   g.rotateY(tilt-Math.PI/2);g.rotateZ(angle);g.translate(r*Math.cos(angle),r*Math.sin(angle),z);
-  mount.add(on(g,"valve",name,material));
+  const m=on(g,"valve",name,material);
+  if(model)m.userData.factoryHardware=_.valveModel;
+  mount.add(m);return m;
  }
- stem([[0,-2.7],[5.4,-2.7],[5.4,.7],[5,1.65],[3.5,2],[0,2]],"Valve grommet",sealMaterial);
- if(_.valveStyle==="Flush"){
-  stem([[0,1.2],[4.65,1.2],[4.65,4.8],[4.1,6],[2,6],[2,4],[0,4]],"Flush valve");return;
+ function stem(path,name,material,segments=48,bendable=true){return place(ei(path,segments),name,material,bendable)}
+ const base=model?.base||4.65,shaft=model?.shaft||2.7;
+ stem([[0,-2.7],[base+.7,-2.7],[base+.7,.7],[base+.35,1.65],[shaft+.55,2],[0,2]],"Valve grommet",sealMaterial,48,false);
+ if(kind==="flush"){stem([[0,1.2],[4.65,1.2],[4.65,4.8],[4.1,6],[2,6],[2,4],[0,4]],"Flush valve");return}
+ if(rubber){
+  stem([[0,1],[base,1],[base,3.2],[base-.65,4.2],[shaft+.65,5.2],[shaft,h-6],[0,h-6]],"Molded rubber stem",sealMaterial);
+  if(kind==="sleeve"||kind==="reinforced")stem([[shaft-.1,5.4],[shaft+.45,5.4],[shaft+.35,h-6],[shaft-.1,h-6]],kind==="sleeve"?"Chrome protective sleeve":"Reinforcing sleeve");
+ }else{
+  const collar=kind==="race"?base*.92:base;
+  let g=ei([[shaft+.1,1],[collar,1],[collar,3.3],[shaft+.6,3.9],[shaft+.1,3.9]],48),p=g.attributes.position;
+  for(let j=0;j<p.count;j++){const x=p.getX(j),y=p.getY(j),a=Math.atan2(y,x);if(Math.hypot(x,y)>collar*.8){const theta=Math.acos(nt(Math.cos(6*a),-1,1))/6,q=Math.cos(Math.PI/6)/Math.cos(theta);p.setXY(j,x*q,y*q)}}
+  hardwareNormals(g);place(g,"Hex locking collar",Oh.valve,false);
+  stem([[0,1],[shaft+.55,1],[shaft+.55,3.8],[shaft,4.2],[shaft,h-6],[0,h-6]],kind==="elbow"?"Bent air stem":kind==="race"?"Short racing valve":"Machined metal stem");
  }
- stem([[0,1],[4.65,1],[4.65,3.2],[3.9,3.75],[rubber?3.55:2.82,4],[2.7,h-4],[0,h-4]],"Valve stem",rubber?sealMaterial:Oh.valve);
- const ridges=[[0,h-5.2],[3.4,h-5.2],[3.8,h-4.8]];
- for(let k=0;k<5;k++)ridges.push([3.85,h-4.4+k*.76],[3.55,h-4.1+k*.76]);
- if(_.valveCapModel){
-  const source=localAssets.hardware(_.valveCapModel,'cap',d,_,Ml);
-  if(source){source.rotation.order='ZYX';source.rotation.set(0,tilt-Math.PI/2,angle);const low=Math.min(...source.children.map(m=>m.geometry.boundingBox?.min.z??(m.geometry.computeBoundingBox(),m.geometry.boundingBox.min.z)));const lift=new L(0,0,h-5-low).applyEuler(source.rotation);source.position.set(r*Math.cos(angle)+lift.x,r*Math.sin(angle)+lift.y,z+lift.z);mount.add(source);return}
+ // Actual valve neck and replaceable cap with independent geometry.
+ const neck=[[0,h-7],[shaft*.75,h-7],[shaft*.75,h-5.8],[2.7,h-5.8],[2.7,h-4.2],[0,h-4.2]];
+ stem(neck,"Threaded valve neck");
+ const aluminum=_.valveCapModel==="valve_caps",cr=aluminum?3.75:3.35;
+ const capProfile=[[0,h-5.6],[cr-.35,h-5.6],[cr,h-5.15],[cr,h-.65],[cr-.55,h],[0,h]];
+ let cg=ei(capProfile,96),cp=cg.attributes.position;
+ for(let j=0;j<cp.count;j++){
+  const x=cp.getX(j),y=cp.getY(j),rr=Math.hypot(x,y),zz=cp.getZ(j);
+  if(rr>cr*.87&&zz>h-5.1&&zz<h-.6){
+   const f=aluminum?.97+.03*Math.cos(Math.atan2(y,x)*24):.95+.05*Math.cos(Math.atan2(y,x)*12);
+   cp.setXY(j,x*f,y*f);
+  }
  }
- stem([...ridges,[3.65,h-.4],[3.2,h],[0,h]],"Valve dust cap");
+ hardwareNormals(cg);const cm=place(cg,aluminum?"Knurled aluminum valve cap":"Ribbed valve dust cap",aluminum?Oh.valve:sealMaterial);
+ if(aluminum)cm.userData.factoryHardware=_.valveCapModel;
+ if(model?.sensor){
+  // The sensor housing is behind the mounting plane, not a visible external cap.
+  // Rounded enclosure, separately fitted to the valve stem. Visual only.
+  const bmw=model.sensor==="BMW RDCi",w=bmw?25:31,l=bmw?43:38,dep=bmw?12:10,round=2.4;
+  const g=new Ns(w,l,dep,8,12,4),p=g.attributes.position;
+  for(let j=0;j<p.count;j++){
+   const x=p.getX(j),y=p.getY(j),zz=p.getZ(j),cx=nt(x,-w/2+round,w/2-round),cy=nt(y,-l/2+round,l/2-round),cz=nt(zz,-dep/2+round,dep/2-round);
+   const dx=x-cx,dy=y-cy,dz=zz-cz,mag=Math.hypot(dx,dy,dz)||1;
+   p.setXYZ(j,cx+round*dx/mag,cy+round*dy/mag,cz+round*dz/mag);
+  }
+  hardwareNormals(g);g.translate(0,l*.30,-dep/2-2.8);place(g,model.sensor+" sensor housing",sealMaterial,false);
+ }
 }
 // Reuse the cut solid while scrolling hardware or relighting a finish.
 // Photo Mode owns a separate high-resolution mesh with its own lifetime.
@@ -4890,17 +4968,9 @@ function assemble(part,d){
   bolts.add(on(boltBatch(heads),"bolts","Perimeter bolt heads"),on(boltBatch(washers),"bolts","Perimeter washers"),on(jr(sockets),"bolts","Bolt recesses",rf));
  }
  hubParts(part,d);valveParts(part,d);trimWheel(face,lip,d);
- const tire=part("tire");if(_.tireEnabled){
-  const model=_.tirePrivate&&_.tireModel?localAssets.tire(_.tireModel,_,d,tireFactory.fit(_,d),Ml):null;
-  const mounted=model||tireMesh(d);
-  if(_.tirePrivate&&_.tireModel&&!model)mounted.userData.previewFor=_.tireModel;
-  else delete mounted.userData.previewFor;
-  tire.add(mounted);
- }
+ const tire=part("tire");if(_.tireEnabled)tire.add(tireMesh(d));
 }
 const tireFactory=window.OffsetTires.factory({Mesh:qt,BufferGeometry:Lt,Float32BufferAttribute:mt,CanvasTexture:Ds,MeshStandardMaterial:ks,SRGBColorSpace:Dt,NoColorSpace:wn,RepeatWrapping:di});
-const localAssets=window.OffsetLocalAssets.factory({Mesh:qt,Group:Mn,Matrix4:ft,Vector3:L,Quaternion:_t,BufferGeometry:Lt,BufferAttribute:xt,CanvasTexture:Ds,MeshStandardMaterial:ks,MeshPhysicalMaterial:Fr,SRGBColorSpace:Dt,NoColorSpace:wn,RepeatWrapping:di},
- ()=>{if(typeof fn==='function')fn();if(typeof updateLocalAssetStatus==='function')updateLocalAssetStatus()});
 let storedTire=null;
 function tireMesh(d,s=_){
  if(photoBuild)return tireFactory.create(s,d,true);
@@ -5010,10 +5080,7 @@ function Ll(){Ks=!0;for(let[i,e]of Object.entries(Cl))e.visible=i==="tire"?_.tir
  if(vl==="face")bindSeries(i);
  if(vl==="tires"){i.querySelectorAll("[data-tire-fit]").forEach(b=>b.onclick=()=>applyTireFit(b.dataset.tireFit));updateTireNote();i.querySelector("[data-key=tireEnabled]").addEventListener("change",()=>requestAnimationFrame(()=>Fl()));}
  updatePocketNote();
- if(vl==='tires'||vl==='hardware'){
-  updateLocalAssetStatus();
-  const input=de('localAssetFiles');if(input)input.onchange=async()=>{const files=[...input.files];input.disabled=true;try{await localAssets.importFiles(files)}finally{input.disabled=false;input.value='';updateLocalAssetStatus();fn()}};
- }
+ if(vl==='tires'||vl==='hardware')updateCatalogStatus();
   if(vl==="face"&&_.pattern==="Custom Cut"){
   // Freeform points define the widths and sweep directly.
   for(const key of ["rootWidth","midWidth","tipWidth","waist","sweep"]){
@@ -5023,36 +5090,17 @@ function Ll(){Ks=!0;for(let[i,e]of Object.entries(Cl))e.visible=i==="tire"?_.tir
   i.prepend(shape);
  }
 }
-function catalogLabel(x){return x.kind==='tire'?x.label+' · factory model':x.label+(x.size?' · '+x.size:'')+(localAssets.available.has(x.id)?' · imported':' · import required')}
+function catalogLabel(x){return x.label+(x.kind==='tire'?' · factory model':' · built in')}
 function assetPicker(key,kind,label){
- const options=window.OffsetLocalAssets.definitions.filter(x=>x.kind===kind);
- return '<div class="control"><label>'+label+'</label><select data-key="'+key+'"><option value="">Procedural / built-in — ready</option>'+options.map(x=>'<option value="'+x.id+'" '+(_[key]===x.id?'selected':'')+'>'+catalogLabel(x)+'</option>').join('')+'</select><p class="hint" data-local-status="'+key+'" aria-live="polite"></p></div>';
+ const options=window.OffsetFactoryCatalog.definitions.filter(x=>x.kind===kind);
+ return '<div class="control"><label>'+label+'</label><select data-key="'+key+'"><option value="">Custom / built-in</option>'+options.map(x=>'<option value="'+x.id+'" '+(_[key]===x.id?'selected':'')+'>'+catalogLabel(x)+'</option>').join('')+'</select><p class="hint" data-catalog-status="'+key+'" aria-live="polite"></p></div>';
 }
-function assetImportPanel(){
- return '<div class="group"><div class="sectionTitle">Local model library <span data-local-count></span></div><label class="hint"><b>Import original models here once per browser and site.</b> Choose Tires, Nuts or Valves ZIPs, or the named individual GLBs (including Proxes). They are saved locally on this site; the catalog does not download these models from the internet.</label><input id="localAssetFiles" type="file" accept=".zip,.glb" multiple style="width:100%;margin:8px 0"><div class="hint" data-local-progress></div></div>';
-}
-function updateLocalAssetStatus(){
- for(const el of document.querySelectorAll('[data-local-count]'))el.textContent=localAssets.available.size+' / '+window.OffsetLocalAssets.definitions.length;
- for(const el of document.querySelectorAll('[data-local-progress]'))el.textContent=localAssets.progress();
- for(const el of document.querySelectorAll('[data-local-status]')){
-  const key=el.dataset.localStatus,id=_[key],a=localAssets.attribution(id);
-  const def=window.OffsetLocalAssets.definitions.find(x=>x.id===id),st=id&&localAssets.status(id);
-  const ready=st&&st.startsWith('Original model');
-  if(key==='tireModel'){const cat=window.OffsetTires.catalog[id];el.textContent=_.tirePrivate&&ready?'Private model active · '+def.label:cat?cat.style+' · built in, ready to mount and export. Original Offset visual design, not a licensed scan.':'Custom built-in tire · ready.';el.classList.remove('warning');continue;}
-  el.textContent=!id?'Built-in geometry ready.':def.label+': '+st+(ready?'':' A built-in '+(key==='tireModel'?'unbranded tire':'hardware')+' preview remains mounted. Import the exact file in Local model library to use the original.')+(a?.author?' · '+a.author.split(' (')[0]:'');
-  el.classList.toggle('warning',!!id&&!ready);
-  if(id&&!ready){const pick=document.createElement('button');pick.type='button';pick.textContent='Import original GLB / ZIP';pick.style.cssText='display:block;margin:6px 0 1px;width:100%;min-height:30px;border-color:var(--accent)';pick.onclick=()=>de('localAssetFiles')?.click();el.append(pick);}
-  const select=document.querySelector('[data-key="'+key+'"]');
-  if(select)for(const option of select.options){const item=window.OffsetLocalAssets.definitions.find(x=>x.id===option.value);if(item)option.textContent=catalogLabel(item)}
-  if(key==='tireModel')updateTireNote();
+function updateCatalogStatus(){
+ for(const el of document.querySelectorAll('[data-catalog-status]')){
+  const key=el.dataset.catalogStatus,id=_[key],def=window.OffsetFactoryCatalog.definitions.find(x=>x.id===id);
+  const cat=key==='tireModel'&&window.OffsetTires.catalog[id];
+  el.textContent=def?(cat?cat.style+' · ':'')+'Built in · ready to mount and export.':'Custom built-in geometry ready.';
  }
-}
-async function ensureLocalSelection(){
- const keys=[_.tireEnabled&&_.tirePrivate&&_.tireModel,_.showLugs&&_.lugModel,_.valve&&_.valveModel,_.valve&&!_.valveModel&&_.valveStyle!=='Flush'&&_.valveCapModel].filter(Boolean);
- for(const id of keys){if(!localAssets.available.has(id))await localAssets.open;}
- const missing=keys.filter(id=>!localAssets.available.has(id)).map(id=>window.OffsetLocalAssets.definitions.find(x=>x.id===id)?.label||id);
- if(missing.length)throw Error('Original models missing: '+missing.join(', ')+'. Import the ZIP/GLB in Tires or Hardware, or select Procedural / built-in first. Preview geometry is not exported as an original model.');
- await Promise.all(keys.map(id=>localAssets.ensure(id)));
 }
 function tirePanel(){
  const t=tireFactory;
@@ -5121,16 +5169,16 @@ function machiningPanel(){
   +'<p class="hint">Spoke marks follow continuous spokes. Choose Cap stamp for mesh or custom cuts.</p>');
 }
 function hardwarePanel(){
- return assetImportPanel()+Rn("Private model compatibility",yl("tirePrivate","Use stored private tire override (if available)"))+Rn("Lug pockets",yl("showLugs","Install lug nuts")+assetPicker("lugModel","lug","Catalog lug nut")+(_.lugModel?"":xl("lugStyle","Nut style",choices.lugStyle))
+ return Rn("Lug pockets",yl("showLugs","Install lug nuts")+assetPicker("lugModel","lug","Catalog lug nut")+(_.lugModel?"":xl("lugStyle","Nut style",choices.lugStyle))
   +et("recess","Seat depth",.5,"mm")+et("pocket","Pocket Ø",.5,"mm")
-  +et("lugSize","Nut outside Ø",.5,"mm")+(_.lugModel?"<p class=\"hint\">Source proportions are retained; nut diameter is fitted to the pocket.</p>":et("lugHeight","Nut height",.5,"mm"))
+  +et("lugSize","Nut outside Ø",.5,"mm")+et("lugHeight","Nut height",.5,"mm")
   +et("clock","Lug rotation",1,"°")+et("relief","Relief drill Ø",.5,"mm")
   +et("lugs","Lug count")+et("pcd","Bolt circle",.1,"mm")+et("lugHole","Through-bore Ø",.5,"mm")
   +'<p class="hint" id="pocketNote"></p>')
   +Rn("Center cap",yl("cap","Install cap")+xl("capStyle","Profile",choices.capStyle)+et("capLift","Cap height",.5,"mm"))
-  +Rn("Valve",yl("valve","Install valve")+assetPicker("valveModel","valve","Catalog valve / TPMS")+(_.valveModel?"":xl("valveStyle","Stem type",choices.valveStyle)+(_.valveStyle==="Flush"?"":assetPicker("valveCapModel","cap","Catalog cap")))
+  +Rn("Valve",yl("valve","Install valve")+assetPicker("valveModel","valve","Catalog valve / TPMS")+(_.valveModel?"":xl("valveStyle","Stem type",choices.valveStyle))+(!_.valveModel&&_.valveStyle==="Flush"?"":assetPicker("valveCapModel","cap","Catalog cap"))
   +et("valveClock","Clock from 6 o’clock",1,"°")+et("valvePosition","Lip position",1,"%")
-  +et("valveLean","Outward tilt",1,"°")+(_.valveModel?"":et("valveLength","Stem length",1,"mm"))
+  +et("valveLean","Outward tilt",1,"°")+(!_.valveModel&&_.valveStyle==="Flush"?"":et("valveLength","Stem length",1,"mm"))
   +'<p class="hint">Mounted on the lip. Shallow rims move the valve to the outer shoulder. Flush valves have a fixed height.</p>')
   +Rn("Rim hardware",xl("construction","Perimeter",choices.construction)+(_.construction==="Exposed"?
     et("bolts","Fasteners")+et("boltSize","Head Ø",.5,"mm")+et("boltHole","Through-hole Ø",.2,"mm")
@@ -5140,10 +5188,10 @@ function hardwarePanel(){
 function updatePocketNote(){
  const el=de("pocketNote");if(!el)return;
  const d=pn();
- const fitted=_.lugModel?Cl?.lugs?.children?.[0]?.userData?.fittedHeightMm:_.lugHeight;el.textContent="Built Ø "+(2*d.well).toFixed(1)+" × "+d.recess.toFixed(1)+" mm."+(Number.isFinite(fitted)?" Nut top "+Math.abs(fitted-d.recess).toFixed(1)+" mm "+(fitted>=d.recess?"above":"below")+" face.":"");
+ const fitted=_.lugHeight;el.textContent="Built Ø "+(2*d.well).toFixed(1)+" × "+d.recess.toFixed(1)+" mm."+(Number.isFinite(fitted)?" Nut top "+Math.abs(fitted-d.recess).toFixed(1)+" mm "+(fitted>=d.recess?"above":"below")+" face.":"");
 }
 
-function Sf(i){_.series="";_.pattern=i,Object.assign(_,wl[i]),i==="Custom Cut"&&!_.custom&&(_.custom=$s(),_.customExtra=[],Rt=0)}function xv(i){i.querySelectorAll("[data-key]").forEach(e=>{let t=e.dataset.key,n=e.type==="range"||e.type==="number"?"input":"change";e.addEventListener(n,()=>{let s;if(e.type==="checkbox")s=e.checked;else if(e.type==="range"||e.type==="number"||typeof _[t]=="number"){if(s=Number(e.value),!Number.isFinite(s)||e.value==="")return;if(["spokes","lugs","bolts","lipLines"].includes(t))s=Math.round(s);let r=Nh.find(a=>a[0]===t);r&&(s=nt(s,r[1],r[2]))}else s=e.value;_[t]=s;if(t==="tireModel"&&s){_.tireEnabled=true;_.tirePrivate=false;const a=window.OffsetTires.catalog[s];if(a){_.tireDepth=a.depth;_.tireWear=0}}if(t==="lugModel"&&s)_.showLugs=true;if((t==="valveModel"||t==="valveCapModel")&&s)_.valve=true;for(let r of i.querySelectorAll(`[data-key="${t}"]`))r!==e&&(r.value=s);fn(),n==="change"&&(It(),ln(),t==="tireModel"&&s&&requestAnimationFrame(()=>Fl()))}),n==="input"&&e.addEventListener("change",()=>{e.type==="number"&&(e.value=_[t]),It(),na==="inspect"&&Hn()})})}function yv(i,e){
+function Sf(i){_.series="";_.pattern=i,Object.assign(_,wl[i]),i==="Custom Cut"&&!_.custom&&(_.custom=$s(),_.customExtra=[],Rt=0)}function xv(i){i.querySelectorAll("[data-key]").forEach(e=>{let t=e.dataset.key,n=e.type==="range"||e.type==="number"?"input":"change";e.addEventListener(n,()=>{let s;if(e.type==="checkbox")s=e.checked;else if(e.type==="range"||e.type==="number"||typeof _[t]=="number"){if(s=Number(e.value),!Number.isFinite(s)||e.value==="")return;if(["spokes","lugs","bolts","lipLines"].includes(t))s=Math.round(s);let r=Nh.find(a=>a[0]===t);r&&(s=nt(s,r[1],r[2]))}else s=e.value;_[t]=s;if(t==="tireModel"&&s){_.tireEnabled=true;_.tirePrivate=false;const a=window.OffsetTires.catalog[s];if(a){_.tireDepth=a.depth;_.tireWear=0}}if(t==="lugModel"&&s){_.showLugs=true;_.lugHeight=window.OffsetFactoryCatalog.lugs[s].height}if(t==="valveModel"&&s){_.valve=true;_.valveLength=window.OffsetFactoryCatalog.valves[s].length}if(t==="valveCapModel"&&s)_.valve=true;for(let r of i.querySelectorAll(`[data-key="${t}"]`))r!==e&&(r.value=s);fn(),n==="change"&&(It(),ln(),t==="tireModel"&&s&&requestAnimationFrame(()=>Fl()))}),n==="input"&&e.addEventListener("change",()=>{e.type==="number"&&(e.value=_[t]),It(),na==="inspect"&&Hn()})})}function yv(i,e){
  const cuts=shapeLibrary()[e]?cutTemplate(e):null;
  let t=i.getContext("2d"),n=cuts?{..._,pattern:'Custom Cut',custom:cuts[0],customExtra:cuts.slice(1)}:{..._,...wl[e],pattern:e},s=pn(n),r=33/s.discR,a=i.width/2,o=i.height/2;t.clearRect(0,0,i.width,i.height),t.save(),t.translate(a,o),t.scale(r,-r),t.fillStyle="#adb6c0",t.beginPath(),t.arc(0,0,s.discR,0,tt),t.fill(),t.globalCompositeOperation="destination-out",t.beginPath(),t.arc(0,0,s.bore,0,tt),t.fill();for(let l of er(n,s))Av(t,df(l,n.windowRound,n.cornerRadius).getPoints(5)),t.fill();for(let l=0;l<n.lugs;l++){let c=lugAngle(n,l);t.beginPath(),t.arc(s.lugR*Math.cos(c),s.lugR*Math.sin(c),s.mouth,0,tt),t.fill()}t.restore()}function Hn(){let i=de("rightContent");if(na==="finish"){let e=_.finishes[ns];i.innerHTML=`<div class="sectionTitle">Assembly <span>SELECT PART</span></div>${Rl.map(([t,n,s])=>`<div class="partCard ${t===ns?"active":""}" data-part="${t}"><span class="dot" style="background:${_.finishes[t].color}"></span><div><b>${n}</b><small>${s}</small></div><input type="checkbox" title="Show in viewport" aria-label="Show ${n}" ${Fh[t]?"checked":""} data-visible="${t}"></div>`).join("")}`+Rn("Material library",`<div class="finishOptions">${Object.entries(Dh).map(([t,n])=>`<button class="finishOption ${_.finishes[ns].preset===t?"active":""}" data-finish="${t}"><i class="swatch" style="background:linear-gradient(145deg,#ffffff88,${n.color} 38%,${n.color} 68%,#0009)"></i>${t}</button>`).join("")}</div>`)+Rn("PBR material",`<div class="control"><label for="finishSurface">Surface texture</label><select id="finishSurface">${surfaceTypes.map(n=>`<option ${e.surface===n?"selected":""}>${n}</option>`).join("")}</select></div><div class="pair"><label>Base color</label><input id="partColor" type="color" value="${e.color}"><span class="tiny" id="hexColor">${e.color}</span></div>${[["metal","Metallic"],["rough","Roughness"],["coat","Clearcoat"],["coatRough","Coat roughness"],["grain","Texture strength"],...(e.surface!=="Turned"&&e.surface!=="Smooth"?[["scale","Grain size"]]:[])].map(([t,n])=>`<div class="control"><div class="label"><label>${n}</label><span class="tiny" id="mat-${t}">${e[t].toFixed(2)}</span></div><input type="range" min="0" max="1" step=".01" value="${e[t]}" data-mat="${t}"></div>`).join("")}<p class="hint">Choose a powder surface to coat this part in its current color. Finish maps are embedded in the GLB.</p>`),i.querySelectorAll("[data-part]").forEach(t=>t.onclick=n=>{n.target.tagName!=="INPUT"&&(ns=t.dataset.part,Hn())}),i.querySelectorAll("[data-visible]").forEach(t=>t.onchange=()=>{Fh[t.dataset.visible]=t.checked,Ll()}),i.querySelectorAll("[data-finish]").forEach(t=>t.onclick=()=>{_.finishes[ns]=wi(t.dataset.finish),ta(),It(),Hn()}),de("finishSurface").onchange=ev=>{
  const surface=ev.target.value;
@@ -5162,7 +5210,7 @@ function Sf(i){_.series="";_.pattern=i,Object.assign(_,wl[i]),i==="Custom Cut"&&
  if(i.reliefR*2<_.relief-.01)e.push("Relief drill limited by hub clearance.");
  if(_.bowl>_.faceThickness-5)e.push("Bowl rise limited by face thickness.");
  if(!i.exposed&&_.rimStamp&&i.discR-i.bevel-1.2-_.band-i.outer<2)e.push("Increase outer web or reduce the rim band to fit lettering.");
-return Math.abs(i.lip-_.lipDepth)>.01&&e.push("Outer depth adjusted to fit the width and front hardware."),Math.abs(i.offset-_.offset)>.01&&e.push("Offset limited by barrel depth."),Math.abs(i.bore*2-_.bore)>.02&&e.push("Center bore is constrained to "+(i.bore*2).toFixed(1)+" mm by the lug pattern."),i.exposed&&i.boltR*tt/_.bolts<_.boltSize+3&&e.push("Perimeter fastener heads have small clearance."),i.hub>i.outer-30&&e.push("Cut windows are narrow at this hub diameter."),i.centerTop+i.bevel>i.front-8&&e.push("Face protrudes close to the outer bead flange."),i.exposed&&_.boltHole>=_.boltSize&&e.push("Bolt head smaller than or equal to hole diameter."),i.dish<0&&e.push("Hub projects in front of the outer mounting face."),e}function bf(){updatePocketNote();updateTireNote();let i=ia||pn();de("wheelTitle").textContent=_.name||"Untitled Wheel",de("wheelSub").textContent=`${_.diameter} \xD7 ${_.width}J  /  ET${i.offset>=0?"+":""}${i.offset}  /  ${_.lugs}\xD7${_.pcd}${_.tireEnabled?" / "+tireFactory.fit(_,i).label:""}`,de("measure").innerHTML=`<b>${Object.hasOwn(seriesPresets,_.series)?_.series:_.pattern}</b><br>Outer depth ${i.lip.toFixed(0)} mm<br>Face dish ${i.dish.toFixed(1)} mm`,de("polyCount").textContent=`${Math.round(Al).toLocaleString()} TRI  \u2022  ${_.tireEnabled?"WHEEL + TIRE":"3 PRIMARY PARTS"}`;let e=zh(),pending=[_.tireEnabled&&_.tirePrivate&&_.tireModel,_.showLugs&&_.lugModel,_.valve&&_.valveModel,_.valve&&!_.valveModel&&_.valveStyle!=='Flush'&&_.valveCapModel].filter(id=>id&&!localAssets.status(id).startsWith('Original model'));de("status").textContent=(e.length?"\u25B3 "+e.length+" geometry note"+(e.length>1?"s":""):"\u25CF Geometry checks passed")+(pending.length?" · "+pending.length+" catalog preview"+(pending.length===1?"":"s"):""),de("status").className=e.length||pending.length?"warning":"good",na==="inspect"&&Hn()}var kn=[],ss=-1;function It(){let i=JSON.stringify(_);kn[ss]!==i&&(kn=kn.slice(0,ss+1),kn.push(i),kn.length>50&&kn.shift(),ss=kn.length-1),de("undo").disabled=ss<=0,de("redo").disabled=ss>=kn.length-1;try{localStorage.setItem("offset-works-v1",i)}catch{}}function Tl(i){let e=ss+i;e<0||e>=kn.length||(ss=e,_=JSON.parse(kn[e]),de("projectName").value=_.name,ln(),Hn(),fn(),It())}// Keep the sketch transform stable during edits. The fitted frame is in mm.
+return Math.abs(i.lip-_.lipDepth)>.01&&e.push("Outer depth adjusted to fit the width and front hardware."),Math.abs(i.offset-_.offset)>.01&&e.push("Offset limited by barrel depth."),Math.abs(i.bore*2-_.bore)>.02&&e.push("Center bore is constrained to "+(i.bore*2).toFixed(1)+" mm by the lug pattern."),i.exposed&&i.boltR*tt/_.bolts<_.boltSize+3&&e.push("Perimeter fastener heads have small clearance."),i.hub>i.outer-30&&e.push("Cut windows are narrow at this hub diameter."),i.centerTop+i.bevel>i.front-8&&e.push("Face protrudes close to the outer bead flange."),i.exposed&&_.boltHole>=_.boltSize&&e.push("Bolt head smaller than or equal to hole diameter."),i.dish<0&&e.push("Hub projects in front of the outer mounting face."),e}function bf(){updatePocketNote();updateTireNote();let i=ia||pn();de("wheelTitle").textContent=_.name||"Untitled Wheel",de("wheelSub").textContent=`${_.diameter} \xD7 ${_.width}J  /  ET${i.offset>=0?"+":""}${i.offset}  /  ${_.lugs}\xD7${_.pcd}${_.tireEnabled?" / "+tireFactory.fit(_,i).label:""}`,de("measure").innerHTML=`<b>${Object.hasOwn(seriesPresets,_.series)?_.series:_.pattern}</b><br>Outer depth ${i.lip.toFixed(0)} mm<br>Face dish ${i.dish.toFixed(1)} mm`,de("polyCount").textContent=`${Math.round(Al).toLocaleString()} TRI  \u2022  ${_.tireEnabled?"WHEEL + TIRE":"3 PRIMARY PARTS"}`;let e=zh();de("status").textContent=e.length?"△ "+e.length+" geometry note"+(e.length>1?"s":""):"● Geometry checks passed",de("status").className=e.length?"warning":"good",na==="inspect"&&Hn()}var kn=[],ss=-1;function It(){let i=JSON.stringify(_);kn[ss]!==i&&(kn=kn.slice(0,ss+1),kn.push(i),kn.length>50&&kn.shift(),ss=kn.length-1),de("undo").disabled=ss<=0,de("redo").disabled=ss>=kn.length-1;try{localStorage.setItem("offset-works-v1",i)}catch{}}function Tl(i){let e=ss+i;e<0||e>=kn.length||(ss=e,_=JSON.parse(kn[e]),de("projectName").value=_.name,ln(),Hn(),fn(),It())}// Keep the sketch transform stable during edits. The fitted frame is in mm.
 let cutFrame=null,dragNode=null;
 const cutPointers=new Map(), smallWheel=matchMedia('(max-width:900px)');
 function cutView(detail=false){
@@ -5313,7 +5361,7 @@ rs.addEventListener('wheel',e=>{
  if(Kt!=='sketch'||!Ci?.points)return;
  e.preventDefault();const p=cutPos(e);cutScale(Math.exp(-e.deltaY*.0015),p.x,p.y)
 },{passive:false});
-function kh(i){return(_.name||"Offset Works").trim().replace(/[^a-zA-Z0-9_-]+/g,"-").replace(/^-|-$/g,"")+"."+i}function Vh(i,e,t){let n=i instanceof Blob?i:new Blob([i],{type:t}),s=URL.createObjectURL(n),r=document.createElement("a");r.href=s,r.download=e,r.click(),setTimeout(()=>URL.revokeObjectURL(s),15e3)}async function Hh(mode){if(!de("export").disabled){de("export").disabled=!0,de("export").textContent="Exporting\u2026";try{await ensureLocalSelection();Pl();let i=new Mn;i.name=_.name+" | 3-piece wheel (meters)",i.scale.setScalar(.001),i.userData={units:"millimeters baked through root scale 0.001",diameterInch:_.diameter,widthInch:_.width,offsetMm:ia.offset,boreMm:ia.bore*2,pcdMm:_.pcd,lugCount:_.lugs,designRecipe:Qs(_),tire:_.tireEnabled?{...tireFactory.fit(_,ia),brand:_.tireModel?window.OffsetLocalAssets.definitions.find(x=>x.id===_.tireModel)?.label:_.tireBrand,tread:_.tireModel||_.tirePattern,source:_.tirePrivate?localAssets.attribution(_.tireModel):{type:'original Offset factory geometry',catalog:_.tireModel||null},depth:_.tirePrivate?null:tireFactory.fit(_,ia).depth}:null,visualDesignOnly:!0};let e=new Map;for(let[n,s]of Object.entries(Cl)){if(!s.children.length)continue;let r=s.clone(!0);r.visible=!0,r.position.set(0,0,0),r.traverse(a=>{if(a.isMesh){a.visible=!0;let o=a.material;const cloneMat=m=>{if(!e.has(m)){let l=m.clone();l.wireframe=!1;e.set(m,l)}return e.get(m)};a.material=Array.isArray(o)?o.map(cloneMat):cloneMat(o),a.geometry.index||(a.geometry=Qd(a.geometry,1e-5),a.userData.temporaryExportGeometry=!0)}}),i.add(r)}let t=await new Ti().parseAsync(i,{binary:!0,onlyVisible:!0,maxTextureSize:2048,trs:!0});if(!(t instanceof ArrayBuffer)||new DataView(t).getUint32(0,!0)!==1179937895)throw Error("Invalid GLB output");if(mode!=="bridge"){Vh(t,kh("glb"),"model/gltf-binary"),Cn("GLB exported \u2022 "+(t.byteLength/1048576).toFixed(2)+" MB \u2022 true meter scale");}for(let n of e.values())n.dispose();i.traverse(n=>{n.isMesh&&n.userData.temporaryExportGeometry&&n.geometry.dispose()});if(mode==="bridge")return t}catch(i){console.error(i),Cn("Export failed: "+i.message);if(mode==="bridge")throw i}finally{de("export").disabled=!1,de("export").textContent="Export GLB \u2193"}}}function Tv(){let i=pn(),e=ff(_,i),t=["0","SECTION","2","HEADER","9","$INSUNITS","70","4","0","ENDSEC","0","SECTION","2","ENTITIES"];function n(r,a){t.push("0","LWPOLYLINE","100","AcDbEntity","8",a,"100","AcDbPolyline","90",String(r.length),"70","1");for(let o of r)t.push("10",o.x.toFixed(4),"20",o.y.toFixed(4))}function s(r,a,o,l){t.push("0","CIRCLE","8",l,"10",r.toFixed(4),"20",a.toFixed(4),"30","0","40",o.toFixed(4))}s(0,0,i.discR,"FACE_OUTER"),s(0,0,i.bore,"CENTER_BORE");for(let r=0;r<_.lugs;r++){let a=lugAngle(_,r),b=lugAngle(_,r+.5);
+function kh(i){return(_.name||"Offset Works").trim().replace(/[^a-zA-Z0-9_-]+/g,"-").replace(/^-|-$/g,"")+"."+i}function Vh(i,e,t){let n=i instanceof Blob?i:new Blob([i],{type:t}),s=URL.createObjectURL(n),r=document.createElement("a");r.href=s,r.download=e,r.click(),setTimeout(()=>URL.revokeObjectURL(s),15e3)}async function Hh(mode){if(!de("export").disabled){de("export").disabled=!0,de("export").textContent="Exporting\u2026";try{Pl();let i=new Mn;i.name=_.name+" | 3-piece wheel (meters)",i.scale.setScalar(.001),i.userData={units:"millimeters baked through root scale 0.001",diameterInch:_.diameter,widthInch:_.width,offsetMm:ia.offset,boreMm:ia.bore*2,pcdMm:_.pcd,lugCount:_.lugs,designRecipe:Qs(_),tire:_.tireEnabled?{...tireFactory.fit(_,ia),brand:_.tireModel?window.OffsetFactoryCatalog.definitions.find(x=>x.id===_.tireModel)?.label:_.tireBrand,tread:_.tireModel||_.tirePattern,source:{type:'original Offset factory geometry',catalog:_.tireModel||null},depth:tireFactory.fit(_,ia).depth}:null,visualDesignOnly:!0};let e=new Map;for(let[n,s]of Object.entries(Cl)){if(!s.children.length)continue;let r=s.clone(!0);r.visible=!0,r.position.set(0,0,0),r.traverse(a=>{if(a.isMesh){a.visible=!0;let o=a.material;const cloneMat=m=>{if(!e.has(m)){let l=m.clone();l.wireframe=!1;e.set(m,l)}return e.get(m)};a.material=Array.isArray(o)?o.map(cloneMat):cloneMat(o),a.geometry.index||(a.geometry=Qd(a.geometry,1e-5),a.userData.temporaryExportGeometry=!0)}}),i.add(r)}let t=await new Ti().parseAsync(i,{binary:!0,onlyVisible:!0,maxTextureSize:2048,trs:!0});if(!(t instanceof ArrayBuffer)||new DataView(t).getUint32(0,!0)!==1179937895)throw Error("Invalid GLB output");if(mode!=="bridge"){Vh(t,kh("glb"),"model/gltf-binary"),Cn("GLB exported \u2022 "+(t.byteLength/1048576).toFixed(2)+" MB \u2022 true meter scale");}for(let n of e.values())n.dispose();i.traverse(n=>{n.isMesh&&n.userData.temporaryExportGeometry&&n.geometry.dispose()});if(mode==="bridge")return t}catch(i){console.error(i),Cn("Export failed: "+i.message);if(mode==="bridge")throw i}finally{de("export").disabled=!1,de("export").textContent="Export GLB \u2193"}}}function Tv(){let i=pn(),e=ff(_,i),t=["0","SECTION","2","HEADER","9","$INSUNITS","70","4","0","ENDSEC","0","SECTION","2","ENTITIES"];function n(r,a){t.push("0","LWPOLYLINE","100","AcDbEntity","8",a,"100","AcDbPolyline","90",String(r.length),"70","1");for(let o of r)t.push("10",o.x.toFixed(4),"20",o.y.toFixed(4))}function s(r,a,o,l){t.push("0","CIRCLE","8",l,"10",r.toFixed(4),"20",a.toFixed(4),"30","0","40",o.toFixed(4))}s(0,0,i.discR,"FACE_OUTER"),s(0,0,i.bore,"CENTER_BORE");for(let r=0;r<_.lugs;r++){let a=lugAngle(_,r),b=lugAngle(_,r+.5);
  s(i.lugR*Math.cos(a),i.lugR*Math.sin(a),i.well,"LUG_COUNTERBORE");
  if(i.reliefR>.5)s(i.lugR*Math.cos(b),i.lugR*Math.sin(b),i.reliefR,"HUB_RELIEF");s(i.lugR*Math.cos(a),i.lugR*Math.sin(a),i.lugH,"LUG_HOLES")}if(i.exposed)for(let r=0;r<_.bolts;r++){let a=tt*r/_.bolts;s(i.boltR*Math.cos(a),i.boltR*Math.sin(a),i.boltH,"ASSEMBLY_HOLES")}er(_,i).forEach(r=>n(df(r,_.windowRound,_.cornerRadius).getPoints(16),"CUT_WINDOWS")),t.push("0","ENDSEC","0","EOF"),Vh(t.join(`\r
 `),kh("dxf"),"application/dxf"),Cn("2D cut outline exported in millimeters")}de("leftTabs").querySelectorAll("[data-tab]").forEach(i=>i.onclick=()=>{vl=i.dataset.tab,de("leftContent").scrollTop=0,de("leftTabs").querySelectorAll("[data-tab]").forEach(e=>e.classList.toggle("active",e===i)),ln()});de("rightTabs").querySelectorAll("[data-tab]").forEach(i=>i.onclick=()=>{na=i.dataset.tab,de("rightContent").scrollTop=0,de("rightTabs").querySelectorAll("[data-tab]").forEach(e=>e.classList.toggle("active",e===i)),Hn()});de("showRight").onclick=()=>de("workbench").classList.add("rightOpen");de("showLeft").onclick=()=>de("workbench").classList.remove("rightOpen");de("viewButtons").querySelectorAll("button").forEach(i=>i.onclick=()=>Ri(i.dataset.view));de("explode").oninput=i=>{El=+i.target.value,de("explodeValue").textContent=El,Ll()};de("wire").onclick=()=>{Ml=!Ml,de("wire").classList.toggle("active",Ml),ta()};de("spin").onclick=()=>{Sl=!Sl,de("spin").classList.toggle("active",Sl)};de("grid").onclick=()=>{bl=!bl,de("grid").classList.toggle("active",bl),Ll()};de("fitView").onclick=fitCut;de("undo").onclick=()=>Tl(-1);de("redo").onclick=()=>Tl(1);de("reset").onclick=()=>{_=Qs($r),de("projectName").value=_.name,It(),ln(),Hn(),fn(),Cn("Default design restored")};de("projectName").oninput=i=>{_.name=i.target.value.slice(0,70),bf()};de("projectName").onchange=It;de("save").onclick=()=>Vh(JSON.stringify({format:"offset-works-wheel",version:1,design:_},null,2),kh("json"),"application/json");de("load").onclick=()=>de("fileInput").click();de("fileInput").onchange=async i=>{let e=i.target.files[0];if(e){try{let t=JSON.parse(await e.text());if(t.format!=="offset-works-wheel"||!t.design)throw Error("Not an OFFSET WORKS project");_=hf(t.design),de("projectName").value=_.name,It(),ln(),Hn(),fn(),Cn("Editable project loaded")}catch(t){Cn(t.message)}i.target.value=""}};de("export").onclick=Hh;window.addEventListener("keydown",i=>{if(window.OffsetPhoto?.active)return;(i.ctrlKey||i.metaKey)&&!["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)&&(i.key.toLowerCase()==="z"?(i.preventDefault(),Tl(i.shiftKey?1:-1)):i.key.toLowerCase()==="y"&&(i.preventDefault(),Tl(1)))});de("projectName").value=_.name;ln();Hn();Pl();Fl();It();Mf();window.OffsetBridge?.ready({
@@ -5339,5 +5387,5 @@ function kh(i){return(_.name||"Offset Works").trim().replace(/[^a-zA-Z0-9_-]+/g,
  configureSurfaceMaterial:(m,o)=>cncNormalMaterial(m,o.geometry),
  getCamera:()=>Vn,getTarget:()=>In.target,
  getName:()=>_.name||'Untitled Wheel',getFinish: name=>_.finishes[name],getMacroTarget:kind=>{const d=pn();const theta=Math.round(_.bolts*.14)*tt/_.bolts;if(kind==='Hardware'&&(!d.exposed||!_.showBolts)){const a=lugAngle(_,0);return [d.lugR*Math.cos(a),d.lugR*Math.sin(a),d.seat+_.lugHeight]}const r=kind==='Hardware'?d.boltR:d.outer*.82;const z=kind==='Hardware'?(_.centerMount==="Rear"?d.joint+4:d.centerTop+d.bevel)+5:d.centerTop+d.bevel;return [r*Math.cos(theta),r*Math.sin(theta),z]}
-});window.__offsetWorks={tireFit:()=>tireFactory.fit(_,pn()),state:()=>Qs(_),dimensions:()=>pn(),buildWheel:Pl,scene:ti,root:as,exportGLB:Hh,renderer:cn,checks:zh,startupFitCorrections:()=>Qs(startupFitCorrections),downloadStartupBackup:()=>{const raw=localStorage.getItem("offset-works-v1-before-fit-reconcile");if(raw)Vh(JSON.stringify({format:"offset-works-wheel",version:1,design:JSON.parse(raw)},null,2),"Offset-Wheel-before-fit-reconcile.json","application/json")},localAssets};if(startupFitCorrections.length)setTimeout(()=>Cn("Restored actual fitted accessory dimensions for "+startupFitCorrections.length+" settings · original recipe backed up"),500)});wv();})();
+});window.__offsetWorks={tireFit:()=>tireFactory.fit(_,pn()),state:()=>Qs(_),dimensions:()=>pn(),buildWheel:Pl,scene:ti,root:as,exportGLB:Hh,renderer:cn,checks:zh,startupFitCorrections:()=>Qs(startupFitCorrections),downloadStartupBackup:()=>{const raw=localStorage.getItem("offset-works-v1-before-fit-reconcile");if(raw)Vh(JSON.stringify({format:"offset-works-wheel",version:1,design:JSON.parse(raw)},null,2),"Offset-Wheel-before-fit-reconcile.json","application/json")},factoryCatalog:window.OffsetFactoryCatalog};if(startupFitCorrections.length)setTimeout(()=>Cn("Restored actual fitted accessory dimensions for "+startupFitCorrections.length+" settings · original recipe backed up"),500)});wv();})();
 </script></body></html>

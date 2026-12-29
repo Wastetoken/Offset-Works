@@ -17,12 +17,6 @@ function wheelNotes(){
  if(!w.checks().length)issues.push(issue('ok','Wheel design clearances','No dimension warnings in the built-in clearance checks.','These are geometric preview checks, not a load or safety certification.'));
  const reconciled=w.startupFitCorrections?.()||[];
  for(const c of reconciled)issues.push(issue('note','Restored wheel · '+c.key,fmt(c.requested)+' → '+fmt(c.built)+' mm. The old recipe requested a value different from the already-generated geometry. The actual fitted dimension is now shown in the controls.','The model geometry and primary vehicle fitment were preserved; the previous recipe is backed up.'));
- const s=w.state(),lib=w.localAssets;
- const keys=[['tireModel',s.tireEnabled&&s.tirePrivate,'Tire'],['lugModel',s.showLugs,'Lug nuts'],['valveModel',s.valve,'Valve stem'],['valveCapModel',s.valve&&!s.valveModel&&s.valveStyle!=='Flush','Valve cap']];
- for(const [key,enabled,part] of keys){
-  const id=s[key];if(!id||!enabled)continue;const name=window.OffsetLocalAssets.definitions.find(d=>d.id===id)?.label||id,status=lib.status(id);
-  if(!status.startsWith('Original model'))issues.push(issue('warning',part+' · '+name,status+' A procedural preview is fitted instead; the original model is not present.','Import the original ZIP/GLB in '+(key==='tireModel'?'Tires':'Hardware')+', or select Procedural / built-in. Export requires an explicit loaded original or built-in selection.'));
- }
  return issues;
 }
 function bodyNotes(){
