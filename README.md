@@ -157,3 +157,10 @@ Wheel Studio includes eight tire designs, twelve lug nut profiles, nine valve/TP
 - Front intake liners use a continuous radiused return and coherent rear mounting plane. The lower OEM grille is clipped only where an identified interfering piece meets the generated fascia; the upper grille, lamps and source mesh remain intact. The wide surround defaults to satin graphite, with independent material controls.
 - Hood exits use finer physical TIG weld puddle relief, narrower local oxidation, brushed satin titanium, thin slash-cut walls and flatter fastened surround plates.
 - `tests/body-v18-audit.py` verifies these features together on BMW and an optional second host; `tests/hood-detail-audit.py` verifies hood solids and macro capture. `tests/hood-exhaust-assembly-audit.py` compares actual exported GLB host geometry before, during and after hood exits with other optional trim cuts disabled, so exhaust removal is isolated.
+
+### Body Lab V19 — attachment hardware and intake finishing
+
+- Exposed fender fasteners are independent, closed graphite socket-button geometry. The painted panel is no longer cut into rectangular pockets; switching fasteners on or off does not alter its mesh. Fasteners are positioned 18 mm along the measured skin from the attachment boundary and spaced by physical perimeter length, with 165 mm default spacing and adjustable 45–240 mm spacing. Narrow, slotted or unsuitable mounting regions are excluded.
+- The fascia opening, surrounding trim and intake return share physically rounded corner stations instead of pinched diagonal approximations. The intercooler remains independently fitted.
+- Titanium heat-affected zones restore visibly localized gold, violet and cobalt coloration around modeled TIG beads. The material and vertex colors are retained in GLB exports.
+- Serve the repo with Python HTTP server and run `tests/fender-hardware-audit.py` and `tests/hood-heat-audit.py` with Chromium and Python Playwright. The fender test verifies actual panel mesh equality with and without fasteners, positive solid geometry, surface mounting and GLB hardware nodes.
