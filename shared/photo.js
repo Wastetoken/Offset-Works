@@ -2,6 +2,7 @@
    Uses the host app's bundled Three.js; no CDN, paid service or model upload. */
 (()=>{'use strict';
 let adapter=null,openState=null;
+const diagnosticsURL=new URL('./diagnostics.js',document.currentScript.src);
 const presets={
  'Machined metal':{bg:'#111419',floor:'#171a1f',exposure:.74,key:1.95,fill:.92,rim:2.20,strip:1.60,env:.88,warm:0,hdr:1,ground:false},
  'Dark studio':{bg:'#08090b',floor:'#101318',exposure:.88,key:2.25,fill:1.05,rim:3.0,strip:2.35,env:.95,warm:.06,hdr:1,ground:false},
@@ -64,7 +65,7 @@ const parentToolbar=()=>{try{return window.parent!==window&&location.origin!=='n
  let opening=false;
  async function togglePhoto(){if(openState){close();return;}if(opening||!adapter)return;opening=true;try{await open();reportPhoto('photo-state',true)}catch(e){console.error(e);if(openState)close();reportPhoto('photo-state',false);alert('Photo Mode: '+e.message)}finally{opening=false;}}
  window.addEventListener('message',e=>{if(parentToolbar()&&e.source===parent&&e.origin===location.origin&&e.data?.ns==='offset-works/v1'&&e.data?.type==='photo-toggle')togglePhoto();});
- function register(a){adapter=a;if(parentToolbar()){reportPhoto('photo-ready',false);return;}if(document.querySelector('.offset-photo-open'))return;const b=document.createElement('button');b.className='offset-photo-open';b.type='button';b.textContent='◉ Photo Mode';b.title='Open non-destructive photo studio';b.addEventListener('click',togglePhoto);
+ function register(a){adapter=a;import(diagnosticsURL.href).then(m=>m.register(a)).catch(e=>console.error('Diagnostics unavailable',e));if(parentToolbar()){reportPhoto('photo-ready',false);return;}if(document.querySelector('.offset-photo-open'))return;const b=document.createElement('button');b.className='offset-photo-open';b.type='button';b.textContent='◉ Photo Mode';b.title='Open non-destructive photo studio';b.addEventListener('click',togglePhoto);
  const bar=document.querySelector('header .header-actions,header .actions,header .header-controls,header');if(bar){const anchor=bar.querySelector('#export,#exportAll');(anchor?.parentElement||bar).insertBefore(b,anchor||null);}else{document.body.prepend(b);}
  }
 function copyVisible(T,root){
