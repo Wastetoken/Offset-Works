@@ -4145,7 +4145,8 @@ function seriesRecipe(name){
  return out;
 }
 
-try{let i=JSON.parse(localStorage.getItem("offset-works-v1")||"null");_=i?hf(i):seriesRecipe("Bronze twin")}catch{}
+let restoredWheelRaw=null,startupFitCorrections=[];
+try{restoredWheelRaw=localStorage.getItem("offset-works-v1");let i=JSON.parse(restoredWheelRaw||"null");_=i?hf(i):seriesRecipe("Bronze twin")}catch{}
 function pn(i=_){
  const bead=i.diameter*12.7,W=i.width*25.4,front=W/2,back=-front,R=bead+i.flange;
  const minLip=i.centerMount==="Rear"?24:Math.max(24,i.faceThickness+Math.min(2.5,i.bevel)+(i.construction==="Exposed"?21:15));
@@ -4171,6 +4172,36 @@ function pn(i=_){
  const inner=Math.max(hub*.86,lugR+mouth+.15),shoulder=Math.min(outer,Math.max(inner+10,hub+(outer-hub)*.19));
  return {bead,W,front,back,R,lip,joint,seatR,discR,boltR,boltH,washerR,bevel,outer,bore,lugR,lugH,hub,centerBack,centerTop,offset,
   dish:centerBack-offset,exposed,well,mouth,headR,capR,recess,reliefR,deck,inner,shoulder,seat:deck-recess};
+}
+// Legacy projects sometimes stored requested accessory dimensions even when
+// the generated solid had already used different, constrained values.
+// Reconcile only values proven to leave the generated dimensions unchanged.
+// Never alter primary fitment (diameter, width, ET, PCD, lug bore, center bore),
+// tire fitment, materials, or an actual geometric clearance failure.
+function reconcileBuiltAccessories(spec){
+ const d=pn(spec),candidate={...spec},changes=[];
+ const vals={recess:d.recess,pocket:2*d.well,lugSize:2*d.headR,relief:2*d.reliefR,lipDepth:d.lip,bowl:Math.min(spec.bowl,spec.faceThickness-5)};
+ for(const [key,value] of Object.entries(vals)){
+  const [,lo,hi]=Nh.find(r=>r[0]===key);
+  if(!Number.isFinite(value)||value<lo||value>hi||Math.abs(value-spec[key])<1e-8)continue;
+  candidate[key]=value;changes.push({key,requested:spec[key],built:value});
+ }
+ const after=pn(candidate);
+ const unchanged=Object.keys(d).every(k=>typeof d[k]==='number'?Math.abs(d[k]-after[k])<1e-8:d[k]===after[k]);
+ if(!unchanged||!changes.length)return [];
+ Object.assign(spec,candidate);
+ return changes;
+}
+if(restoredWheelRaw){
+ // Keep the exact original recipe as a reversible backup. No automatic repair
+ // is performed if a verified backup could not be saved.
+ try{
+  const trial=Qs(_),changes=reconcileBuiltAccessories(trial);
+  if(changes.length){
+   localStorage.setItem("offset-works-v1-before-fit-reconcile",restoredWheelRaw);
+   _=trial;startupFitCorrections=changes;
+  }
+ }catch{}
 }
 function lugAngle(i,k){return Math.PI/2+tt*(k/i.lugs+i.clock/360)}
 
@@ -5131,7 +5162,7 @@ function Sf(i){_.series="";_.pattern=i,Object.assign(_,wl[i]),i==="Custom Cut"&&
  if(i.reliefR*2<_.relief-.01)e.push("Relief drill limited by hub clearance.");
  if(_.bowl>_.faceThickness-5)e.push("Bowl rise limited by face thickness.");
  if(!i.exposed&&_.rimStamp&&i.discR-i.bevel-1.2-_.band-i.outer<2)e.push("Increase outer web or reduce the rim band to fit lettering.");
-return Math.abs(i.lip-_.lipDepth)>.01&&e.push("Outer depth adjusted to fit the width and front hardware."),Math.abs(i.offset-_.offset)>.01&&e.push("Offset limited by barrel depth."),Math.abs(i.bore*2-_.bore)>.02&&e.push("Center bore is constrained to "+(i.bore*2).toFixed(1)+" mm by the lug pattern."),i.exposed&&i.boltR*tt/_.bolts<_.boltSize+3&&e.push("Perimeter fastener heads have small clearance."),i.hub>i.outer-30&&e.push("Cut windows are narrow at this hub diameter."),i.centerTop+i.bevel>i.front-8&&e.push("Face protrudes close to the outer bead flange."),i.exposed&&_.boltHole>=_.boltSize&&e.push("Bolt head smaller than or equal to hole diameter."),i.dish<0&&e.push("Hub projects in front of the outer mounting face."),e}function bf(){updatePocketNote();updateTireNote();let i=ia||pn();de("wheelTitle").textContent=_.name||"Untitled Wheel",de("wheelSub").textContent=`${_.diameter} \xD7 ${_.width}J  /  ET${i.offset>=0?"+":""}${i.offset}  /  ${_.lugs}\xD7${_.pcd}${_.tireEnabled?" / "+tireFactory.fit(_,i).label:""}`,de("measure").innerHTML=`<b>${Object.hasOwn(seriesPresets,_.series)?_.series:_.pattern}</b><br>Outer depth ${i.lip.toFixed(0)} mm<br>Face dish ${i.dish.toFixed(1)} mm`,de("polyCount").textContent=`${Math.round(Al).toLocaleString()} TRI  \u2022  ${_.tireEnabled?"WHEEL + TIRE":"3 PRIMARY PARTS"}`;let e=zh(),pending=[_.tireEnabled&&_.tirePrivate&&_.tireModel,_.showLugs&&_.lugModel,_.valve&&_.valveModel,_.valve&&!_.valveModel&&_.valveStyle!=='Flush'&&_.valveCapModel].filter(id=>id&&!localAssets.status(id).startsWith('Original model'));de("status").textContent=(e.length?"\u25B3 "+e.length+" geometry note"+(e.length>1?"s":""):"\u25CF Geometry updated")+(pending.length?" · "+pending.length+" catalog preview"+(pending.length===1?"":"s"):""),de("status").className=e.length||pending.length?"warning":"good",na==="inspect"&&Hn()}var kn=[],ss=-1;function It(){let i=JSON.stringify(_);kn[ss]!==i&&(kn=kn.slice(0,ss+1),kn.push(i),kn.length>50&&kn.shift(),ss=kn.length-1),de("undo").disabled=ss<=0,de("redo").disabled=ss>=kn.length-1;try{localStorage.setItem("offset-works-v1",i)}catch{}}function Tl(i){let e=ss+i;e<0||e>=kn.length||(ss=e,_=JSON.parse(kn[e]),de("projectName").value=_.name,ln(),Hn(),fn(),It())}// Keep the sketch transform stable during edits. The fitted frame is in mm.
+return Math.abs(i.lip-_.lipDepth)>.01&&e.push("Outer depth adjusted to fit the width and front hardware."),Math.abs(i.offset-_.offset)>.01&&e.push("Offset limited by barrel depth."),Math.abs(i.bore*2-_.bore)>.02&&e.push("Center bore is constrained to "+(i.bore*2).toFixed(1)+" mm by the lug pattern."),i.exposed&&i.boltR*tt/_.bolts<_.boltSize+3&&e.push("Perimeter fastener heads have small clearance."),i.hub>i.outer-30&&e.push("Cut windows are narrow at this hub diameter."),i.centerTop+i.bevel>i.front-8&&e.push("Face protrudes close to the outer bead flange."),i.exposed&&_.boltHole>=_.boltSize&&e.push("Bolt head smaller than or equal to hole diameter."),i.dish<0&&e.push("Hub projects in front of the outer mounting face."),e}function bf(){updatePocketNote();updateTireNote();let i=ia||pn();de("wheelTitle").textContent=_.name||"Untitled Wheel",de("wheelSub").textContent=`${_.diameter} \xD7 ${_.width}J  /  ET${i.offset>=0?"+":""}${i.offset}  /  ${_.lugs}\xD7${_.pcd}${_.tireEnabled?" / "+tireFactory.fit(_,i).label:""}`,de("measure").innerHTML=`<b>${Object.hasOwn(seriesPresets,_.series)?_.series:_.pattern}</b><br>Outer depth ${i.lip.toFixed(0)} mm<br>Face dish ${i.dish.toFixed(1)} mm`,de("polyCount").textContent=`${Math.round(Al).toLocaleString()} TRI  \u2022  ${_.tireEnabled?"WHEEL + TIRE":"3 PRIMARY PARTS"}`;let e=zh(),pending=[_.tireEnabled&&_.tirePrivate&&_.tireModel,_.showLugs&&_.lugModel,_.valve&&_.valveModel,_.valve&&!_.valveModel&&_.valveStyle!=='Flush'&&_.valveCapModel].filter(id=>id&&!localAssets.status(id).startsWith('Original model'));de("status").textContent=(e.length?"\u25B3 "+e.length+" geometry note"+(e.length>1?"s":""):"\u25CF Geometry checks passed")+(pending.length?" · "+pending.length+" catalog preview"+(pending.length===1?"":"s"):""),de("status").className=e.length||pending.length?"warning":"good",na==="inspect"&&Hn()}var kn=[],ss=-1;function It(){let i=JSON.stringify(_);kn[ss]!==i&&(kn=kn.slice(0,ss+1),kn.push(i),kn.length>50&&kn.shift(),ss=kn.length-1),de("undo").disabled=ss<=0,de("redo").disabled=ss>=kn.length-1;try{localStorage.setItem("offset-works-v1",i)}catch{}}function Tl(i){let e=ss+i;e<0||e>=kn.length||(ss=e,_=JSON.parse(kn[e]),de("projectName").value=_.name,ln(),Hn(),fn(),It())}// Keep the sketch transform stable during edits. The fitted frame is in mm.
 let cutFrame=null,dragNode=null;
 const cutPointers=new Map(), smallWheel=matchMedia('(max-width:900px)');
 function cutView(detail=false){
@@ -5308,5 +5339,5 @@ function kh(i){return(_.name||"Offset Works").trim().replace(/[^a-zA-Z0-9_-]+/g,
  configureSurfaceMaterial:(m,o)=>cncNormalMaterial(m,o.geometry),
  getCamera:()=>Vn,getTarget:()=>In.target,
  getName:()=>_.name||'Untitled Wheel',getFinish: name=>_.finishes[name],getMacroTarget:kind=>{const d=pn();const theta=Math.round(_.bolts*.14)*tt/_.bolts;if(kind==='Hardware'&&(!d.exposed||!_.showBolts)){const a=lugAngle(_,0);return [d.lugR*Math.cos(a),d.lugR*Math.sin(a),d.seat+_.lugHeight]}const r=kind==='Hardware'?d.boltR:d.outer*.82;const z=kind==='Hardware'?(_.centerMount==="Rear"?d.joint+4:d.centerTop+d.bevel)+5:d.centerTop+d.bevel;return [r*Math.cos(theta),r*Math.sin(theta),z]}
-});window.__offsetWorks={tireFit:()=>tireFactory.fit(_,pn()),state:()=>Qs(_),dimensions:()=>pn(),buildWheel:Pl,scene:ti,root:as,exportGLB:Hh,renderer:cn,checks:zh,localAssets}});wv();})();
+});window.__offsetWorks={tireFit:()=>tireFactory.fit(_,pn()),state:()=>Qs(_),dimensions:()=>pn(),buildWheel:Pl,scene:ti,root:as,exportGLB:Hh,renderer:cn,checks:zh,startupFitCorrections:()=>Qs(startupFitCorrections),downloadStartupBackup:()=>{const raw=localStorage.getItem("offset-works-v1-before-fit-reconcile");if(raw)Vh(JSON.stringify({format:"offset-works-wheel",version:1,design:JSON.parse(raw)},null,2),"Offset-Wheel-before-fit-reconcile.json","application/json")},localAssets};if(startupFitCorrections.length)setTimeout(()=>Cn("Restored actual fitted accessory dimensions for "+startupFitCorrections.length+" settings · original recipe backed up"),500)});wv();})();
 </script></body></html>

@@ -15,6 +15,8 @@ function wheelNotes(){
   issues.push(issue('warning',part,note,'Adjust the corresponding dimension in the design controls and rescan.'));
  }
  if(!w.checks().length)issues.push(issue('ok','Wheel design clearances','No dimension warnings in the built-in clearance checks.','These are geometric preview checks, not a load or safety certification.'));
+ const reconciled=w.startupFitCorrections?.()||[];
+ for(const c of reconciled)issues.push(issue('note','Restored wheel · '+c.key,fmt(c.requested)+' → '+fmt(c.built)+' mm. The old recipe requested a value different from the already-generated geometry. The actual fitted dimension is now shown in the controls.','The model geometry and primary vehicle fitment were preserved; the previous recipe is backed up.'));
  const s=w.state(),lib=w.localAssets;
  const keys=[['tireModel',s.tireEnabled&&s.tirePrivate,'Tire'],['lugModel',s.showLugs,'Lug nuts'],['valveModel',s.valve,'Valve stem'],['valveCapModel',s.valve&&!s.valveModel&&s.valveStyle!=='Flush','Valve cap']];
  for(const [key,enabled,part] of keys){
@@ -171,7 +173,7 @@ export function register(adapter){
   const token=++run,stale=()=>token!==run||!dialog.open;let entries=[];
   body.replaceChildren();body.scrollTop=0;
   const known=kind==='wheel'?wheelNotes():kind==='car'?bodyNotes():windNotes();entries.push(...known);
-  body.append(elem('h3',kind==='wheel'?'Wheel fit and catalog notes':kind==='car'?'Body panel fit report':'Import / numerical solve status','od-section'));known.forEach(x=>addCard(x));tally(entries);
+  body.append(elem('h3',kind==='wheel'?'Wheel fit and catalog notes':kind==='car'?'Body panel fit report':'Import / numerical solve status','od-section'));known.forEach(x=>addCard(x));if(kind==='wheel'&&window.__offsetWorks?.startupFitCorrections?.().length){const backup=elem('button','Download original saved recipe');backup.type='button';backup.onclick=()=>window.__offsetWorks.downloadStartupBackup();body.append(backup)}tally(entries);
   body.append(elem('h3','Current geometry scan','od-section'));
   const deepButton=elem('button',deep?'Standard scan':'Deep topology scan');deepButton.title='Check welded edges on larger meshes, using more memory and time';deepButton.onclick=()=>scan(!deep);body.append(deepButton,elem('p',deep?'High-memory topology budget · up to 900k tris per mesh and 2.5M in total.':'Standard scan checks vertex and triangle validity; use Deep topology scan to include larger meshes.','od-sub'));
   const progress=elem('p','Inspecting visible model meshes…','od-summary');progress.role='status';body.append(progress);
