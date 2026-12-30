@@ -170,3 +170,9 @@ Wheel Studio includes eight tire designs, twelve lug nut profiles, nine valve/TP
 - Endplates carry their own six-millimetre beveled laminate solid; the foil terminates 5.5 mm inboard of the exterior, so its cap can no longer share the visible carbon surface. A small internal seating overlap is fitted away by the existing solid solver; the plate and foil meet without an exposed gap.
 - Both faces use a physical planar carbon UV projection with isolated bevel normals. Endplate sizing covers the actual tip section even at high chord and incidence. The default wing finish uses lower normal relief and anisotropic response.
 - `tests/wing-endplate-audit.py` verifies actual generated wing solids, tip contact/coverage, flat face normals and GLB assemblies, with a same-camera V19 baseline.
+
+### Body Lab V21 — shaped rear fender release
+
+- Rear wheel-side lips now terminate on a raised, tangent circular arc. The lower trailing cut sweeps to the measured bumper rail instead of forming an upward scallop between two feet. Automatic guide ends follow a higher supported bumper station; explicitly traced outlines retain their attachment coordinates.
+- Removed the redundant rear faceted overlay that crossed the new molded terminal; front air panels and functional vent/diffuser assemblies remain independent.
+- `tests/fender-terminal-audit.py after BMW "V Wide" "Evo Track"` renders the rear quarter and checks actual solid and terminal support. To test a contrasting Chevelle, set `OFFSET_QA_VEHICLE` to its authorized local GLB and pass `Chevelle` instead of BMW.

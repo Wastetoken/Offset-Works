@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V20</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V21</title>
 <style>
 :root{color-scheme:dark;--bg:#111418;--panel:#181c21;--sub:#12161a;--line:#303a44;--line2:#46505a;--type:#e6ebef;--muted:#97a5ae;--accent:#f0a36c;--green:#8dd7bc;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--cyan:#83d4e1}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);font:13px Arial,Helvetica,sans-serif;color:var(--type);overflow:hidden}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:#222931;border:1px solid #39434d;border-radius:4px;padding:8px 10px;transition:.15s;white-space:nowrap}button:hover{background:#313b46;border-color:#657481}button.active{background:#3c2c24;border-color:#c78153;color:#ffc49e}button.primary{background:#e7a174;border:1px solid #f6b48c;color:#181615;font-weight:800}button.primary:hover{background:#ffbf95}button:disabled{opacity:.4;cursor:default}input[type=range]{width:100%;height:16px;accent-color:var(--accent);margin:2px 0}input[type=checkbox]{accent-color:var(--accent)}input[type=number],input[type=text],select{background:#11161a;border:1px solid #3b4650;border-radius:4px;padding:6px;outline:none;min-width:0}input:focus,select:focus{border-color:var(--accent)}input[type=color]{width:48px;height:28px;padding:2px;background:#101418;border:1px solid #43515e;border-radius:4px;cursor:pointer}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#414b56;border-radius:6px}
 #app{display:grid;height:100dvh;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:64px minmax(0,1fr) 30px}header{display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;background:#171c21;border-bottom:1px solid var(--line);z-index:4}.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.mark{width:33px;height:33px;border:2px solid var(--accent);transform:rotate(-18deg);border-radius:7px;position:relative}.mark:before,.mark:after{content:"";height:3px;position:absolute;left:5px;right:5px;top:9px;background:var(--accent);transform:skewY(-18deg)}.mark:after{top:19px;transform:skewY(18deg)}.brand b{font-size:16px;letter-spacing:1.8px;font-weight:900}.brand small{display:block;color:#a7b5be;font-size:10px;letter-spacing:2px;margin-top:3px}.project{display:flex;flex-direction:column;flex:1;min-width:0;padding-left:16px;border-left:1px solid var(--line);line-height:1.3}.project span{font:10px var(--mono);color:var(--muted)}.project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px}.actions{display:flex;gap:6px;align-items:center;flex-shrink:0}.workbench{min-height:0;min-width:0;display:grid;grid-template-columns:304px minmax(0,1fr) 310px;overflow:hidden}.side{min-width:0;min-height:0;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.tabs{display:flex;min-height:43px;border-bottom:1px solid var(--line);background:#151a1e}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;flex:1;color:var(--muted);padding:9px 4px;font-size:11px;letter-spacing:.25px;font-weight:bold}.tabs button.active{background:#242b32;color:var(--type);border-color:var(--accent)}.scroll{overflow:auto;min-height:0;flex:1;padding:14px 14px 25px}.head{font-size:11px;letter-spacing:1.25px;font-weight:bold;color:#bfc8ce;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.head span{color:var(--muted);font:10px var(--mono);letter-spacing:0;text-transform:none}.block{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.control{margin:0 0 12px}.control label{font-size:12px}.lab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.value{display:flex;align-items:center;gap:4px}.value input{font:11px var(--mono);width:63px;text-align:right;padding:4px 5px}.unit{font:10px var(--mono);color:var(--muted);min-width:16px}.control select{width:100%;margin-top:5px}.hint{font-size:11px;line-height:1.48;color:var(--muted);margin:6px 0 12px}.muted{color:var(--muted)}.small{font:10px var(--mono);color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.row label{font-size:12px}.row select{max-width:155px}.pill{font:10px var(--mono);color:var(--muted);border:1px solid #414d59;border-radius:4px;padding:4px 6px}.badge{font:10px var(--mono);color:var(--green);border:1px solid #325d50;background:#132a25;padding:4px 6px;border-radius:4px}.warn{color:#ffc18b}.good{color:var(--green)}.presetGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.preset{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:65px;padding:9px 8px;font-size:11px;background:#14191e}.preset svg{width:65px;height:22px;stroke:currentColor;fill:none;stroke-width:2}.preset small{color:var(--muted);font-size:9px}.family{display:flex;gap:8px;align-items:center;background:#14191e;border:1px solid #313b45;padding:9px 8px;margin:5px 0;border-radius:4px;cursor:pointer}.family.active{border-color:#d18c5b;background:#302620}.family b{font-size:11px;font-weight:600;flex:1}.family small{font:10px var(--mono);color:var(--muted)}.family input{margin-left:2px}.family:hover{border-color:#73808d}.part{padding:7px 8px;border:1px solid #313b45;border-radius:4px;margin-bottom:5px;display:flex;align-items:center;gap:7px;background:#13181c;cursor:pointer}.part.active{border-color:#e5a271;background:#352a24}.part b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.part .parttext{flex:1;min-width:0}.dot{width:8px;height:8px;border-radius:50%;background:#83c4a6;flex-shrink:0}.dot.warn{background:#dba46f}.part small{display:block;color:var(--muted);font:9px var(--mono);margin-top:3px}.tools{display:flex;gap:5px;flex-wrap:wrap}.tools button{font-size:11px;padding:6px 8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#11171c;border:1px solid #303a44;border-radius:4px;padding:9px}.stat small{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}.stat b{font:600 14px var(--mono);color:var(--type)}.stage{min-width:0;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#424c56,#242b32 48%,#11171c 87%)}#viewport,#blueprint{position:absolute;inset:0;touch-action:none}#viewport canvas,#blueprint canvas{width:100%;height:100%;display:block;touch-action:none}#blueprint{display:none;background:#121a20;z-index:1}#blueprint.open{display:block}.viewbar{position:absolute;left:12px;right:12px;top:12px;z-index:2;display:flex;justify-content:space-between;gap:7px}.viewbar .tools{gap:3px}.viewbar button{font-size:11px;background:#151b20e8;padding:7px 9px;white-space:nowrap}.stageTitle{position:absolute;left:18px;top:64px;pointer-events:none;z-index:2}.stageTitle h1{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.5px;text-shadow:0 2px 8px #0006}.stageTitle p{font:11px var(--mono);color:#b0bec8;margin:0}.legend{position:absolute;right:16px;top:64px;text-align:right;line-height:1.55;font:10px var(--mono);color:#b9c3c9;pointer-events:none;z-index:2}.overlay{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:end;justify-content:space-between;gap:8px;pointer-events:none;z-index:2}.toolbar{background:#171d23eb;border:1px solid #45515a;border-radius:5px;padding:7px 8px;display:flex;align-items:center;gap:7px;pointer-events:auto}.toolbar label{font:10px var(--mono);color:#b3c0c9}.toolbar input{width:78px}.toolbar button{padding:5px 8px;font-size:10px}.measure{text-align:right;line-height:1.5;font:10px var(--mono);color:#a7b6c1}.measure b{color:#e4ebef}.bluehelp{position:absolute;bottom:75px;left:14px;right:14px;font:10px var(--mono);text-align:center;color:#c2d2dc;pointer-events:none}.toast{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);max-width:85%;background:#222e37;border:1px solid #657a89;box-shadow:0 8px 32px #0007;padding:12px 16px;border-radius:6px;z-index:8;text-align:center;display:none}.toast.show{display:block}.busy{position:absolute;inset:0;background:#0a1017bb;z-index:10;display:none;place-items:center;backdrop-filter:blur(4px)}.busy.show{display:grid}.busy .dialog{padding:24px;background:#182128;border:1px solid #4d606e;border-radius:8px;max-width:85%;text-align:center;min-width:230px}.busy .progress{height:4px;background:#36434d;margin-top:15px;border-radius:5px;overflow:hidden}.busy .progress span{height:100%;display:block;background:var(--accent);transition:.2s}.statusbar{background:#15191f;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden;font:10px var(--mono);color:#a2b2bd;padding:0 12px}.materialGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.materialGrid button{display:flex;align-items:center;gap:6px;padding:7px 5px;font-size:10px;white-space:normal;text-align:left}.swatch{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 -6px 6px #0007;border:1px solid #f7f9fb24;flex-shrink:0}.record{display:flex;align-items:center;gap:6px;font-size:10px;padding:6px;border-bottom:1px solid #2d3943;min-width:0}.record b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-weight:500}.record span{font:9px var(--mono);color:var(--muted)}.mobile{display:none}.empty{padding:16px 8px;color:var(--muted);line-height:1.5}.groupSelect{width:100%;margin-bottom:8px}.divider{height:1px;background:var(--line);margin:14px 0}.search{width:100%;margin-bottom:8px}.srcUpload{width:100%;padding:11px;background:#222b32;border:1px dashed #62717d;text-align:center;color:#dbe5ed;border-radius:5px}.srcUpload:hover{border-color:var(--accent)}.swatchline{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}.chip{font:10px var(--mono);padding:5px 7px;border-radius:3px;background:#141a20;border:1px solid #34424c;color:#aabbc6}.del{color:#ffc9a7}.v11Align{margin:10px 0 12px;padding:10px;border:1px solid #a46f45;background:#25241f;border-radius:6px}.v11Align>b{font-size:11px;color:var(--accent);letter-spacing:.7px}.v11Align button.primary{width:100%;font-size:13px;padding:10px 6px;min-height:42px;margin:3px 0 7px}.v11Align .tools button{flex:1;min-height:34px}.v11Align p.hint{margin:6px 0}.kbd{font:10px var(--mono);padding:2px 4px;border:1px solid #425361;border-radius:3px;color:#b0bec7}
@@ -27,7 +27,7 @@
 @media(min-width:801px) and (max-width:1120px){.stageTitle{top:91px}.stageTitle p{display:none}.project{display:none}.workbench{grid-template-columns:234px minmax(0,1fr) 238px}.actions button{font-size:11px}.brand small{font-size:8px}.aeroCard small{font-size:9px}.viewbar button{padding:5px 3px}}
 @media(max-width:930px){.actions .offset-photo-open{display:none}}
 @media(max-width:800px){.aeroList{grid-template-columns:repeat(3,1fr)}.aeroCard svg{max-width:72px}}
-#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V20 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
+#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V21 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
 <main class="workbench" id="workbench"><aside class="side left"><div id="leftTabs" class="tabs"><button data-tab="scan" class="active">SCAN</button><button data-tab="kit">KIT</button><button data-tab="shape">SCULPT</button><button data-tab="wheels">WHEELS</button><button class="mobile" id="mobileRight">PARTS →</button></div><div class="scroll" id="leftContent"></div></aside>
 <section class="stage" id="stage"><div id="viewport"></div><div id="blueprint"><canvas id="draft" aria-label="Orthographic scan outline drawing surface"></canvas><div id="bluehelp" class="bluehelp"></div><div id="zoneEditor" class="zone-editor">
  <div class="zone-primary"><label for="zoneSelect">TRACE REGION</label><select id="zoneSelect" aria-label="Select region to outline"></select><button type="button" id="zoneAxles">Axle landmarks</button><button type="button" id="zoneFit" title="Fit to selected outline">Fit region</button><button type="button" id="zoneWhole">Fit vehicle</button></div>
@@ -8924,14 +8924,35 @@ function al(P,A,Q,B){P.stockRails={1:stockLines(P,A,1),[-1]:stockLines(P,A,-1)};
 }
 if(F.seal)v17TSeal(X,F.seal(N),F.sealSide||Math.sign(G.x)||1,P.body);
 return C.push({id:U,name:l,family:T,group:X,box:R.boundingBox.clone(),coverage:K,stats:z,triangles:X.children.reduce((sum,m)=>sum+(m.geometry?.index?.count||0)/3,0),visible:Q.hidden[U]!==!0}),X}let c={};for(let[U,l]of[["frontFlare",!0],["rearFlare",!1]])if(Q.enabled[U]){let T={...v8FenderDefaults,...v6FenderConfig(Q[U])},h=l?A.fZ:A.rZ,G=l?A.fy:A.ry,z=l?A.fr:A.rr,F=l?A.fArch:A.rArch,K=Math.max(z+.008,Math.min(F,z+.065)+$A(T.clearance)),Y=Math.max(.045,A.skirtY-$A(Q.skirts.drop)),H=Math.min(K*.76,Math.max(.02,G-Y)),N=kA(Math.asin(H/K)+Oo(T.lower-18)*.4,0,1.01),O=-N,R=$B+N,X=100,u=$A(T.band),S=T.shape==="Box"?5:T.shape==="Round"?2.15:T.shape==="Blade"?3.75:3.15;for(let[V,cA]of wI){const zoneKey=U+cA,zone=v13ActiveZone(P,A,Q,zoneKey,g);if(Q.zoneOutlines?.[zoneKey]&&!zone)continue;let slots=v8Slots(T,l),cutback=v8FenderMode(T),lamp=l?lampEnvelope(P,V,h,T):v6LampRail(P,l,V,h),trim=(a)=>!cutback&&v6Track(T)&&T.trackStyle!=="Ducted"?kA(T.extract/100,0,.83)*tC((a-.65)/.20)*(1-.24*tC((a-.91)/.09)):0;
+// A rear flare ends on a rising tire-side lip, not a concave-up cut between
+// two feet. Shorten the trailing wheel arc in its own circular plane and
+// retain the measured bumper attachment. Blend over a broad sector so the
+// lip is still a continuous smooth circle with a flat molded face.
+const rearRelease=l?0:Math.max(0,N-.10);
+const lipTheta=a=>bA(O,R,a)-rearRelease*tC((a-.54)/.46);
+const fenderPlane=(a,v)=>{
+ const theta=lipTheta(a),sin=Math.sin(theta),cos=Math.cos(theta);
+ const y0=G+K*sin,z0=h+K*cos,y1=oB(MA,a),z1=oB(fA,a);
+ const terminal=l?0:tC((a-.80)/.20);
+ let yy=bA(y0,y1,v),zz=bA(z0,z1,v);
+ // Sweep the lower edge around the wheel in polar coordinates, tangent
+ // to the circle at its lip. A true convex edge, without a chord cutting
+ // the tire circle or an upwards scallop from an ad-hoc height offset.
+ if(terminal>0){
+   const r1=Math.hypot(y1-G,z1-h),outerAngle=Math.atan2(y1-G,z1-h);
+   const delta=Math.atan2(Math.sin(outerAngle-theta),Math.cos(outerAngle-theta));
+   const angle=theta+delta*v;
+   // Radius builds gradually from the flat lip, then reaches the exact
+   // attachment point. The tiny radial easing makes the terminal corner
+   // tangent rather than a sharp wheel-side point.
+   const r=bA(K,r1,v**1.55);
+   const py=G+r*Math.sin(angle),pz=h+r*Math.cos(angle);
+   yy=bA(yy,py,terminal);zz=bA(zz,pz,terminal)
+ }
+ return {theta,sin,cos,yy,zz,y0,z0,y1,z1};
+};
 let raw=function(a,v){
- const theta=bA(O,R,a),sin=Math.sin(theta),cos=Math.cos(theta);
- let yy=bA(G+K*sin,oB(MA,a),v),zz=bA(h+K*cos,oB(fA,a),v);
- // The lower cut sweeps upward in a convex arc across the flare width.
- // Zero displacement at both rails preserves the measured/custom outline
- // and the true tire opening; use a gentle blend over the terminal sector.
- const terminal=1-tC(Math.min(a,1-a)/.18);
- yy+=Math.min(.037,u*.19)*Math.sin(Math.PI*v)*terminal;
+ let {theta,sin,cos,yy,zz,y0,z0,y1,z1}=fenderPlane(a,v);
 
  if(l&&lamp&&a<.46){
   const limit=lamp(yy);
@@ -8958,7 +8979,7 @@ let raw=function(a,v){
   // Mold a flat outward-facing land, nominally 24 mm wide, whose
   // width is measured in the wheel-side plane, never by angular UV alone.
   // Use a small blend into the curved shoulder, independent of body contour.
-  const across=Math.hypot(oB(MA,a)-G-K*sin,oB(fA,a)-h-K*cos);
+  const across=Math.hypot(y1-y0,z1-z0);
   const flat=Math.min(.34,.024/Math.max(across,.024)),blendWidth=Math.min(.20,.009/Math.max(across,.024));
   const flatT=tC((v-flat)/Math.max(blendWidth,.015));
   blend=bA(T.shape==="Faceted"?.965:1,blend,flatT);
@@ -9103,8 +9124,22 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
    fA=Tl(fA,4,.45);
    P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]).concat([[h,G]]);
  }
+ // Use an already-measured higher station on the actual rear bumper-side
+ // rail, rather than searching out into air or extending the mount down
+ // to skirt level. Compress only the final sector smoothly.
+ if(!l&&!zone){
+  const target=Math.max(MA[X],G-K*.43);let last=X;
+  while(last>Math.round(X*.77)&&MA[last]<target)last--;
+  if(last<X){
+   const ys=MA.slice(),zs=fA.slice(),delta=1-last/X;
+   MA=ys.map((y,j)=>oB(ys,j/X-delta*tC((j/X-.68)/.32)));
+   fA=zs.map((z,j)=>oB(zs,j/X-delta*tC((j/X-.68)/.32)));
+   P.v13AutoRays[zoneKey]=MA.map((y,j)=>Math.atan2(y-G,fA[j]-h));
+   P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]).concat([[h,G]]);
+  }
+ }
  b=OC(fA.map((zz,j)=>vA(MA[j],zz)??b[j]),E*.88,22,.52,4);
- let v6Grid=[];for(let k=0;k<=12;k++){let v=k/12;v6Grid.push(OC(MA.map((yy,j)=>{let a=j/X,theta=bA(O,R,a),y=bA(G+K*Math.sin(theta),yy,v),z=bA(h+K*Math.cos(theta),fA[j],v);return vA(y,z)??bA(L[j],b[j],v)}),E*.88,22,.65,5))}
+ let v6Grid=[];for(let k=0;k<=12;k++){let v=k/12;v6Grid.push(OC(MA.map((yy,j)=>{let a=j/X,{yy:y,zz:z}=fenderPlane(a,v);return vA(y,z)??bA(L[j],b[j],v)}),E*.88,22,.65,5))}
  let _=hQ(L.slice(15,86).concat(m.slice(15,86))),gA=Math.max(_+$A(T.widen),wA+.012);let deckEnd=l?1:0,pocket=cutback&&(l||T.cutback>=65),rockerAt=pocket?raw(deckEnd,.56):q(deckEnd,0);
 let cutEdge=v=>q(deckEnd,v);
 const cutStart=P.v6Cuts.length;
@@ -9158,7 +9193,10 @@ if(made){
 
 }
 }
-if(closureMade&&!cutback&&T.shape==="Faceted")wideReturn(o,q,V,cA,l,U,nA,T,M);
+// The rear trailing flare is now its own formed lip; the old overlay ramp
+// crossed this terminal and left a second, pointed carbon scoop. Keep the
+// separate front air panel, where the wheel-exit geometry is unchanged.
+if(closureMade&&l&&!cutback&&T.shape==="Faceted")wideReturn(o,q,V,cA,l,U,nA,T,M);
 if(!closureMade)P.v6Cuts.splice(cutStart);else if(cutback)blisterTub(P,o,V,cA,l,cutEdge,rockerAt,{y:G,z:h},z,E,nA);
 for(let j=0;j<slots.length;j++){
  if(!closureMade)break;
