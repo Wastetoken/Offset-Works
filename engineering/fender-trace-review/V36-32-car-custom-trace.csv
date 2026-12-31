@@ -1,0 +1,33 @@
+car,build,default_fenders,custom_fenders,custom_outlines,custom_unchecked,nonfinite,browser_errors,fit_warnings,max_contact_gap_mm,explicit_unseated_preview
+BMW 850i,shared candidate before low-support gate,4,4,4,0,0,0,2,5.27,0
+BMW E30,shared candidate before low-support gate,4,4,4,0,0,0,3,7.25,0
+BMW E46,shared candidate before low-support gate,4,4,4,0,0,0,4,6.89,0
+Cadillac CT5-V Blackwing,shared candidate before low-support gate,4,4,4,0,0,0,3,3.92,0
+Chevrolet Chevelle 454,shared candidate before low-support gate,4,4,4,0,0,0,4,25.82,0
+Chevrolet Corvette C6,shared candidate before low-support gate,4,4,4,0,0,0,2,4.45,0
+Datsun 240Z,shared candidate before low-support gate,4,4,4,0,0,0,2,2.88,0
+Datsun 620 Widebody Unlock,shared candidate before low-support gate,2,4,4,0,0,0,8,14.48,0
+Dodge Viper GTS,shared candidate before low-support gate,4,4,4,0,0,0,5,6.49,0
+Ford Mustang GT,shared candidate before low-support gate,4,4,4,0,0,0,3,4.75,0
+Ford Mustang GT '18,shared candidate before low-support gate,4,4,4,0,0,0,3,3.67,0
+Ford Mustang Shelby GT 500,shared candidate before low-support gate,4,4,4,0,0,0,6,15.57,0
+Infiniti G35,shared candidate before low-support gate,4,4,4,0,0,0,2,20.23,0
+Mazda RX-7 FB Widebody Unlock,shared candidate before low-support gate,4,4,4,0,0,0,3,3.28,0
+Mazda RX-7 FC3S,shared candidate before low-support gate,4,4,4,0,0,0,10,14.68,0
+Mazda RX-7 FD,shared candidate before low-support gate,4,4,4,0,0,0,0,2.43,0
+Nissan 180sx Type X RPS13,final low-support gate retest,2,4,4,0,0,0,11,304.45,2
+Nissan 350Z,shared candidate before low-support gate,4,4,4,0,0,0,4,3.91,0
+Nissan 370Z,shared candidate before low-support gate,4,4,4,0,0,0,2,4.97,0
+Nissan Onevia Unlock,shared candidate before low-support gate,2,4,4,0,0,0,10,204.69,0
+Nissan S15 Spec-R,shared candidate before low-support gate,4,4,4,0,0,0,2,5.74,0
+Nissan Sileighty Unlock,shared candidate before low-support gate,4,4,4,0,0,0,6,7.59,0
+Nissan Silvia S13,shared candidate before low-support gate,4,4,4,0,0,0,4,5.56,0
+Nissan Silvia S14,shared candidate before low-support gate,4,4,4,0,0,0,8,3.98,0
+Nissan Strawberry Unlock,final low-support gate retest,2,4,4,0,0,0,10,294.76,2
+Porsche 911 964 Carrera 4,shared candidate before low-support gate,4,4,4,0,0,0,0,1.99,0
+Toyota Chaser,shared candidate before low-support gate,4,4,4,0,0,0,2,17.77,0
+Toyota Corolla AE86,shared candidate before low-support gate,4,4,4,0,0,0,4,9.5,0
+Toyota GR86,shared candidate before low-support gate,4,4,4,0,0,0,2,8.52,0
+Toyota Supra GR,shared candidate before low-support gate,4,4,4,0,0,0,6,10.48,0
+Toyota Supra MKIV,shared candidate before low-support gate,4,4,4,0,0,0,8,5.89,0
+Toyoto Crown,shared candidate before low-support gate,4,4,4,0,0,0,6,4.38,0

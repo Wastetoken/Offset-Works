@@ -26,4 +26,5 @@ def worker(tasks):
    except Exception as e:res['error']=str(e)[:400]
    res['pageErrors']=errs[:];res['seconds']=round(time.time()-t,1);(out/(path.stem+'.json')).write_text(json.dumps(res,indent=2));print(res['car'],res.get('default',{}).get('fenders'),res.get('custom',{}).get('fenders'),res.get('error'),res['seconds'],flush=True)
   b.close()
-with ThreadPoolExecutor(max_workers=2) as ex:list(ex.map(worker,[vehicles[i::2] for i in range(2)]))
+if len(sys.argv)>2:vehicles=[p for p in vehicles if p.stem in sys.argv[2:]]
+with ThreadPoolExecutor(max_workers=min(3,len(vehicles))) as ex:list(ex.map(worker,[vehicles[i::3] for i in range(min(3,len(vehicles)))]))

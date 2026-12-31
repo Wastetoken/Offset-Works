@@ -172,6 +172,10 @@
     }
   ],
   "unchecked": [],
+  "export": {
+    "bytes": 2364248,
+    "magic": 1179937895
+  },
   "errors": [],
   "validation": {
     "right": "",

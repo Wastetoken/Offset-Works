@@ -1,0 +1,1057 @@
+[
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Duckbill_Stays",
+          "reason": "No matching clear trunk-face mounts; inspect rear lid outline."
+        },
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.24 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.24 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.24
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.24
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": false,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "S Touring",
+    "request": "S Touring",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.97 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.97 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.97
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.97
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "D Spec",
+    "request": "D Spec",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "5 contact samples over 3 mm. Largest gap 9.79 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "5 contact samples over 3 mm. Largest gap 9.79 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 5,
+          "maxMm": 9.79
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 5,
+          "maxMm": 9.79
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Evo Club",
+    "request": "Evo Club",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "2 contact samples over 3 mm. Largest gap 3.44 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "2 contact samples over 3 mm. Largest gap 3.44 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 2,
+          "maxMm": 3.44
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 2,
+          "maxMm": 3.44
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Evo Sprint",
+    "request": "Evo Sprint",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "2 contact samples over 3 mm. Largest gap 3.47 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "2 contact samples over 3 mm. Largest gap 3.47 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 2,
+          "maxMm": 3.47
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 2,
+          "maxMm": 3.47
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": false,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Evo Rally",
+    "request": "Evo Rally",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "2 contact samples over 3 mm. Largest gap 4.18 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "2 contact samples over 3 mm. Largest gap 4.18 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 2,
+          "maxMm": 4.18
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 2,
+          "maxMm": 4.18
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Evo Track",
+    "request": "Evo Track",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.88 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.88 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.88
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.88
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": true
+    },
+    "preset": "V Wide",
+    "request": "V Wide",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 4.3 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 4.3 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 1,
+          "maxMm": 4.3
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 1,
+          "maxMm": 4.3
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "D Pro",
+    "request": "D Pro",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.99
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.99
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": true,
+      "doors": false,
+      "hood": true
+    },
+    "preset": "R Time Attack",
+    "request": "R Time Attack",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "frontBumper",
+          "reason": "4 measured upper mounting stations lack a continuous host seat; inspect red points."
+        },
+        {
+          "id": "rearBumper",
+          "reason": "1 measured upper mounting stations lack a continuous host seat; inspect red points."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 1.03
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 1.03
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": false,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Rivet Circuit",
+    "request": "Rivet Circuit",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "frontBumper",
+          "reason": "2 measured upper mounting stations lack a continuous host seat; inspect red points."
+        },
+        {
+          "id": "rearBumper",
+          "reason": "5 measured upper mounting stations lack a continuous host seat; inspect red points."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.56
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.56
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": false,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Flush Street",
+    "request": "Flush Street",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "frontBumper",
+          "reason": "4 measured upper mounting stations lack a continuous host seat; inspect red points."
+        },
+        {
+          "id": "rearBumper",
+          "reason": "25 measured upper mounting stations lack a continuous host seat; inspect red points."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 1.03
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 1.03
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.34
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": false,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Box Touring",
+    "request": "Box Touring",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.02 mm. Check outline and placement."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "reason": "1 contact samples over 3 mm. Largest gap 3.02 mm. Check outline and placement."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.02
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 1,
+          "maxMm": 3.02
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": false,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Attack Aero",
+    "request": "Attack Aero",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "audit": {
+      "fenders": [
+        "Front_Fender_L_Full_Panel",
+        "Front_Fender_R_Full_Panel",
+        "Rear_Fender_L_Full_Panel",
+        "Rear_Fender_R_Full_Panel"
+      ],
+      "unchecked": [],
+      "notes": [
+        {
+          "id": "frontBumper",
+          "reason": "2 measured upper mounting stations lack a continuous host seat; inspect red points."
+        }
+      ],
+      "canards": 0,
+      "nonfinite": 0,
+      "seat": [
+        {
+          "id": "Front_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.56
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.56
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel",
+          "misses": 0,
+          "maxMm": 2.65
+        }
+      ],
+      "outlines": [
+        "frontFlareL",
+        "frontFlareR",
+        "rearFlareL",
+        "rearFlareR"
+      ]
+    },
+    "enabled": {
+      "frontFlare": true,
+      "rearFlare": true,
+      "skirts": true,
+      "frontBumper": true,
+      "splitter": true,
+      "canards": false,
+      "rearBumper": true,
+      "diffuser": true,
+      "spoiler": false,
+      "doors": false,
+      "hood": false
+    },
+    "preset": "Retro Club",
+    "request": "Retro Club",
+    "plan": {
+      "errors": [],
+      "lengths": {
+        "frontFlareL": 26,
+        "frontFlareR": 26,
+        "rearFlareL": 26,
+        "rearFlareR": 26
+      }
+    },
+    "pageErrors": []
+  }
+]
