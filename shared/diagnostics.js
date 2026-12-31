@@ -25,18 +25,34 @@ function bodyNotes(){
  const ca=body.scan(),parts=body.parts()||[],get=id=>parts.find(p=>p.id===id);
  const label=p=>p?.name||p?.id;
  const box=p=>p?.box?'Vehicle-local box (m): '+[p.box.min.toArray(),p.box.max.toArray()].map(v=>'('+v.map(fmt).join(', ')+')').join(' → '):'';
- const focus=id=>()=>{document.querySelector('#rightTabs [data-tab="parts"]')?.click();byId('workbench')?.classList.add('rightOpen');const search=byId('partSearch');if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}))}const row=[...document.querySelectorAll('[data-part]')].find(n=>n.dataset.part===id);if(row){row.click();row.scrollIntoView({block:'nearest'})}};
+ const focus=(p,extra={})=>()=>body.diagnosticFocus?.({scan:ca,partId:p?.id,partRef:p?.group,label:p?.name,...extra});
  if(!ca||!parts.length)return [issue('unchecked','Body kit','No generated kit or host scan available.','Load a host vehicle and generate a kit.')];
  for(const x of ca.generationSkipped||[]){
-  const p=get(x.id)||get(String(x.id||'').replace(/_Seat$/,''));
-  issues.push(issue('warning',x.name||label(p)||x.id||'Unnamed panel',x.reason||'Generator flagged fit or support.',p?'Review this panel contour, width and scan landmarks.':'Review the relevant panel family and its scan outline.',box(p),p?focus(p.id):undefined));
+  const id=String(x.id||'');
+  const p=get(id)||get(id.replace(/_(?:Seat|Wheelhouse|Terminal_(?:leading|trailing))$/,''));
+  const seat=/_Seat$/.test(id)?(ca.seats||[]).find(q=>q.id===p?.id):null;
+  let points=[],segments=[],detail='';
+  if(seat){
+   points=(seat.issuePoints||[]).map(q=>Array.isArray(q)?q:q.point).filter(q=>Array.isArray(q)&&q.length===3&&q.every(Number.isFinite));
+   if(points.length)detail='Recorded failing contact samples ('+points.length+')';
+   else if(seat.ends?.length>=7&&seat.ends.slice(1,7).every(Number.isFinite)){
+    const a=seat.ends.slice(1,4),b=seat.ends.slice(4,7);segments=[[a,b]];
+    points=[a.map((v,k)=>(v+b[k])*.5)];detail='Worst measured contact segment';
+   }
+  }
+  // Newer generation notes can report measured points natively.
+  if(!seat&&x.issuePoints?.length){points=x.issuePoints.map(q=>Array.isArray(q)?q:q.point).filter(q=>Array.isArray(q)&&q.length===3&&q.every(Number.isFinite));detail='Recorded fit samples';}
+  const known=!!p||!!body.inspectArea?.(id);
+  const locate=known?focus(p,{id,kind:seat?'seat':p?'part':'region',points,segments,detail,label:x.name||label(p)||id}):undefined;
+  const note=points.length?(detail+' · red marker in viewport'):p?'Part located; exact failing point not recorded.':known?'Part not generated; view its intended mounting region.':'No generated part or reliable inspection region recorded.';
+  issues.push({...issue('warning',x.name||label(p)||id||'Unnamed panel',x.reason||'Generator flagged fit or support.',p?'Review this panel contour, width and scan landmarks.':'Review the relevant panel family and its scan outline.',[box(p),note].filter(Boolean).join(' · '),locate),focusText:p?'Show part':'Show area'});
  }
  for(const id of ca.shellFit?.unchecked||[]){
   const p=get(id);
-  issues.push(issue('unchecked',label(p)||id,'Solid shell contact/intersection check was not completed for this part.','Review overlapping shells manually. This is not a verified clearance pass.',box(p),p?focus(p.id):undefined));
+  issues.push(issue('unchecked',label(p)||id,'Solid shell contact/intersection check was not completed for this part.','Review overlapping shells manually. This is not a verified clearance pass.',box(p),p?focus(p,{id,kind:'part'}):undefined));
  }
  if(!ca.shellFit)issues.push(issue('unchecked','Shell fit','Solid fitting has not been reported for this build.'));
- for(const p of parts)if(p.coverage<65)issues.push(issue('warning',label(p)||'Unnamed panel',fmt(p.coverage)+'% sampled perimeter support; below the 65% review threshold.','Review the panel outline, host seam and mount. Support coverage is not proof of collision-free fit.',box(p),focus(p.id)));
+ for(const p of parts)if(p.coverage<65)issues.push(issue('warning',label(p)||'Unnamed panel',fmt(p.coverage)+'% sampled perimeter support; below the 65% review threshold.','Review the panel outline, host seam and mount. Support coverage is not proof of collision-free fit.',box(p),focus(p,{id:p.id,kind:'part'})));
  if(!issues.length)issues.push(issue('ok','Generated fit checks','No low-support, skipped generation, or unchecked-shell warnings in this build.','Sampled/per-part check only; does not certify clearance or fabrication.'));
  if(/failed/i.test(nowText('status')))issues.unshift(issue('error','Body generation',nowText('toast')||nowText('status'),'Review the current controls and regenerate.'));
  return issues;
@@ -65,6 +81,17 @@ function location(T,m,p,id,kind,number,units){
 }
 async function checkMesh(m,T,part,units,budget,signal){
  const g=m.geometry,p=g?.attributes?.position,index=g?.index,normal=g?.attributes?.normal,issues=[];
+ const body=window.__bodylab;
+ const makeFocus=(ids=[],detail='',connect=false)=>{
+  if(!body?.diagnosticFocus)return undefined;
+  let o=m;while(o&&!o.userData?.partId)o=o.parent;
+  const partId=o?.userData?.partId,scan=body.scan(),partRef=o;
+  const verts=ids.filter(i=>Number.isInteger(i)&&i>=0&&i<p?.count).map(i=>getPoint(p,i)).filter(v=>v.every(Number.isFinite));
+  const points=verts.length?[verts.reduce((a,v)=>a.map((x,k)=>x+v[k]),[0,0,0]).map(x=>x/verts.length)]:[];
+  const segments=connect&&verts.length>1?[verts.length>2?[...verts,verts[0]]:verts]:[];
+  return ()=>body.diagnosticFocus({scan,partId,partRef,mesh:m,geometry:g,local:true,points,segments,label:part,kind:'mesh',detail:points.length?detail:''});
+ };
+ const located=(x,ids=[],detail='',connect=false)=>({...x,focus:makeFocus(ids,detail,connect),focusText:'Show part'});
  if(!p||!p.count)return {issues:[issue('note',part,'Empty geometry: no POSITION vertices. This mesh contributes no rendered triangles.','Delete only if it is an unintended empty object.')],tri:0,verts:0};
  if(p.itemSize!==3)return {issues:[issue('error',part,'POSITION attribute is not three-component.','Repair or re-export this mesh.')],tri:0,verts:p.count};
  const count=index?.count??p.count,tri=Math.floor(count/3);
@@ -82,8 +109,8 @@ async function checkMesh(m,T,part,units,budget,signal){
   if(normal&&i<normal.count){const nx=normal.getX(i),ny=normal.getY(i),nz=normal.getZ(i);if(!Number.isFinite(nx+ny+nz)||nx*nx+ny*ny+nz*nz<1e-16){if(firstBadNormal<0)firstBadNormal=i;badNormal++}}
   if(i&&i%65536===0){await sleep();if(signal())return null}
  }
- if(invalid)issues.push(issue('error',part,fmt(invalid)+' non-finite position vertices.','Fix NaN/Infinity coordinates. Re-export this named mesh.',location(T,m,p,firstInvalid,'Vertex',firstInvalid,units)));
- if(badNormal)issues.push(issue('warning',part,fmt(badNormal)+' invalid or zero-length normals.','Recalculate the affected mesh normals.',location(T,m,p,firstBadNormal,'Vertex',firstBadNormal,units)));
+ if(invalid)issues.push(located(issue('error',part,fmt(invalid)+' non-finite position vertices.','Fix NaN/Infinity coordinates. Re-export this named mesh.',location(T,m,p,firstInvalid,'Vertex',firstInvalid,units))));
+ if(badNormal)issues.push(located(issue('warning',part,fmt(badNormal)+' invalid or zero-length normals.','Recalculate the affected mesh normals.',location(T,m,p,firstBadNormal,'Vertex',firstBadNormal,units)),[firstBadNormal],'First invalid normal vertex'));
  let badIndex=0,degenerate=0,firstIndex=-1,firstDeg=null;
  const extent=Math.max(...maxs.map((v,i)=>v-mins[i]),1e-8),ep=Math.max(1e-30,extent**4*1e-24);
  const doEdges=tri<=budget.perMeshTopology&&tri<=budget.topology&&!invalid;
@@ -93,19 +120,19 @@ async function checkMesh(m,T,part,units,budget,signal){
   budget.topology-=tri;
   for(let k=0;k<p.count;k++){const key=getPoint(p,k).map((v,i)=>Math.round((v-mins[i])/tol)).join(',');let id=positions.get(key);if(id===undefined){id=wc++;positions.set(key,id)}weld[k]=id;if(k&&k%65536===0){await sleep();if(signal())return null}}
  }
- function addEdge(a,b,triIndex,vertex){if(a===b)return;const lo=Math.min(a,b),hi=Math.max(a,b),key=lo*wc+hi,sign=a===lo?1:-1,e=edges.get(key);if(e){e.n++;e.sum+=sign}else edges.set(key,{n:1,sum:sign,tri:triIndex,vertex})}
+ function addEdge(a,b,triIndex,vertex,otherVertex){if(a===b)return;const lo=Math.min(a,b),hi=Math.max(a,b),key=lo*wc+hi,sign=a===lo?1:-1,e=edges.get(key);if(e){e.n++;e.sum+=sign}else edges.set(key,{n:1,sum:sign,tri:triIndex,vertex,otherVertex})}
  for(let t=0;t<tri;t++){
   const ia=index?index.getX(t*3):t*3,ib=index?index.getX(t*3+1):t*3+1,ic=index?index.getX(t*3+2):t*3+2;
   if(![ia,ib,ic].every(i=>Number.isInteger(i)&&i>=0&&i<p.count)){if(firstIndex<0)firstIndex=t;badIndex++}
   else{
    const a=getPoint(p,ia),b=getPoint(p,ib),c=getPoint(p,ic),u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-   if(cross.every(Number.isFinite)&&cross.reduce((sum,x)=>sum+x*x,0)<=ep){degenerate++;if(!firstDeg)firstDeg=[t,ia]}
-   else if(doEdges&&cross.every(Number.isFinite)){addEdge(weld[ia],weld[ib],t,ia);addEdge(weld[ib],weld[ic],t,ib);addEdge(weld[ic],weld[ia],t,ic)}
+   if(cross.every(Number.isFinite)&&cross.reduce((sum,x)=>sum+x*x,0)<=ep){degenerate++;if(!firstDeg)firstDeg=[t,ia,ib,ic]}
+   else if(doEdges&&cross.every(Number.isFinite)){addEdge(weld[ia],weld[ib],t,ia,ib);addEdge(weld[ib],weld[ic],t,ib,ic);addEdge(weld[ic],weld[ia],t,ic,ia)}
   }
   if(t&&t%32768===0){await sleep();if(signal())return null}
  }
- if(badIndex)issues.push(issue('error',part,fmt(badIndex)+' triangles reference invalid vertex indices.','Repair index data and re-export.',location(T,m,p,null,'Triangle',firstIndex,units)));
- if(degenerate)issues.push(issue('warning',part,fmt(degenerate)+' zero/near-zero area triangles.','Remove collapsed triangles or correct overlapping face vertices.',location(T,m,p,firstDeg[1],'Triangle',firstDeg[0],units)));
+ if(badIndex)issues.push(located(issue('error',part,fmt(badIndex)+' triangles reference invalid vertex indices.','Repair index data and re-export.',location(T,m,p,null,'Triangle',firstIndex,units))));
+ if(degenerate)issues.push(located(issue('warning',part,fmt(degenerate)+' zero/near-zero area triangles.','Remove collapsed triangles or correct overlapping face vertices.',location(T,m,p,firstDeg[1],'Triangle',firstDeg[0],units)),firstDeg.slice(1),'First collapsed triangle',true));
  if(doEdges){
   for(const e of edges.values()){
    if(e.n===1){boundary++;firstBoundary??=e}
@@ -113,9 +140,9 @@ async function checkMesh(m,T,part,units,budget,signal){
    else if(Math.abs(e.sum)===2){flipped++;firstFlipped??=e}
   }
   const loc=e=>location(T,m,p,e.vertex,'Triangle',e.tri,units);
-  if(nonmanifold)issues.push(issue('warning',part,fmt(nonmanifold)+' edges shared by more than two faces (position-grid welded).','Inspect overlapping faces/duplicate solids; separate shells when intentional.',loc(firstNonmanifold)));
-  if(flipped)issues.push(issue('warning',part,fmt(flipped)+' shared edges have inconsistent face winding.','Recalculate winding/orientation or remove internal overlapping faces.',loc(firstFlipped)));
-  if(boundary)issues.push(issue('note',part,fmt(boundary)+' open boundary edges (position-grid welded).','Check if this is an intentionally open panel, tire bead, or separate surface; close only unintended holes.',loc(firstBoundary)));
+  if(nonmanifold)issues.push(located(issue('warning',part,fmt(nonmanifold)+' edges shared by more than two faces (position-grid welded).','Inspect overlapping faces/duplicate solids; separate shells when intentional.',loc(firstNonmanifold)),[firstNonmanifold.vertex,firstNonmanifold.otherVertex],'First nonmanifold edge',true));
+  if(flipped)issues.push(located(issue('warning',part,fmt(flipped)+' shared edges have inconsistent face winding.','Recalculate winding/orientation or remove internal overlapping faces.',loc(firstFlipped)),[firstFlipped.vertex,firstFlipped.otherVertex],'First inconsistent-winding edge',true));
+  if(boundary)issues.push(located(issue('note',part,fmt(boundary)+' open boundary edges (position-grid welded).','Check if this is an intentionally open panel, tire bead, or separate surface; close only unintended holes.',loc(firstBoundary)),[firstBoundary.vertex,firstBoundary.otherVertex],'First open boundary edge',true));
  }else if(tri)issues.push(issue('unchecked',part,'Boundary/winding check skipped for this mesh (topology budget or invalid coordinates).','Vertex and triangle validity were scanned; use Deep topology scan or inspect in a source modeling tool.'));
  return {issues,tri,verts:p.count,skipped:false};
 }
@@ -158,7 +185,7 @@ export function register(adapter){
  function addCard(x,where=body){
   const card=elem('article',null,'od-card od-'+x.severity);card.append(elem('span',sev[x.severity],'od-badge'),elem('h4',x.part),elem('p',x.problem));
   if(x.location)card.append(elem('small',x.location));if(x.action)card.append(elem('small','What to do: '+x.action));
-  if(x.focus){const b=elem('button','Show part');b.onclick=()=>{dialog.close();x.focus()};card.append(b)}
+  if(x.focus){const b=elem('button',x.focusText||'Show part');b.type='button';b.onclick=()=>{dialog.close();requestAnimationFrame(()=>x.focus())};card.append(b)}
   where.append(card);
  }
  function tally(items){counts.replaceChildren(...['error','warning','unchecked','note','ok'].map(k=>{const n=items.filter(x=>x.severity===k).length;return elem('span',n+' '+(k==='unchecked'?'not checked':sev[k].toLowerCase()+(k==='ok'||n===1?'':'s')),'od-chip od-'+k)}))}
@@ -166,6 +193,8 @@ export function register(adapter){
   deep=deep===true;
   const token=++run,stale=()=>token!==run||!dialog.open;let entries=[];
   body.replaceChildren();body.scrollTop=0;
+  let carSubject,carSubjectError;
+  if(kind==='car'){try{carSubject=adapter.getSubject?.()}catch(e){carSubjectError=e;}}
   const known=kind==='wheel'?wheelNotes():kind==='car'?bodyNotes():windNotes();entries.push(...known);
   body.append(elem('h3',kind==='wheel'?'Wheel fit and catalog notes':kind==='car'?'Body panel fit report':'Import / numerical solve status','od-section'));known.forEach(x=>addCard(x));if(kind==='wheel'&&window.__offsetWorks?.startupFitCorrections?.().length){const backup=elem('button','Download original saved recipe');backup.type='button';backup.onclick=()=>window.__offsetWorks.downloadStartupBackup();body.append(backup)}tally(entries);
   body.append(elem('h3','Current geometry scan','od-section'));
@@ -173,7 +202,7 @@ export function register(adapter){
   const progress=elem('p','Inspecting visible model meshes…','od-summary');progress.role='status';body.append(progress);
   await sleep();if(stale())return;
   try{
-   const source=adapter.getSubject?.(),roots=(Array.isArray(source)?source:[source]).filter(Boolean);
+   if(carSubjectError)throw carSubjectError;const source=kind==='car'?carSubject:adapter.getSubject?.(),roots=(Array.isArray(source)?source:[source]).filter(Boolean);
    if(!roots.length){const x=issue('unchecked','Active model','No visible geometry selected.','Show the vehicle or kit and rescan.');entries.push(x);addCard(x);progress.textContent='No mesh scan performed.';tally(entries);return}
    const meshes=[],seen=new Set;
    for(const r of roots){r.updateWorldMatrix?.(true,true);r.traverseVisible?.(m=>{if(m.isMesh&&!seen.has(m)){meshes.push(m);seen.add(m)}})}
@@ -196,7 +225,7 @@ export function register(adapter){
   }catch(e){if(stale())return;progress.textContent='Scan incomplete.';const x=issue('unchecked','Scene scan',e.message||String(e),'Finish loading geometry or show the model and rescan.');addCard(x);entries.push(x);tally(entries)}
  }
  const trigger=elem('button',isWind?'Mesh & solve details ▸':'Details ▸','offset-diag-trigger');trigger.type='button';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls',dialog.id);
- function open(){if(dialog.open)return;dialog.showModal();scan()}
+ function open(){if(dialog.open)return;if(kind==='car')window.__bodylab?.inspectClear?.();dialog.showModal();scan()}
  trigger.addEventListener('click',open);status.setAttribute('data-diagnostics','');status.setAttribute('role','button');status.setAttribute('tabindex','0');status.setAttribute('aria-haspopup','dialog');status.setAttribute('aria-controls',dialog.id);status.title='Open detailed mesh, fit and geometry report';status.addEventListener('click',open);status.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
  status.after(trigger);close.onclick=()=>dialog.close();refresh.onclick=scan;dialog.addEventListener('close',()=>{run++;trigger.focus()});dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
 }
