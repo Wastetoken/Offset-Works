@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V34</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V36</title>
 <style>
 :root{color-scheme:dark;--bg:#111418;--panel:#181c21;--sub:#12161a;--line:#303a44;--line2:#46505a;--type:#e6ebef;--muted:#97a5ae;--accent:#f0a36c;--green:#8dd7bc;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--cyan:#83d4e1}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);font:13px Arial,Helvetica,sans-serif;color:var(--type);overflow:hidden}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:#222931;border:1px solid #39434d;border-radius:4px;padding:8px 10px;transition:.15s;white-space:nowrap}button:hover{background:#313b46;border-color:#657481}button.active{background:#3c2c24;border-color:#c78153;color:#ffc49e}button.primary{background:#e7a174;border:1px solid #f6b48c;color:#181615;font-weight:800}button.primary:hover{background:#ffbf95}button:disabled{opacity:.4;cursor:default}input[type=range]{width:100%;height:16px;accent-color:var(--accent);margin:2px 0}input[type=checkbox]{accent-color:var(--accent)}input[type=number],input[type=text],select{background:#11161a;border:1px solid #3b4650;border-radius:4px;padding:6px;outline:none;min-width:0}input:focus,select:focus{border-color:var(--accent)}input[type=color]{width:48px;height:28px;padding:2px;background:#101418;border:1px solid #43515e;border-radius:4px;cursor:pointer}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#414b56;border-radius:6px}
 #app{display:grid;height:100dvh;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:64px minmax(0,1fr) 30px}header{display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;background:#171c21;border-bottom:1px solid var(--line);z-index:4}.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.mark{width:33px;height:33px;border:2px solid var(--accent);transform:rotate(-18deg);border-radius:7px;position:relative}.mark:before,.mark:after{content:"";height:3px;position:absolute;left:5px;right:5px;top:9px;background:var(--accent);transform:skewY(-18deg)}.mark:after{top:19px;transform:skewY(18deg)}.brand b{font-size:16px;letter-spacing:1.8px;font-weight:900}.brand small{display:block;color:#a7b5be;font-size:10px;letter-spacing:2px;margin-top:3px}.project{display:flex;flex-direction:column;flex:1;min-width:0;padding-left:16px;border-left:1px solid var(--line);line-height:1.3}.project span{font:10px var(--mono);color:var(--muted)}.project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px}.actions{display:flex;gap:6px;align-items:center;flex-shrink:0}.workbench{min-height:0;min-width:0;display:grid;grid-template-columns:304px minmax(0,1fr) 310px;overflow:hidden}.side{min-width:0;min-height:0;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.tabs{display:flex;min-height:43px;border-bottom:1px solid var(--line);background:#151a1e}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;flex:1;color:var(--muted);padding:9px 4px;font-size:11px;letter-spacing:.25px;font-weight:bold}.tabs button.active{background:#242b32;color:var(--type);border-color:var(--accent)}.scroll{overflow:auto;min-height:0;flex:1;padding:14px 14px 25px}.head{font-size:11px;letter-spacing:1.25px;font-weight:bold;color:#bfc8ce;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.head span{color:var(--muted);font:10px var(--mono);letter-spacing:0;text-transform:none}.block{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.control{margin:0 0 12px}.control label{font-size:12px}.lab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.value{display:flex;align-items:center;gap:4px}.value input{font:11px var(--mono);width:63px;text-align:right;padding:4px 5px}.unit{font:10px var(--mono);color:var(--muted);min-width:16px}.control select{width:100%;margin-top:5px}.hint{font-size:11px;line-height:1.48;color:var(--muted);margin:6px 0 12px}.muted{color:var(--muted)}.small{font:10px var(--mono);color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.row label{font-size:12px}.row select{max-width:155px}.pill{font:10px var(--mono);color:var(--muted);border:1px solid #414d59;border-radius:4px;padding:4px 6px}.badge{font:10px var(--mono);color:var(--green);border:1px solid #325d50;background:#132a25;padding:4px 6px;border-radius:4px}.warn{color:#ffc18b}.good{color:var(--green)}.presetGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.preset{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:65px;padding:9px 8px;font-size:11px;background:#14191e}.preset svg{width:65px;height:22px;stroke:currentColor;fill:none;stroke-width:2}.preset small{color:var(--muted);font-size:9px}.family{display:flex;gap:8px;align-items:center;background:#14191e;border:1px solid #313b45;padding:9px 8px;margin:5px 0;border-radius:4px;cursor:pointer}.family.active{border-color:#d18c5b;background:#302620}.family b{font-size:11px;font-weight:600;flex:1}.family small{font:10px var(--mono);color:var(--muted)}.family input{margin-left:2px}.family:hover{border-color:#73808d}.part{padding:7px 8px;border:1px solid #313b45;border-radius:4px;margin-bottom:5px;display:flex;align-items:center;gap:7px;background:#13181c;cursor:pointer}.part.active{border-color:#e5a271;background:#352a24}.part b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.part .parttext{flex:1;min-width:0}.dot{width:8px;height:8px;border-radius:50%;background:#83c4a6;flex-shrink:0}.dot.warn{background:#dba46f}.part small{display:block;color:var(--muted);font:9px var(--mono);margin-top:3px}.tools{display:flex;gap:5px;flex-wrap:wrap}.tools button{font-size:11px;padding:6px 8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#11171c;border:1px solid #303a44;border-radius:4px;padding:9px}.stat small{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}.stat b{font:600 14px var(--mono);color:var(--type)}.stage{min-width:0;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#424c56,#242b32 48%,#11171c 87%)}#viewport,#blueprint{position:absolute;inset:0;touch-action:none}#viewport canvas,#blueprint canvas{width:100%;height:100%;display:block;touch-action:none}#blueprint{display:none;background:#121a20;z-index:1}#blueprint.open{display:block}.viewbar{position:absolute;left:12px;right:12px;top:12px;z-index:2;display:flex;justify-content:space-between;gap:7px}.viewbar .tools{gap:3px}.viewbar button{font-size:11px;background:#151b20e8;padding:7px 9px;white-space:nowrap}.stageTitle{position:absolute;left:18px;top:64px;pointer-events:none;z-index:2}.stageTitle h1{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.5px;text-shadow:0 2px 8px #0006}.stageTitle p{font:11px var(--mono);color:#b0bec8;margin:0}.legend{position:absolute;right:16px;top:64px;text-align:right;line-height:1.55;font:10px var(--mono);color:#b9c3c9;pointer-events:none;z-index:2}.overlay{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:end;justify-content:space-between;gap:8px;pointer-events:none;z-index:2}.toolbar{background:#171d23eb;border:1px solid #45515a;border-radius:5px;padding:7px 8px;display:flex;align-items:center;gap:7px;pointer-events:auto}.toolbar label{font:10px var(--mono);color:#b3c0c9}.toolbar input{width:78px}.toolbar button{padding:5px 8px;font-size:10px}.measure{text-align:right;line-height:1.5;font:10px var(--mono);color:#a7b6c1}.measure b{color:#e4ebef}.bluehelp{position:absolute;bottom:75px;left:14px;right:14px;font:10px var(--mono);text-align:center;color:#c2d2dc;pointer-events:none}.toast{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);max-width:85%;background:#222e37;border:1px solid #657a89;box-shadow:0 8px 32px #0007;padding:12px 16px;border-radius:6px;z-index:8;text-align:center;display:none}.toast.show{display:block}.busy{position:absolute;inset:0;background:#0a1017bb;z-index:10;display:none;place-items:center;backdrop-filter:blur(4px)}.busy.show{display:grid}.busy .dialog{padding:24px;background:#182128;border:1px solid #4d606e;border-radius:8px;max-width:85%;text-align:center;min-width:230px}.busy .progress{height:4px;background:#36434d;margin-top:15px;border-radius:5px;overflow:hidden}.busy .progress span{height:100%;display:block;background:var(--accent);transition:.2s}.statusbar{background:#15191f;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden;font:10px var(--mono);color:#a2b2bd;padding:0 12px}.materialGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.materialGrid button{display:flex;align-items:center;gap:6px;padding:7px 5px;font-size:10px;white-space:normal;text-align:left}.swatch{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 -6px 6px #0007;border:1px solid #f7f9fb24;flex-shrink:0}.record{display:flex;align-items:center;gap:6px;font-size:10px;padding:6px;border-bottom:1px solid #2d3943;min-width:0}.record b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-weight:500}.record span{font:9px var(--mono);color:var(--muted)}.mobile{display:none}.empty{padding:16px 8px;color:var(--muted);line-height:1.5}.groupSelect{width:100%;margin-bottom:8px}.divider{height:1px;background:var(--line);margin:14px 0}.search{width:100%;margin-bottom:8px}.srcUpload{width:100%;padding:11px;background:#222b32;border:1px dashed #62717d;text-align:center;color:#dbe5ed;border-radius:5px}.srcUpload:hover{border-color:var(--accent)}.swatchline{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}.chip{font:10px var(--mono);padding:5px 7px;border-radius:3px;background:#141a20;border:1px solid #34424c;color:#aabbc6}.del{color:#ffc9a7}.v11Align{margin:10px 0 12px;padding:10px;border:1px solid #a46f45;background:#25241f;border-radius:6px}.v11Align>b{font-size:11px;color:var(--accent);letter-spacing:.7px}.v11Align button.primary{width:100%;font-size:13px;padding:10px 6px;min-height:42px;margin:3px 0 7px}.v11Align .tools button{flex:1;min-height:34px}.v11Align p.hint{margin:6px 0}.kbd{font:10px var(--mono);padding:2px 4px;border:1px solid #425361;border-radius:3px;color:#b0bec7}
@@ -27,7 +27,7 @@
 @media(min-width:801px) and (max-width:1120px){.stageTitle{top:91px}.stageTitle p{display:none}.project{display:none}.workbench{grid-template-columns:234px minmax(0,1fr) 238px}.actions button{font-size:11px}.brand small{font-size:8px}.aeroCard small{font-size:9px}.viewbar button{padding:5px 3px}}
 @media(max-width:930px){.actions .offset-photo-open{display:none}}
 @media(max-width:800px){.aeroList{grid-template-columns:repeat(3,1fr)}.aeroCard svg{max-width:72px}}
-#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V34 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
+#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V36 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
 <main class="workbench" id="workbench"><aside class="side left"><div id="leftTabs" class="tabs"><button data-tab="scan" class="active">SCAN</button><button data-tab="kit">KIT</button><button data-tab="shape">SCULPT</button><button data-tab="wheels">WHEELS</button><button class="mobile" id="mobileRight">PARTS →</button></div><div class="scroll" id="leftContent"></div></aside>
 <section class="stage" id="stage"><div id="viewport"></div><div id="blueprint"><canvas id="draft" aria-label="Orthographic scan outline drawing surface"></canvas><div id="bluehelp" class="bluehelp"></div><div id="zoneEditor" class="zone-editor">
  <div class="zone-primary"><label for="zoneSelect">TRACE REGION</label><select id="zoneSelect" aria-label="Select region to outline"></select><button type="button" id="zoneAxles">Axle landmarks</button><button type="button" id="zoneFit" title="Fit to selected outline">Fit region</button><button type="button" id="zoneWhole">Fit vehicle</button></div>
@@ -7162,239 +7162,57 @@ function seatFenders(car, items, Q) {
       const moved = custom.x || custom.y || custom.z || (custom.gain != null && custom.gain !== 100);
       const edge = shoulder[0],
         last = shoulder.at(-1);
-      let smoothed = edge.map((j) => original(j));
-      const tab = fascia.find((t) =>
-        t.o.name.startsWith(item.id.split("_")[0] + "_Bumper_Fascia_Joint_" + (side > 0 ? "R" : "L")),
-      );
-      const landing = tab && !moved ? tl([tab]) : null;
-      if (!moved)
-        for (let it = 0; it < 12; it++) {
-          const prev = smoothed;
-          smoothed = prev.map((p, i) => {
-            const m =
-              i === 0 || i === last.length - 1
-                ? p
-                : p.clone().lerp(prev[i - 1].clone().lerp(prev[i + 1], 0.5), 0.58);
-            return surface.bvh.closestPointToPoint(m, {}, 0, 0.2)?.point || m;
-          });
-        }
-      if (!moved) {
-        // Solve each half from the roof of the arch toward its lower tab.
-        // Test both the original body and the installed fascia. A continuous
-        // path across adjacent triangles wins over isolated nearest points.
-        const verts = edge.map((j) => original(j));
-        if (landing) {
-          for (let i = 0; i < edge.length; i++) {
-            const hit = landing.bvh.closestPointToPoint(verts[i], {}, 0, 0.044);
-            if (hit) smoothed[i] = hit.point;
-          }
-          bo(landing);
-        }
-        const base = smoothed.slice();
-        const nearest = (p, target = surface) => target.bvh.closestPointToPoint(p).point;
-        const gap = (a, b) => {
-          const d = a.distanceTo(b);
-          if (d < 0.0028) return d * 0.5;
-          let err = 0;
-          for (const t of [0.5, 0.25, 0.75])
-            err = Math.max(err, surface.bvh.closestPointToPoint(a.clone().lerp(b, t)).distance);
-          return err;
-        };
-        const score = (pts, start, end) => {
-          let total = 0;
-          for (let i = start; i <= end; i++) {
-            const reach = pts[i].distanceTo(verts[i]);
-            total += 0.013 * reach ** 2 + 8 * Math.max(0, reach - 0.088) ** 2;
-            if (i === 0) continue;
-            const d = pts[i].distanceTo(pts[i - 1]);
-            if (d < 0.00025) total += 0.00045;
-            if (d > 0.05) total += (d - 0.05) ** 2;
-            const g = gap(pts[i], pts[i - 1]);
-            total += 250 * Math.max(0, g - 0.0023) ** 2;
-          }
-          return total;
-        };
-        const n = last.length,
-          mid = Math.floor(n / 2);
-        smoothed = base.map((p) => nearest(p));
-        for (const dir of [-1, 1]) {
-          const i0 = dir < 0 ? 0 : mid + 1,
-            i1 = dir < 0 ? mid : n - 1;
-          for (let pass = 0; pass < 3; pass++) {
-            let worst = 0.00272,
-              idx = -1;
-            for (let i = Math.max(1, i0); i <= i1; i++) {
-              const dist = smoothed[i].distanceTo(smoothed[i - 1]);
-              const g = Math.max(gap(smoothed[i], smoothed[i - 1]), dist < 0.00025 ? 0.0031 : 0);
-              if (g > worst) {
-                idx = i;
-                worst = g;
-              }
+      const ray=new Pz,outer=side>0?car.max.x+.5:car.min.x-.5;
+      const lateral=p=>{
+        ray.origin.set(outer,p.y,p.z);ray.direction.set(-side,0,0);
+        const hit=surface.bvh.raycastFirst(ray,mQ,0,car.W+2);
+        if(!hit||side*hit.point.x<car.bodyW*.24||Math.abs(hit.point.x-p.x)>.16)return null;
+        return hit.point;
+      };
+      const visible=edge.map(original),measured=visible.map(lateral);
+      // The visible mounting edge must not be buried in stock paint. Adjust
+      // the lateral coordinate only, fading the change across the nearby skin.
+      // No tangential projection, nearest-point walk or detached seat spikes.
+      const skin=g.userData.skinGrid||[],n=visible.length;
+      let correction=visible.map((p,i)=>measured[i]?side*(measured[i].x-p.x)+.0025:0);
+      // On an unsupported span keep the shape; report the real missing seat.
+      const shiftPair=(i,dx)=>{if(i==null||i<0||!dx)return;for(const j of [i,i+outerCount]){const p=original(j);pos.setXYZ(j,p.x+side*dx,p.y,p.z)}};
+      if(!moved){
+        const seen=new Set(),rows=skin.length;
+        const probes=skin.map(row=>row.map(j=>j>=0?original(j):null));
+        const need=probes.map(row=>row.map(p=>{const hit=p&&lateral(p);return hit?Math.max(0,side*(hit.x-p.x)+.0025):0}));
+        // Solve a broad clearance envelope over the actual visible skin, not
+        // individual dents at the ray samples. A Lipschitz max field propagates
+        // intrusion over adjacent stations while leaving the authored edge exact.
+        const envelope=need.map(row=>row.slice());
+        for(let pass=0;pass<5;pass++){
+          const prev=envelope.map(row=>row.slice());
+          for(let r=0;r<rows-1;r++)for(let i=0;i<n;i++){
+            const p=probes[r][i];if(!p)continue;
+            for(const [dr,di] of [[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[-1,1],[1,-1],[1,1]]){
+              const q=probes[r+dr]?.[i+di];if(q)envelope[r][i]=Math.max(envelope[r][i],prev[r+dr][i+di]-.72*Math.hypot(q.y-p.y,q.z-p.z));
             }
-            if (idx < 0) break;
-            const lo = idx < 38 ? 0 : Math.max(i0, idx - 11),
-              hi = n - idx < 38 ? n - 1 : Math.min(i1, idx + 11);
-            let best = smoothed,
-              cost = score(best, lo, Math.min(n - 1, hi + 1));
-            function trial(candidate) {
-              const s = score(candidate, lo, Math.min(n - 1, hi + 1));
-              if (s < cost) {
-                cost = s;
-                best = candidate;
-              }
-            }
-            // Test local offsets normal to the panel and fore/aft. Blend
-            // the ends down to zero away from the discontinuity.
-            for (const target of [stockSurface, surface]) {
-              for (const [dx, dy, dz] of [
-                [0, 0, 0],
-                [0.045, 0, 0],
-                [-0.046, 0, 0],
-                [0, 0, 0.046],
-                [0, 0, -0.046],
-                [0.07, 0, 0.05],
-                [0.07, 0, -0.05],
-                [0, 0.065, 0],
-                [0, -0.045, 0],
-                [-0.092, 0, 0],
-                [0.125, 0, 0],
-                [0, 0, 0.1],
-                [0, 0, -0.1],
-              ]) {
-                let curve = smoothed.slice();
-                for (let i = lo; i <= hi; i++) {
-                  const weight = tC(Math.min(lo === 0 ? 1 : (i - lo) / 8, hi === n - 1 ? 1 : (hi - i) / 8));
-                  if (weight > 0)
-                    curve[i] = nearest(
-                      smoothed[i]
-                        .clone()
-                        .lerp(verts[i], weight)
-                        .addScaledVector(hA(side * dx, dy, dz), weight),
-                      target,
-                    );
-                }
-                for (let k = 0; k < 4; k++) {
-                  const next = curve.slice();
-                  for (let i = lo + 1; i < hi; i++)
-                    next[i] = nearest(
-                      curve[i - 1]
-                        .clone()
-                        .lerp(curve[i + 1], 0.5)
-                        .lerp(curve[i], 0.38),
-                      target,
-                    );
-                  curve = next;
-                }
-                trial(curve);
-                if (cost < 0.00049) break;
-              }
-              if (cost < 0.00049) break;
-            }
-            // If the source ends or has a step at a lower corner, distribute
-            // the remaining attachment length over the connected skin.
-            if (lo === 0 || hi === n - 1) {
-              const first = lo === 0 ? hi : lo,
-                last = lo === 0 ? lo : hi;
-              const stop = idx + (lo === 0 ? 0 : -1);
-              for (const target of [stockSurface, surface]) {
-                const candidate = smoothed.slice();
-                for (let i = lo; i <= hi; i++) {
-                  const at = bA(first, stop, (i - first) / (last - first)),
-                    j = Math.floor(at);
-                  candidate[i] = nearest(
-                    smoothed[j].clone().lerp(smoothed[Math.min(n - 1, j + 1)], at - j),
-                    target,
-                  );
-                }
-                if (candidate[last].distanceTo(verts[last]) < 0.184) trial(candidate);
-              }
-            }
-            // Relax sharp isolated creases locally without pulling the
-            // entire collar into a narrow recess.
-            for (let iteration = 0; iteration < 5; iteration++) {
-              const curve = best.slice();
-              for (let i = Math.max(1, lo); i <= Math.min(n - 2, hi); i++) {
-                const prev = curve[i - 1],
-                  next = curve[i + 1],
-                  p = curve[i];
-                const error = (q) =>
-                  Math.max(gap(prev, q), gap(q, next)) +
-                  0.025 * Math.abs(q.distanceTo(prev) - q.distanceTo(next));
-                if (error(p) < 0.00195) continue;
-                const mid = prev.clone().lerp(next, 0.5);
-                let min = error(p);
-                for (const t of [0.25, 0.55, 0.8, 1]) {
-                  const q = nearest(p.clone().lerp(mid, t)),
-                    score = error(q);
-                  if (score < min) {
-                    curve[i] = q;
-                    min = score;
-                  }
-                }
-              }
-              trial(curve);
-            }
-            if (best === smoothed) break;
-            smoothed = best;
           }
         }
-        for (let pass = 0; pass < 6; pass++) {
-          for (let j = 1; j < n - 1; j++) {
-            const a = smoothed[j - 1],
-              b = smoothed[j + 1],
-              p = smoothed[j];
-            if (Math.min(a.distanceTo(p), p.distanceTo(b)) > 0.0015) continue;
-            const q = nearest(a.clone().lerp(b, 0.5));
-            if (gap(a, q) < 0.00265 && gap(b, q) < 0.00265) smoothed[j] = q;
+        for(let r=rows-1;r>=0;r--){
+          const v=r/Math.max(1,rows-1),fade=tC((v-.72)/.28);
+          for(let i=0;i<n;i++){const j=skin[r][i];if(j<0||seen.has(j))continue;seen.add(j);
+            let dx=Math.max(correction[i]*fade,envelope[r][i]);
+            if(r===rows-1&&measured[i])dx=correction[i];
+            shiftPair(j,dx);
+          }
+        }
+        for(let i=0;i<n;i++){
+          const start=original(edge[i]),hit=lateral(start),target=start.clone();
+          target.x=side*(hit?Math.min(side*start.x-.003,side*hit.x-.00065):side*start.x-.006);
+          for(let k=1;k<shoulder.length;k++){
+            const j=shoulder[k][i],f=k/(shoulder.length-1),p=start.clone().lerp(target,f),old=original(j),delta=p.clone().sub(old);
+            for(const index of [j,j+outerCount]){const q=original(index).add(delta);pos.setXYZ(index,q.x,q.y,q.z)}
           }
         }
       }
-
-      if (!moved) {
-        // De-cluster the last row at step edges. Spread adjacent vertices
-        // along the local tangent instead of leaving a zero-area flange.
-        for (let i = 1; i < last.length; i++) {
-          const prev = smoothed[i - 1],
-            p = smoothed[i];
-          if (prev.distanceTo(p) > 0.00045) continue;
-          const delta = original(edge[i])
-            .sub(original(edge[i - 1]))
-            .normalize();
-          let best = p,
-            d = 0;
-          for (const dir of [delta, hA(0, 1, 0), hA(0, 0, 1), hA(side, 0, 0)]) {
-            for (const sign of [1, -1]) {
-              const q = surface.bvh.closestPointToPoint(p.clone().addScaledVector(dir, 0.00075 * sign)).point;
-              const score = q.distanceTo(prev) + 0.3 * q.clone().sub(prev).dot(delta);
-              if (score > d) {
-                best = q;
-                d = score;
-              }
-            }
-            if (d > 0.0005) break;
-          }
-          smoothed[i] = best;
-        }
-      }
-      for (let i = 0; i < last.length; i++) {
-        if (moved) continue;
-        const start = original(edge[i]),
-          target = surface.bvh.closestPointToPoint(smoothed[i], {}, 0, 0.2);
-        if (!target) continue;
-        const delta = target.point.clone().sub(original(last[i]));
-        for (let k = 1; k < shoulder.length; k++) {
-          const j = shoulder[k][i],
-            f = k / (shoulder.length - 1);
-          for (const index of [j, j + outerCount]) {
-            const p = original(index).addScaledVector(delta, f);
-            pos.setXYZ(index, p.x, p.y, p.z);
-          }
-        }
-      }
-      const origTriangles = g.index.count / 3;
-      const path = moved
-        ? last.map((index, i) => ({ index, skin: original(edge[i]) }))
-        : refineSeat(g, last, edge, surface);
+      const origTriangles=g.index.count/3;
+      const path=last.map((index,i)=>({index,skin:original(edge[i])}));
       const pointAt = (i) => hA().fromBufferAttribute(g.attributes.position, path[i].index);
       item.triangles += g.index.count / 3 - origTriangles;
       g.attributes.position.needsUpdate = true;
@@ -8478,8 +8296,8 @@ function v13ClosedFenderShell(fn,side,nu,nv,slots,u0,u1,startReturn,endReturn,ar
  // the same vertices as the ends and the last row of the visible skin.
  const shoulder=[grid.at(-1)];
  const pads=shoulder[0].map(i=>{
-  const p=positions[i],nearest=host.body.bvh.closestPointToPoint(p,{},0,.17);
-  return nearest?.point||p.clone().add(hA(-side*.006,0,0))
+  const p=positions[i],x=host.sample(side>0?"R":"L",p.y,p.z);
+  return p.clone().setX(side*(x!=null&&Math.abs(x-Math.abs(p.x))<.16?Math.min(Math.abs(p.x)-.004,x-.002):Math.abs(p.x)-.006))
  });
  for(let k=1;k<depth.length;k++){
   const f=k/(depth.length-1);
@@ -8515,7 +8333,7 @@ function v13ClosedFenderShell(fn,side,nu,nv,slots,u0,u1,startReturn,endReturn,ar
  for(const {u,v,count:n} of edges.values())if(n===1)index.push(u,u+count,v,v,u+count,v+count);
  const geometry=new XA;geometry.setAttribute('position',new LA(outer.concat(inside),3));geometry.setAttribute('uv',new LA(uv.concat(uv),2));geometry.setIndex(index);geometry.computeVertexNormals();geometry.computeBoundingBox();
  // Debug metadata for independent clearance/contact and topology checking.
- geometry.userData={shoulder:shoulder.map(r=>r.map(i=>remap.get(i))),archRingVertices:arch.map(row=>row.map(i=>remap.get(i))).filter(row=>row.every(Number.isInteger)),outerCount:count};
+ geometry.userData={skinGrid:grid.map(r=>r.map(i=>remap.get(i)??-1)),shoulder:shoulder.map(r=>r.map(i=>remap.get(i))),archRingVertices:arch.map(row=>row.map(i=>remap.get(i))).filter(row=>row.every(Number.isInteger)),outerCount:count};
  return geometry;
 }
 // V10: constant plan-view airflow guide orientation, clipped to the actual fender return.
@@ -9347,6 +9165,38 @@ function v13Simple(p){
  }
  return Math.abs(area)>.0008;
 }
+// V36: fender attachment traces are open paths, not closed perimeter polygons.
+const v36IsFender=key=>v13ZoneDefs[key]?.family==="frontFlare"||v13ZoneDefs[key]?.family==="rearFlare";
+function v36OpenSimple(p){
+ if(!Array.isArray(p)||p.length<3||p.length>160||p.some(q=>!Array.isArray(q)||q.length!==2||q.some(x=>!Number.isFinite(x)||Math.abs(x)>30)))return false;
+ const eps=1e-8, on=(a,b,c)=>Math.abs(v13Cross(a,b,c))<eps&&c[0]>=Math.min(a[0],b[0])-eps&&c[0]<=Math.max(a[0],b[0])+eps&&c[1]>=Math.min(a[1],b[1])-eps&&c[1]<=Math.max(a[1],b[1])+eps;
+ for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<.001)return false;
+  for(let j=i+2;j<p.length-1;j++){const c=p[j],d=p[j+1];if(v13Cross(a,b,c)*v13Cross(a,b,d)<-eps*eps&&v13Cross(c,d,a)*v13Cross(c,d,b)<-eps*eps||on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b))return false}
+ }
+ return true;
+}
+function v36OpenPath(key,p,A){
+ if(!v36IsFender(key)||!p||!A)return p;
+ const front=v13ZoneDefs[key].family==="frontFlare",z=front?A.fZ:A.rZ,y=front?A.fy:A.ry;
+ // Old guides appended the hub as a fake polygon vertex. Migrate only that
+ // exact legacy sentinel; do not delete a deliberate ordinary endpoint.
+ if(p.length>=4&&Math.hypot(p.at(-1)[0]-z,p.at(-1)[1]-y)<.003)p=p.slice(0,-1);
+ return p;
+}
+function v36TraceModel(key,p,A,Q){
+ p=v36OpenPath(key,p,A);
+ const {z,y,K}=v13FenderParameters(A,Q,v13ZoneDefs[key].family),r=K+.008;
+ if(!v36OpenSimple(p))return {p,bad:[],error:"Draw at least 3 distinct points in path order, without crossing the attachment curve."};
+ if(p[0][0]<p.at(-1)[0])p=p.slice().reverse();
+ const bad=[],clearance=p.slice(0,-1).map((a,i)=>{let b=p[i+1],dx=b[0]-a[0],dy=b[1]-a[1],t=kA(((z-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1),x=a[0]+dx*t,h=a[1]+dy*t,miss=r-Math.hypot(x-z,h-y);if(miss>1e-6)bad.push({i,point:[x,h],mm:miss*1000});return miss});
+ const angle=q=>{let a=Math.atan2(q[1]-y,q[0]-z);return a<-Math.PI/2?a+2*Math.PI:a};
+ const O=angle(p[0]),R=angle(p.at(-1));
+ if(bad.length)return {p,bad,O,R,error:"Red segment intersects wheel clearance by "+Math.ceil(Math.max(...bad.map(x=>x.mm)))+" mm. Move the highlighted segment outward."};
+ if(!(p[0][0]>z&&p.at(-1)[0]<z&&R-O>.45&&R-O<Math.PI*1.7))return {p,bad:[],O,R,error:"Place one endpoint on each side of the wheel, following the desired upper attachment path."};
+ const lengths=[0];for(let j=1;j<p.length;j++)lengths.push(lengths.at(-1)+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]));
+ const point=a=>{let t=kA(a,0,1)*lengths.at(-1),i=0;while(i<lengths.length-2&&lengths[i+1]<t)i++;let u=(t-lengths[i])/(lengths[i+1]-lengths[i]);return [bA(p[i][0],p[i+1][0],u),bA(p[i][1],p[i+1][1],u)]};
+ return {p,bad:[],O,R,point,error:""};
+}
 function v13Span(p,x,axis=0){
  const vals=[];let j=1-axis;
  for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length],d=b[axis]-a[axis];if(Math.abs(d)<1e-9){if(Math.abs(x-a[axis])<1e-8)vals.push(a[j],b[j]);continue}let u=(x-a[axis])/d;if(u>=-1e-8&&u<=1+1e-8)vals.push(bA(a[j],b[j],kA(u,0,1)))}
@@ -9363,15 +9213,15 @@ function v13Ray(p,z,y,a){let dx=Math.cos(a),dy=Math.sin(a),hit=-Infinity;
 }
 function v13FenderParameters(A,Q,family){let front=family==="frontFlare",T=Q[family],z=front?A.fZ:A.rZ,y=front?A.fy:A.ry,r=front?A.fr:A.rr,F=front?A.fArch:A.rArch,K=Math.max(r+.008,Math.min(F,r+.065)+$A(T.clearance));let Y=Math.max(.045,A.skirtY-$A(Q.skirts.drop)),H=Math.min(K*.76,Math.max(.02,y-Y)),N=kA(Math.asin(H/K)+Oo(T.lower-18)*.4,0,1.01);return {z,y,K,O:-N,R:Math.PI+N}}
 function v13Validate(key,p,car,A,Q){
- const d=v13ZoneDefs[key];if(!d||!v13Simple(p))return "Draw at least 3 distinct points, in boundary order, with no crossed edges.";
+ const d=v13ZoneDefs[key];if(!d)return "Unknown region.";if(v36IsFender(key)){p=v36OpenPath(key,p,A);const model=v36TraceModel(key,p,A,Q);if(model.error)return model.error;}else if(!v13Simple(p))return "Draw at least 3 distinct points, in boundary order, with no crossed edges.";
  const [x0,x1,y0,y1]=v13Bounds(p);if(x1-x0<.035||y1-y0<.025)return "The selected area is too small.";
  if(car){const side=d.view==="L"||d.view==="R",xlo=side?car.min.z:car.min.x,xhi=side?car.max.z:car.max.x,ylo=d.view==="T"?car.min.z:car.min.y,yhi=d.view==="T"?car.max.z:car.max.y;if(x0<xlo-.16||x1>xhi+.16||y0<ylo-.12||y1>yhi+.12)return "Keep the outline within the scanned vehicle plus a small attachment margin."}
- if(d.family==="frontFlare"||d.family==="rearFlare"){const {z,y,K,O,R}=v13FenderParameters(A,Q,d.family),dirs=car?(car.v13AutoRays?.[key]||[]):Array.from({length:101},(_,i)=>bA(O,R,i/100));for(let a of dirs){let r=v13Ray(p,z,y,a);if(r==null||r<K+.008)return "The outline must extend past the wheel clearance along the complete attachment sweep. Widen the trace or adjust the axle first."}}
+ if(v36IsFender(key))return "";
  else {const axis=d.family==="hood"?1:0,vertices=[...new Set(p.map(v=>v[axis]))].sort((a,b)=>a-b);for(let i=1;i<vertices.length;i++){let s=v13Span(p,(vertices[i-1]+vertices[i])*.5,axis);if(!s||s[2]>2)return "Use a continuous outline without a split or re-entrant bay along its length."}}
  return "";
 }
-function v13CleanZones(z){let result={};for(let [k,p] of Object.entries(z||{}))if(v13ZoneDefs[k]&&v13Simple(p))result[k]=p.map(q=>[+q[0],+q[1]]);return result;}
-function v13ActiveZone(car,A,Q,key,skips){let p=Q.zoneOutlines?.[key];if(!p)return null;let err=v13Validate(key,p,car,A,Q);if(err){if(skips)skips.push({id:key,name:v13ZoneDefs[key].label,coverage:0,reason:"Custom outline: "+err});return null}return p}
+function v13CleanZones(z){let result={};for(let [k,p] of Object.entries(z||{}))if(v13ZoneDefs[k]&&(v36IsFender(k)?v36OpenSimple(p):v13Simple(p)))result[k]=p.map(q=>[+q[0],+q[1]]);return result;}
+function v13ActiveZone(car,A,Q,key,skips){let p=Q.zoneOutlines?.[key];if(!p)return null;let err=v13Validate(key,p,car,A,Q);if(err){if(skips)skips.push({id:key,name:v13ZoneDefs[key].label,coverage:0,reason:"Custom outline: "+err});return null}return v36OpenPath(key,p,A)}
 function v13RememberOutline(car,key,fn,project,steps=14){let p=[];for(let i=0;i<=steps;i++)p.push(project(fn(i/steps,0)));for(let i=steps;i>=0;i--)p.push(project(fn(i/steps,1)));p=p.filter((q,i)=>i===0||Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1])>.001);if(p.length>2)car.v13AutoZones[key]=p}
 
 // Track stock character lines in metres, in vehicle coordinates. Bridge wheel
@@ -9427,7 +9277,7 @@ function al(P,A,Q,B){P.stockRails={1:stockLines(P,A,1),[-1]:stockLines(P,A,-1)};
  const socket=new GQ(S,v19FenderHardwareMat);socket.name=U+"_hardware";socket.userData.fasteners=F.hardware.map(h=>({center:N(h.c.clone()).toArray(),edge:N(h.edge.clone()).toArray(),normal:h.normal.toArray(),arcMm:h.arcMm,pitchMm:h.pitchMm,setback:h.setback}));X.add(socket)
 }
 if(F.seal)v17TSeal(X,F.seal(N),F.sealSide||Math.sign(G.x)||1,P.body);
-return C.push({id:U,name:l,family:T,group:X,box:R.boundingBox.clone(),coverage:K,stats:z,triangles:X.children.reduce((sum,m)=>sum+(m.geometry?.index?.count||0)/3,0),visible:Q.hidden[U]!==!0}),X}let c={};for(let[U,l]of[["frontFlare",!0],["rearFlare",!1]])if(Q.enabled[U]){let T={...v8FenderDefaults,...v6FenderConfig(Q[U]),rearFit:!l},h=l?A.fZ:A.rZ,G=l?A.fy:A.ry,z=l?A.fr:A.rr,F=l?A.fArch:A.rArch,K=Math.max(z+.008,Math.min(F,z+.065)+$A(T.clearance)),Y=Math.max(.045,A.skirtY-$A(Q.skirts.drop)),H=Math.min(K*.76,Math.max(.02,G-Y)),N=kA(Math.asin(H/K)+Oo(T.lower-18)*.4,0,1.01),O=-N,R=$B+N,X=100,u=$A(T.band),S=T.shape==="Box"?5:T.shape==="Round"?2.15:T.shape==="Blade"?3.75:3.15;for(let[V,cA]of wI){const zoneKey=U+cA,zone=v13ActiveZone(P,A,Q,zoneKey,g);if(Q.zoneOutlines?.[zoneKey]&&!zone)continue;let slots=v8Slots(T,l),cutback=v8FenderMode(T),lamp=l?lampEnvelope(P,V,h,T):v6LampRail(P,l,V,h),trim=(a)=>!cutback&&v6Track(T)&&T.trackStyle!=="Ducted"?kA(T.extract/100,0,.83)*tC((a-.65)/.20)*(1-.24*tC((a-.91)/.09)):0;
+return C.push({id:U,name:l,family:T,group:X,box:R.boundingBox.clone(),coverage:K,stats:z,triangles:X.children.reduce((sum,m)=>sum+(m.geometry?.index?.count||0)/3,0),visible:Q.hidden[U]!==!0}),X}let c={};for(let[U,l]of[["frontFlare",!0],["rearFlare",!1]])if(Q.enabled[U]){let T={...v8FenderDefaults,...v6FenderConfig(Q[U]),rearFit:!l},h=l?A.fZ:A.rZ,G=l?A.fy:A.ry,z=l?A.fr:A.rr,F=l?A.fArch:A.rArch,K=Math.max(z+.008,Math.min(F,z+.065)+$A(T.clearance)),Y=Math.max(.045,A.skirtY-$A(Q.skirts.drop)),H=Math.min(K*.76,Math.max(.02,G-Y)),N=kA(Math.asin(H/K)+Oo(T.lower-18)*.4,0,1.01),O=-N,R=$B+N,X=100,u=$A(T.band),S=T.shape==="Box"?5:T.shape==="Round"?2.15:T.shape==="Blade"?3.75:3.15;const autoO=O,autoR=R;for(let[V,cA]of wI){const zoneKey=U+cA,zone=v13ActiveZone(P,A,Q,zoneKey,g);if(Q.zoneOutlines?.[zoneKey]&&!zone)continue;const trace=zone?v36TraceModel(zoneKey,zone,A,Q):null;let O=trace?.O??autoO,R=trace?.R??autoR;let slots=v8Slots(T,l),cutback=v8FenderMode(T),lamp=l?lampEnvelope(P,V,h,T):v6LampRail(P,l,V,h),trim=(a)=>!cutback&&v6Track(T)&&T.trackStyle!=="Ducted"?kA(T.extract/100,0,.83)*tC((a-.65)/.20)*(1-.24*tC((a-.91)/.09)):0;
 // Measured from the supplied complete widebody kit. The reference's
 // wheel-side edge reaches almost to axle height; the bumper-side flange
 // then rises OUTWARD away from the tire. Preserve that direction, its
@@ -9455,7 +9305,7 @@ const measuredSection=(a,v)=>v7Monotone(refKeys,fairSections.map(fn=>fn(a)),v,tr
 const sectionalRelief=(a,v,yy)=>measuredSection(a,v);
 let rearHostFloor=null,frontFairLift=a=>0;
 const useRearMold=!l&&!zone;
-const lipTheta=a=>bA(O,R,a);
+const lipTheta=a=>{if(!trace)return bA(O,R,a);const p=trace.point(a);let angle=Math.atan2(p[1]-G,p[0]-h);return angle<-Math.PI/2?angle+2*Math.PI:angle};
 const moldPlane=(a,v)=>{
  const sample=rearMoldSample(a,v), inner=rearMoldSample(a,0), scale=1/Math.hypot(inner[0],inner[1]);
  let yy=sample[0]*scale,zz=sample[1]*scale;
@@ -9489,7 +9339,7 @@ const fenderPlane=(a,v)=>{
  const low=!zone&&(theta<0||theta>$B);
  let y0=G+K*sin;
  if(!l&&!zone&&rearHostFloor!==null)y0+=Math.max(0,rearHostFloor-(G+K*Math.sin(R)))*tC((a-.82)/.18);
- const z0=h+K*(low?Math.sign(cos):cos),y1=oB(MA,a),z1=oB(fA,a);
+ const z0=h+K*(low?Math.sign(cos):cos),outer=trace?.point(a),y1=outer?outer[1]:oB(MA,a),z1=outer?outer[0]:oB(fA,a);
  // Relative height profile digitized from the last fifteen boundary
  // stations of the supplied rear flare (wheel -> bumper). Its first
  // portion is almost flat then grows toward the rounded attachment.
@@ -9529,7 +9379,7 @@ let raw=function(a,v){
   return hA(V*xx,yy,zz)
  }
 
- if(l&&lamp&&a<.46){
+ if(l&&lamp&&!zone&&a<.46){
   const limit=lamp(yy);
   if(limit){
    const stop=Math.max(h+K*cos+.012*v,limit.edge),delta=zz-stop;
@@ -9595,7 +9445,7 @@ let q=function(a,v){let uv=v6WarpSlot(a,v,slots),a1=v8CutDomain(T,l,uv[0],uv[1])
  for(const slot of slots){const d=Math.max(Math.abs((a-(slot.u0+slot.u1)/2)/((slot.u1-slot.u0)/2)),Math.abs((v-(slot.v0+slot.v1)/2)/((slot.v1-slot.v0)/2)));p.x+=V*.0035*Math.exp(-Math.pow((d-1.13)/.18,2));}
  return p};
 let YA=function(a,v){let p=q(a,v),ret=bA(Math.max(.007,M+.003),Math.max(.012,$A(T.lip)*.7),1-tC(v));if(trim(a)>.12)ret=Math.min(ret,.014);p.x-=V*ret;return p};
-let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getCenter(hA()).z-h)<K*.65&&rA.box.getSize(hA()).y>z*.75),wA=W.length?Math.max(...W.map(rA=>V>0?rA.box.max.x:-rA.box.min.x)):E;wA=kA(wA,E*.65,E*1.27);if(Q.wheels?.enabled){let f=Q.wheels[l?"front":"rear"];wA+=Math.max(0,$A((f?.width||0)*.5+(f?.offset||0))) }let iA=G+Math.sin(O)*K,KA=G+K+Math.max(.055,u*.63)+$A(T.topRise),RA=[];for(let rA=-3;rA<=3;rA++){let mA=h+rA*K*.19;for(let IA=KA+.09;IA>G+K+.018;IA-=.015){let eA=vA(IA,mA);if(eA!==null&&eA>E*.84){RA.push(IA);break}}}RA.length>=3&&(KA=Math.min(KA,hQ(RA)-.012)),KA=Math.max(G+K+.028,Math.min(D*.79,KA));let OA=K+u*(.68+T.frontTail*.007),QQ=K+u*(.68+T.rearTail*.007),AQ=l?A.doorF:A.doorR,BA=Math.abs(AQ-h);BA>K+.018&&BA<K+u*1.8&&(l?QQ=Math.min(QQ,BA-.006):OA=Math.min(OA,BA-.006)),OA=Math.min(OA,P.max.z-h-.025),QQ=Math.min(QQ,h-P.min.z-.025),OA=Math.max(K+.025,OA),QQ=Math.max(K+.025,QQ);let tA=[],EA=[],PA=[],f=[],aA=[],MA=[],fA=[];for(let rA=0;rA<=X;rA++){let mA=rA/X,IA=bA(O,R,mA),eA=Math.sin(IA),HA=Math.cos(IA),uA=HA>=0?OA:QQ,FA=KA-G,PQ=1/Math.pow(Math.pow(Math.abs(HA)/uA,S)+Math.pow(Math.max(0,eA)/FA,S),1/S),d=G+K*eA,lA=h+K*HA,oA=Math.max(iA,G+PQ*eA),TA=h+PQ*HA+u*T.rake/100*Math.max(0,eA);oA=Math.min(oA,KA),TA=kA(TA,P.min.z+.02,P.max.z-.02);let sA=vA(oA,TA),QA=null,dA=null;for(let VA=0;VA<=5;VA++){let tQ=.06+VA*.13,rQ=bA(d,oA,tQ),eC=bA(lA,TA,tQ),CC=vA(rQ,eC);if(CC!==null){QA=CC;break}}if(dA=vA(bA(d,oA,.5),bA(lA,TA,.5)),sA===null){let VA=[vA(oA+.012,TA),vA(oA-.012,TA),vA(oA,TA+.018),vA(oA,TA-.018)].filter(tQ=>tQ!==null);VA.length>=2&&(sA=hQ(VA))}EA.push(sA!==null),PA.push(QA??dA??sA),f.push(sA??dA??QA),aA.push(dA??sA??QA),MA.push(oA),fA.push(TA),tA.push({inY:d,inZ:lA})}let nA=n(EA);if(nA.direct<X*.4){g.push({id:U+"_"+cA,name:U+" "+cA,coverage:Math.round(nA.direct/X*100),reason:"No continuous body attachment perimeter; calibrate wheel and panel landmarks"});continue}let b=OC(f,E*.88,18,.64,3),L=OC(PA,E*.9,14,.69,4),m=OC(aA,E*.9,14,.65,4);MA=OC(MA,KA,22,.5,2);fA=OC(fA,h,28,.5,1);MA[0]=MA[X]=iA;
+let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getCenter(hA()).z-h)<K*.65&&rA.box.getSize(hA()).y>z*.75),wA=W.length?Math.max(...W.map(rA=>V>0?rA.box.max.x:-rA.box.min.x)):E;wA=kA(wA,E*.65,E*1.27);if(Q.wheels?.enabled){let f=Q.wheels[l?"front":"rear"];wA+=Math.max(0,$A((f?.width||0)*.5+(f?.offset||0))) }let iA=G+Math.sin(O)*K,KA=G+K+Math.max(.055,u*.63)+$A(T.topRise),RA=[];for(let rA=-3;rA<=3;rA++){let mA=h+rA*K*.19;for(let IA=KA+.09;IA>G+K+.018;IA-=.015){let eA=vA(IA,mA);if(eA!==null&&eA>E*.84){RA.push(IA);break}}}RA.length>=3&&(KA=Math.min(KA,hQ(RA)-.012)),KA=Math.max(G+K+.028,Math.min(D*.79,KA));let OA=K+u*(.68+T.frontTail*.007),QQ=K+u*(.68+T.rearTail*.007),AQ=l?A.doorF:A.doorR,BA=Math.abs(AQ-h);BA>K+.018&&BA<K+u*1.8&&(l?QQ=Math.min(QQ,BA-.006):OA=Math.min(OA,BA-.006)),OA=Math.min(OA,P.max.z-h-.025),QQ=Math.min(QQ,h-P.min.z-.025),OA=Math.max(K+.025,OA),QQ=Math.max(K+.025,QQ);let tA=[],EA=[],PA=[],f=[],aA=[],MA=[],fA=[];for(let rA=0;rA<=X;rA++){let mA=rA/X,IA=bA(O,R,mA),eA=Math.sin(IA),HA=Math.cos(IA),uA=HA>=0?OA:QQ,FA=KA-G,PQ=1/Math.pow(Math.pow(Math.abs(HA)/uA,S)+Math.pow(Math.max(0,eA)/FA,S),1/S),d=G+K*eA,lA=h+K*HA,oA=Math.max(iA,G+PQ*eA),TA=h+PQ*HA+u*T.rake/100*Math.max(0,eA);oA=Math.min(oA,KA),TA=kA(TA,P.min.z+.02,P.max.z-.02);if(trace){[TA,oA]=trace.point(mA)}let sA=vA(oA,TA),QA=null,dA=null;for(let VA=0;VA<=5;VA++){let tQ=.06+VA*.13,rQ=bA(d,oA,tQ),eC=bA(lA,TA,tQ),CC=vA(rQ,eC);if(CC!==null){QA=CC;break}}if(dA=vA(bA(d,oA,.5),bA(lA,TA,.5)),sA===null){let VA=[vA(oA+.012,TA),vA(oA-.012,TA),vA(oA,TA+.018),vA(oA,TA-.018)].filter(tQ=>tQ!==null);VA.length>=2&&(sA=hQ(VA))}EA.push(sA!==null),PA.push(QA??dA??sA),f.push(sA??dA??QA),aA.push(dA??sA??QA),MA.push(oA),fA.push(TA),tA.push({inY:d,inZ:lA})}let nA=n(EA);if(nA.direct<X*.4){g.push({id:U+"_"+cA,name:U+" "+cA,coverage:Math.round(nA.direct/X*100),reason:"No continuous body attachment perimeter; calibrate wheel and panel landmarks"});continue}let b=OC(f,E*.88,18,.64,3),L=OC(PA,E*.9,14,.69,4),m=OC(aA,E*.9,14,.65,4);if(!trace){MA=OC(MA,KA,22,.5,2);fA=OC(fA,h,28,.5,1);MA[0]=MA[X]=iA;}
  // On a high rear valance the original skin can stop well above
  // the undertray. End a bolt-on quarter on that skin, above the pipes.
  if(!l&&!zone&&P.tireScan){
@@ -9617,18 +9467,13 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
  const lampDir=l?1:-1;
  let corrections=fA.map((zz,j)=>{let a=j/X,yy=MA[j],limit=lamp?.(yy);if(!limit)return 0;return Math.max(0,lampDir*zz-limit.edge-.003)*limit.fade*T.edgeBlend/100});
  corrections=Tl(corrections,9,.65);
- if(!l)fA=fA.map((zz,j)=>zz-lampDir*corrections[j]);
+ if(!l&&!zone)fA=fA.map((zz,j)=>zz-lampDir*corrections[j]);
  P.v13AutoRays??={};
  const directions=MA.map((y,j)=>Math.atan2(y-G,fA[j]-h));
  P.v13AutoRays[zoneKey]=directions;
  // The editable automatic guide is the real, clamped attachment rail.
  // This preserves the default lower terminal height when a top marker moves.
- P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>{let a=j/30;return [oB(fA,a),oB(MA,a)]}).concat([[h,G]]);
- if(zone){
-  const issue=v13Validate(zoneKey,zone,P,A,Q);if(issue){g.push({id:zoneKey,name:v13ZoneDefs[zoneKey].label,coverage:0,reason:"Custom outline: "+issue});continue}
-  const targets=directions.map((theta,j)=>{let r=v13Ray(zone,h,G,theta);if(r==null||r<K+.008)return [fA[j],MA[j]];return [h+r*Math.cos(theta),G+r*Math.sin(theta)]});
-  MA=targets.map(t=>t[1]);fA=targets.map(t=>t[0]);
- }
+ P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>{let a=j/30;return [oB(fA,a),oB(MA,a)]});
  if(l&&!zone){
    // Route the lower mounting strip behind the recessed front fog duct.
    for(let j=0;j<=X;j++){
@@ -9638,8 +9483,8 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
  }
  if(l){
   let adjusted=0;
-  if(lamp){
-   // Solve after custom zone placement. The inner radius always wins if
+  if(lamp&&!zone){
+   // Solve after automatic zone placement. The inner radius always wins if
    // the requested notch would cross the tire opening.
    const amount=fA.map((zz,j)=>{
     const lim=lamp(MA[j]);if(!lim||j>X*.45)return 0;
@@ -9665,7 +9510,7 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
    }
   }
   P.lampStatus[cA]=T.lampMode==="Off"?"off":!lamp?"no lens":adjusted?"notched":"clear";
-  if(!zone)P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]).concat([[h,G]]);
+  if(!zone)P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]);
  }
  if(!zone&&T.shape==="Faceted"){
   for(let j=0;j<=X;j++){
@@ -9683,7 +9528,7 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
     MA[j]=bA(MA[j],bA(iA,KA,v7Monotone([0,.1,.14,.29,.38,.43],[0,.17,.265,.8,.985,1],a,true)),fade);
    }
   }
-  P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]).concat([[h,G]]);
+  P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]);
  }
  if(!zone&&P.tireScan){
    // Leave space for the handle and shut line on short-wheelbase shells.
@@ -9705,7 +9550,7 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
     }
    }
    fA=Tl(fA,4,.45);
-   P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]).concat([[h,G]]);
+   P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]);
  }
  // Fit actual reference outer rail *proportions* within the host rails.
  // Preserve the original scan's endpoints on the door, rocker and bumper;
@@ -9749,7 +9594,7 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
 
   }
   P.v13AutoRays[zoneKey]=MA.map((y,j)=>Math.atan2(y-G,fA[j]-h));
-  P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]).concat([[h,G]]);
+  P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]);
  }
  if(useRearMold){
   // Source donor silhouette, transformed to host axles and actual
@@ -9777,7 +9622,7 @@ let vA=(rA,mA)=>t(V,rA,mA),W=P.records.filter(rA=>rA.wheel&&Math.abs(rA.box.getC
   MA=cy.map((d,j)=>moldPlane(j/X,1).y+d);
   fA=cz.map((d,j)=>moldPlane(j/X,1).z+d);
   P.v13AutoRays[zoneKey]=MA.map((y,j)=>Math.atan2(y-G,fA[j]-h));
-  P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]).concat([[h,G]]);
+  P.v13AutoZones[zoneKey]=Array.from({length:31},(_,j)=>[oB(fA,j/30),oB(MA,j/30)]);
  }
  b=OC(fA.map((zz,j)=>vA(MA[j],zz)??b[j]),E*.88,15,.52,4);
  if(!useRearMold){const rb=v27FairRail(b,8),rl=v27FairRail(L,8);b=b.map((_,j)=>rb(j/X));L=L.map((_,j)=>rl(j/X));}
@@ -9881,9 +9726,9 @@ if(made){
  const archFit=archBase.audit();
  made.userData.archFit=archFit;
  // Retain factory material only under the actual generated arch landing
- // rail. The protected margin is 14 mm either side of each seat segment.
+ // rail. Only the inner wheelhouse landing is protected; the visible attachment is fitted after cuts.
  const shell=made.children[0].geometry,p0=shell.attributes.position,insideRing=shell.userData.archRingVertices.at(-1),seatMargin=.014;
- for(const ring of [insideRing,shell.userData.shoulder.at(-1)])
+ for(const ring of [insideRing])
  for(let j=1;j<ring.length;j++){
   let a=hA().fromBufferAttribute(p0,ring[j-1]),b=hA().fromBufferAttribute(p0,ring[j]),x0=Math.min(a.x,b.x)-seatMargin,x1=Math.max(a.x,b.x)+seatMargin,y0=Math.min(a.y,b.y)-seatMargin,y1=Math.max(a.y,b.y)+seatMargin,z0=Math.min(a.z,b.z)-seatMargin,z1=Math.max(a.z,b.z)+seatMargin;
   P.v13Seat.push({x0,x1,y0,y1,z0,z1,planes:[[1,0,0,-x0],[-1,0,0,x1],[0,1,0,-y0],[0,-1,0,y1],[0,0,1,-z0],[0,0,-1,z1]]});
@@ -10401,18 +10246,18 @@ function v13ClearForCalibration(){
 function v13ProjBounds(view){return view==="R"||view==="L"?[CA.min.z,CA.max.z,CA.min.y,CA.max.y]:view==="T"?[CA.min.x,CA.max.x,CA.min.z,CA.max.z]:[CA.min.x,CA.max.x,CA.min.y,CA.max.y]}
 function v13Hit(view,u,v,full=true){return view==="L"||view==="R"?CA.sample(view,v,u,full):CA.sample(view,u,v,full)}
 function v13ScanImage(view){let cache=v13UI.cache.get(CA);if(!cache){cache=new Map();v13UI.cache.set(CA,cache)}if(cache.has(view))return cache.get(view);
- const b=v13ProjBounds(view),width=b[1]-b[0],height=b[3]-b[2],w=Math.max(140,Math.round(360*Math.min(1,width/height))),h=Math.max(115,Math.round(360*Math.min(1,height/width))),values=new Float32Array(w*h);values.fill(NaN);
+ const b=v13ProjBounds(view),width=b[1]-b[0],height=b[3]-b[2],w=Math.max(140,Math.round(840*Math.min(1,width/height))),h=Math.max(115,Math.round(840*Math.min(1,height/width))),values=new Float32Array(w*h);values.fill(NaN);
  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d"),data=ctx.createImageData(w,h);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let U=bA(b[0],b[1],(x+.5)/w),V=bA(b[3],b[2],(y+.5)/h),v=v13Hit(view,U,V);if(v!==null)values[y*w+x]=view==="B"?-v:v}
  const depth=view==="R"||view==="L"?CA.W*.5:view==="T"?CA.H:CA.L*.5;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=y*w+x,a=values[i];if(!Number.isFinite(a))continue;let at=(x,y)=>{let v=values[kA(y,0,h-1)*w+kA(x,0,w-1)];return Number.isFinite(v)?v:a},dx=(at(x+1,y)-at(x-1,y))/(2*width/w),dy=(at(x,y+1)-at(x,y-1))/(2*height/h),light=(1-dx*.55-dy*.65)/Math.sqrt((1+dx*dx+dy*dy)*1.725),tone=42+96*kA((light+.35)/1.3,0,1)+26*kA(a/depth,0,1),edge=Math.abs(dx)+Math.abs(dy);tone-=Math.min(25,edge*4);data.data.set([tone*.84,tone*.98,tone*1.13,255],i*4)}
  ctx.putImageData(data,0,0);cache.set(view,canvas);return canvas;
 }
-function v13Guide(){return IQ.zoneOutlines?.[v13UI.key]||CA.v13AutoZones?.[v13UI.key]||null}
+function v13Guide(){return v36OpenPath(v13UI.key,IQ.zoneOutlines?.[v13UI.key]||CA.v13AutoZones?.[v13UI.key],ZQ)||null}
 function v13FitRegion(){let p=v13UI.draft?.length?v13UI.draft:v13Guide();if(!p?.length)return;let b=v13Bounds(p),full=v13ProjBounds(v13ZoneDefs[v13UI.key].view);v13UI.center=[(b[0]+b[1])*.5,(b[2]+b[3])*.5];v13UI.zoom=kA(Math.min((full[1]-full[0])/Math.max(.3,b[1]-b[0]),(full[3]-full[2])/Math.max(.25,b[3]-b[2]))*.78,1,5);FD()}
 function v13SetMessage(text,error=false){v13UI.message=text;v13UI.error=error;if(DA("zoneFeedback")){DA("zoneFeedback").textContent=text;DA("zoneFeedback").classList.toggle("warn",error)}}
 function v13Explain(d){
- if(d.family==="frontFlare"||d.family==="rearFlare")return "Trace the full outer fender attachment boundary around the dashed clearance arc. The wheel opening, flat arch lip, vents and rubber mounting seal are generated separately.";
+ if(d.family==="frontFlare"||d.family==="rearFlare")return "Draw the OPEN outer attachment curve from one end of the fender to the other. The ends are independent; the wheel opening and terminal returns are generated separately.";
  if(d.family==="frontBumper"||d.family==="rearBumper")return "Trace the fascia perimeter in its end view. Your upper/lower edges and corner span drive the fascia, cut and intake surfaces.";
  if(d.family==="skirts")return "Trace the rocker skin's top, bottom and ends. The skirt surface and aero deck follow your contour; width remains a sculpting setting.";
  if(d.family==="doors")return "Trace the door panel area. Its upper/lower rails and longitudinal ends follow this outline.";
@@ -10431,7 +10276,7 @@ function v13Controls(){
  DA("zoneDiscard").disabled=draft===null;
  DA("zoneReset").disabled=!applied;
  DA("zoneCommit").disabled=!draft||draft.length<3;
- DA("zoneInstruction").textContent=v13UI.mode==="axles"?"Drag the named axle, radius or seam markers. These calibrate wheel placement and do not define panel outlines.":v13Explain(d)+" Click to add, drag to move, click an edge to insert, Remove point to delete. Apply closes the trace and regenerates.";
+ DA("zoneInstruction").textContent=v13UI.mode==="axles"?"Drag the named axle, radius or seam markers. These calibrate wheel placement and do not define panel outlines.":v13Explain(d)+" Click to add, drag to move, click an edge to insert, Remove point to delete. "+(v36IsFender(v13UI.key)?"Apply uses your open curve.":"Apply closes the outline.");
  const invalid=applied?v13Validate(v13UI.key,IQ.zoneOutlines[v13UI.key],CA,ZQ,IQ):"";DA("zoneFeedback").textContent=v13UI.message|| (invalid?"Outline no longer fits current settings: "+invalid:(v13UI.mode==="axles"?"Calibration":draft!==null?draft.length+" draft markers · not applied":applied?"Custom outline active · click a marker or Edit auto outline to edit":"Auto contour · New trace to draw from scratch"));
  DA("zoneFeedback").classList.toggle("warn",v13UI.error||!!invalid);
 }
@@ -10458,19 +10303,23 @@ function v13Plot(){
   if(!p?.length)return;C.beginPath();for(let i=0;i<p.length;i++){let [x,y]=pt(p[i]);i?C.lineTo(x,y):C.moveTo(x,y)}if(closed&&p.length>=3)C.closePath();C.setLineDash(dash);C.lineWidth=2;C.strokeStyle=color;if(fill&&p.length>=3&&closed){C.fillStyle=fill;C.fill()}C.stroke();C.setLineDash([]);
   if(nodes)for(let i=0;i<p.length;i++){let q=p[i],[x,y]=pt(q),chosen=i===v13UI.selected,hit=v13Hit(view,q[0],q[1],false)!==null;C.beginPath();C.arc(x,y,chosen?6.7:5.1,0,Math.PI*2);C.fillStyle=chosen?"#ffffff":hit?"#ef9c69":"#192631";C.fill();C.strokeStyle=chosen?"#f5aa74":hit?"#39261c":"#efac83";C.stroke();C.fillStyle="#f7e7d8";C.font="10px monospace";C.fillText(String(i+1),x+8,y-8)}
  };
- const applied=IQ.zoneOutlines?.[v13UI.key],guide=CA.v13AutoZones?.[v13UI.key],draft=v13UI.draft;
+ const open=v36IsFender(v13UI.key),applied=v36OpenPath(v13UI.key,IQ.zoneOutlines?.[v13UI.key],ZQ),guide=CA.v13AutoZones?.[v13UI.key],draft=v13UI.draft;
  // Other authored contours on this view aid alignment without obscuring the selected region.
- for(let [k,p] of Object.entries(IQ.zoneOutlines||{}))if(k!==v13UI.key&&v13ZoneDefs[k]?.view===view)draw(p,"#6ca9c27f","#77bcd009",[4,5]);
- if(draft!==null){draw(applied||guide,"#78adb4a0",null,[4,6]);draw(draft,"#f5ad7a","#f3a17124",[],true,true)}
- else draw(applied||guide,applied?"#f4ae7b":"#7cbbc9",applied?"#f0aa7526":"#6cabb519",applied?[]:[5,5],!!applied,true);
+ for(let [k,p] of Object.entries(IQ.zoneOutlines||{}))if(k!==v13UI.key&&v13ZoneDefs[k]?.view===view)draw(v36OpenPath(k,p,ZQ),"#6ca9c27f","#77bcd009",[4,5],false,!v36IsFender(k));
+ if(draft!==null){if(!open)draw(applied||guide,"#78adb4a0",null,[4,6]);draw(draft,"#f5ad7a","#f3a17124",[],true,!open)}
+ else draw(applied||guide,applied?"#f4ae7b":"#7cbbc9",applied?"#f0aa7526":"#6cabb519",applied?[]:[5,5],!!applied,!open);
+ if(open&&draft?.length>=3){const model=v36TraceModel(v13UI.key,draft,ZQ,IQ),p=model.p||draft;
+  for(const b of model.bad||[]){draw([p[b.i],p[b.i+1]],"#ff535f",null,[],false,false);let [x,y]=pt(b.point);C.fillStyle="#ff535f";C.beginPath();C.arc(x,y,6,0,Math.PI*2);C.fill();C.font="bold 12px monospace";C.fillText(Math.ceil(b.mm)+" mm",x+9,y+13)}
+  if(model.error&&!v13UI.message){DA("zoneFeedback").textContent=model.error;DA("zoneFeedback").classList.add("warn")}
+ }
  C.restore();
  C.font="11px monospace";C.fillStyle="#d2e2ee";C.fillText((view==="L"?"LEFT SIDE":view==="R"?"RIGHT SIDE":view==="T"?"TOP · FRONT ↑":view==="F"?"FRONT · RIGHT +X →":"REAR · RIGHT +X →")+(view==="R"||view==="L"?" · FRONT →":""),14,top-7);
  C.textAlign="right";C.fillStyle="#8eafbf";if(w>550)C.fillText(gridstep*1000+" mm GRID · "+(v13UI.zoom*100).toFixed(0)+"% · SCROLL TO ZOOM",w-14,bottom+17);C.textAlign="left";
  DA("bluehelp").textContent="Solid markers = measured body · Hollow = free-space guide · Cyan dashed arc = wheel clearance. Drawn points are stored in calibrated meters.";
 }
 function FD(){if(AC!=="map"||!CA||!ZQ)return;v13Plot()}
-function v13EnsureDraft(){if(v13UI.draft===null){const p=IQ.zoneOutlines?.[v13UI.key];v13UI.draft=p?JSON.parse(JSON.stringify(p)):[];v13UI.selected=-1;}}
-function v13Apply(){if(!CA||!v13UI.draft)return;const key=v13UI.key,p=v13UI.draft.map(a=>a.map(x=>Math.round(x*10000)/10000)),other=v13ZoneDefs[key].other,mirror=other&&DA("zoneMirror").checked;let err=v13Validate(key,p,CA,ZQ,IQ);let pm=mirror?p.map(q=>v13ZoneDefs[key].view==="T"?[-q[0],q[1]]:q.slice()):null;if(!err&&pm)err=v13Validate(other,pm,CA,ZQ,IQ);if(err){v13SetMessage(err,true);FD();return}
+function v13EnsureDraft(){if(v13UI.draft===null){const p=v36OpenPath(v13UI.key,IQ.zoneOutlines?.[v13UI.key],ZQ);v13UI.draft=p?JSON.parse(JSON.stringify(p)):[];v13UI.selected=-1;}}
+function v13Apply(){if(!CA||!v13UI.draft)return;const key=v13UI.key,p=v36OpenPath(key,v13UI.draft,ZQ).map(a=>a.map(x=>Math.round(x*10000)/10000)),other=v13ZoneDefs[key].other,mirror=other&&DA("zoneMirror").checked;let err=v13Validate(key,p,CA,ZQ,IQ);let pm=mirror?p.map(q=>v13ZoneDefs[key].view==="T"?[-q[0],q[1]]:q.slice()):null;if(!err&&pm)err=v13Validate(other,pm,CA,ZQ,IQ);if(err){v13SetMessage(err,true);FD();return}
  const guide=CA.v13AutoZones?.[key];
  if(IQ.enabled[v13ZoneDefs[key].family]&&!IQ.zoneOutlines?.[key]&&guide?.length===p.length&&p.every((q,i)=>Math.hypot(q[0]-guide[i][0],q[1]-guide[i][1])<.00015)&&(!pm||!IQ.zoneOutlines?.[other])){
   v13UI.draft=null;v13UI.selected=-1;v13SetMessage("Automatic outline unchanged · no geometry change");FD();return;
@@ -10484,7 +10333,7 @@ function v13Bind(){
  DA("zoneSelect").onchange=e=>{if(v13UI.draft!==null&&v13UI.draft.length&&!confirm("Discard the unapplied markers?")){e.target.value=v13UI.key;return}v13UI.key=e.target.value;v13UI.draft=null;v13UI.selected=-1;v13UI.zoom=1;v13UI.center=null;v13SetMessage("");FD()};
  DA("zoneAxles").onclick=()=>{v13UI.mode=v13UI.mode==="zones"?"axles":"zones";v13SetMessage("");FD()};
  DA("zoneFit").onclick=v13FitRegion;DA("zoneWhole").onclick=()=>{v13UI.zoom=1;v13UI.center=null;FD()};
- DA("zoneNew").onclick=()=>{v13UI.draft=[];v13UI.selected=-1;v13SetMessage("New trace · click points along the perimeter in order");FD()};
+ DA("zoneNew").onclick=()=>{v13UI.draft=[];v13UI.selected=-1;v13SetMessage(v36IsFender(v13UI.key)?"New trace · click along the open attachment curve":"New trace · click points along the perimeter in order");FD()};
  DA("zoneSeed").onclick=()=>{let p=v13Guide();if(p){v13UI.draft=p.map(q=>q.slice());v13UI.selected=-1;v13SetMessage("");FD()}};
  DA("zoneDelete").onclick=v13Remove;DA("zoneDiscard").onclick=()=>{v13UI.draft=null;v13UI.selected=-1;v13SetMessage("Draft discarded");FD()};
  DA("zoneReset").onclick=()=>{if(IQ.zoneOutlines){delete IQ.zoneOutlines[v13UI.key];v13UI.draft=null;v13UI.selected=-1;v13SetMessage("Automatic contour restored");iP();UB();FD()}};
@@ -10494,7 +10343,7 @@ function v13Bind(){
   if(v13UI.drag)return;
   for(let i=0;i<a.length;i++){const distance=dist(L.pt(a[i]),p);if(distance<reach){idx=i;reach=distance}}
   const point=idx>=0?L.pt(a[idx]):p;
-  if(idx<0&&a.length>=2){let best=10,where=-1,stop=a.length>=3?a.length:a.length-1;for(let i=0;i<stop;i++){let q=L.pt(a[i]),r=L.pt(a[(i+1)%a.length]),dx=r[0]-q[0],dy=r[1]-q[1],t=kA(((p[0]-q[0])*dx+(p[1]-q[1])*dy)/Math.max(.001,dx*dx+dy*dy),0,1),n=dist(p,[q[0]+t*dx,q[1]+t*dy]);if(n<best){best=n;where=i}}if(where>=0){idx=where+1;a.splice(idx,0,L.to(p[0],p[1]))}}
+  if(idx<0&&a.length>=2){let best=10,where=-1,stop=!v36IsFender(v13UI.key)&&a.length>=3?a.length:a.length-1;for(let i=0;i<stop;i++){let q=L.pt(a[i]),r=L.pt(a[(i+1)%a.length]),dx=r[0]-q[0],dy=r[1]-q[1],t=kA(((p[0]-q[0])*dx+(p[1]-q[1])*dy)/Math.max(.001,dx*dx+dy*dy),0,1),n=dist(p,[q[0]+t*dx,q[1]+t*dy]);if(n<best){best=n;where=i}}if(where>=0){idx=where+1;a.splice(idx,0,L.to(p[0],p[1]))}}
   if(idx<0){if(a.length>=160){v13SetMessage("Maximum 160 points. Remove a point first.",true);return}idx=a.length;a.push(L.to(p[0],p[1]))}
   v13UI.selected=idx;v13UI.drag={id:e.pointerId,idx,dx:point[0]-p[0],dy:point[1]-p[1]};canvas.setPointerCapture(e.pointerId);v13SetMessage("");FD();
  });
@@ -11318,7 +11167,7 @@ function v32BindHandles(svg){
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish)
 }
 
-window.__bodylab={canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
+window.__bodylab={trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
 /*! Bundled license information:
 
 three/build/three.core.js:

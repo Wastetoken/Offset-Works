@@ -1,0 +1,183 @@
+{
+  "state": {
+    "rearFlareR": [
+      [
+        -0.7143,
+        0.2246
+      ],
+      [
+        -0.7056,
+        0.3115
+      ],
+      [
+        -0.7171,
+        0.4112
+      ],
+      [
+        -0.7491,
+        0.5017
+      ],
+      [
+        -0.8029,
+        0.5865
+      ],
+      [
+        -0.8711,
+        0.6541
+      ],
+      [
+        -0.9524,
+        0.7052
+      ],
+      [
+        -1.043,
+        0.7373
+      ],
+      [
+        -1.1427,
+        0.7489
+      ],
+      [
+        -1.2424,
+        0.7375
+      ],
+      [
+        -1.333,
+        0.7055
+      ],
+      [
+        -1.4178,
+        0.6518
+      ],
+      [
+        -1.4855,
+        0.5837
+      ],
+      [
+        -1.5385,
+        0.4984
+      ],
+      [
+        -1.5708,
+        0.4033
+      ],
+      [
+        -1.5805,
+        0.3078
+      ],
+      [
+        -1.5763,
+        0.2511
+      ]
+    ],
+    "rearFlareL": [
+      [
+        -0.7143,
+        0.2246
+      ],
+      [
+        -0.7056,
+        0.3115
+      ],
+      [
+        -0.7171,
+        0.4112
+      ],
+      [
+        -0.7491,
+        0.5017
+      ],
+      [
+        -0.8029,
+        0.5865
+      ],
+      [
+        -0.8711,
+        0.6541
+      ],
+      [
+        -0.9524,
+        0.7052
+      ],
+      [
+        -1.043,
+        0.7373
+      ],
+      [
+        -1.1427,
+        0.7489
+      ],
+      [
+        -1.2424,
+        0.7375
+      ],
+      [
+        -1.333,
+        0.7055
+      ],
+      [
+        -1.4178,
+        0.6518
+      ],
+      [
+        -1.4855,
+        0.5837
+      ],
+      [
+        -1.5385,
+        0.4984
+      ],
+      [
+        -1.5708,
+        0.4033
+      ],
+      [
+        -1.5805,
+        0.3078
+      ],
+      [
+        -1.5763,
+        0.2511
+      ]
+    ]
+  },
+  "parts": [
+    "Rear_Fender_L_Full_Panel",
+    "Rear_Fender_R_Full_Panel"
+  ],
+  "skipped": [
+    {
+      "id": "Front_Fender_L_Full_Panel_Seat",
+      "name": "Front L \u00b7 Full Panel contact",
+      "coverage": 94,
+      "reason": "34 contact samples over 3 mm. Largest gap 31.97 mm. Check outline and placement."
+    },
+    {
+      "id": "Front_Fender_R_Full_Panel_Seat",
+      "name": "Front R \u00b7 Full Panel contact",
+      "coverage": 94,
+      "reason": "34 contact samples over 3 mm. Largest gap 31.97 mm. Check outline and placement."
+    },
+    {
+      "id": "Rear_Fender_L_Full_Panel_Seat",
+      "name": "Rear L \u00b7 Full Panel contact",
+      "coverage": 100,
+      "reason": "2 contact samples over 3 mm. Largest gap 5.55 mm. Check outline and placement."
+    },
+    {
+      "id": "Rear_Fender_R_Full_Panel_Seat",
+      "name": "Rear R \u00b7 Full Panel contact",
+      "coverage": 100,
+      "reason": "2 contact samples over 3 mm. Largest gap 4.5 mm. Check outline and placement."
+    }
+  ],
+  "unchecked": [],
+  "errors": [],
+  "validation": {
+    "right": "",
+    "left": "",
+    "legacy": "",
+    "reversed": ""
+  },
+  "invalid": "Red segment intersects wheel clearance by 49 mm. Move the highlighted segment outward."
+}
