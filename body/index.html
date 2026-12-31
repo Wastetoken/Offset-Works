@@ -27,7 +27,7 @@
 @media(min-width:801px) and (max-width:1120px){.stageTitle{top:91px}.stageTitle p{display:none}.project{display:none}.workbench{grid-template-columns:234px minmax(0,1fr) 238px}.actions button{font-size:11px}.brand small{font-size:8px}.aeroCard small{font-size:9px}.viewbar button{padding:5px 3px}}
 @media(max-width:930px){.actions .offset-photo-open{display:none}}
 @media(max-width:800px){.aeroList{grid-template-columns:repeat(3,1fr)}.aeroCard svg{max-width:72px}}
-#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V32 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
+#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V33 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
 <main class="workbench" id="workbench"><aside class="side left"><div id="leftTabs" class="tabs"><button data-tab="scan" class="active">SCAN</button><button data-tab="kit">KIT</button><button data-tab="shape">SCULPT</button><button data-tab="wheels">WHEELS</button><button class="mobile" id="mobileRight">PARTS →</button></div><div class="scroll" id="leftContent"></div></aside>
 <section class="stage" id="stage"><div id="viewport"></div><div id="blueprint"><canvas id="draft" aria-label="Orthographic scan outline drawing surface"></canvas><div id="bluehelp" class="bluehelp"></div><div id="zoneEditor" class="zone-editor">
  <div class="zone-primary"><label for="zoneSelect">TRACE REGION</label><select id="zoneSelect" aria-label="Select region to outline"></select><button type="button" id="zoneAxles">Axle landmarks</button><button type="button" id="zoneFit" title="Fit to selected outline">Fit region</button><button type="button" id="zoneWhole">Fit vehicle</button></div>
@@ -7858,9 +7858,9 @@ function v6Axis(n,keys){
 }
 // Thickness is on the visible shell itself. Openings are actual missing faces,
 // and every perimeter (including each aperture) has an edge wall.
-function v6Shell(fn,back,normal,nu,nv,holes=[],u0=0,u1=1,extraStations=[]){
+function v6Shell(fn,back,normal,nu,nv,holes=[],u0=0,u1=1,extraStations=[],extraCross=[]){
  const critical=holes.flatMap(h=>roundedApertureKeys(h,"u")).concat(extraStations).map(u=>(u-u0)/(u1-u0)).filter(u=>u>0&&u<1);
- const as=extraStations.length?[...new Set([0,1,...critical,...Array.from({length:nu+1},(_,i)=>i/nu).filter(u=>u>0&&u<1&&critical.every(k=>Math.abs(u-k)>.00015))])].sort((a,b)=>a-b).filter((u,i,a)=>!i||u-a[i-1]>1e-9):v6Axis(nu,critical), bs=v6Axis(nv,holes.flatMap(h=>roundedApertureKeys(h,"v")));
+ const as=extraStations.length?[...new Set([0,1,...critical,...Array.from({length:nu+1},(_,i)=>i/nu).filter(u=>u>0&&u<1&&critical.every(k=>Math.abs(u-k)>.00015))])].sort((a,b)=>a-b).filter((u,i,a)=>!i||u-a[i-1]>1e-9):v6Axis(nu,critical), bs=v6Axis(nv,holes.flatMap(h=>roundedApertureKeys(h,"v")).concat(extraCross));
  let vertices=[],uv=[],idx=[],grid=[],count=as.length*bs.length,wide=as.length;
  for(let layer=0;layer<2;layer++)for(let y=0;y<bs.length;y++)for(let x=0;x<as.length;x++){
   const u=bA(u0,u1,as[x]),v=bs[y],p=(layer?back:fn)(u,v);vertices.push(p.x,p.y,p.z);uv.push(u*9,v*3);
@@ -8738,7 +8738,7 @@ const v22CanardReference={"t":[0.0,0.04,0.08,0.14,0.22,0.34,0.48,0.62,0.76,0.86,
 // section atlas is the initial geometry; edits are added in physical mm.
 const v32CanardStations=7;
 function v32BladeDefault(p,slot){
- return {surface:"Clean plate",enabled:slot<Math.round(p.count||1),reach:p.reach||125,length:Math.min(720,Math.max(270,(p.length||195)*1.8)),height:0,rootRise:50,endReach:0,flange:12,thickness:3,attack:22,sweep:55,cup:0,fence:0,width:Array(7).fill(0),rearward:Array(7).fill(0),rise:Array(7).fill(0),mount:Array(7).fill(0),section:Array(7).fill(0),mountRange:[0,1]};
+ return {surface:"Clean plate",enabled:slot<Math.round(p.count||1),reach:p.reach||125,length:Math.min(720,Math.max(270,(p.length||195)*1.8)),height:0,rootRise:50,endReach:0,flange:12,thickness:3,attack:22,sweep:55,cup:0,fence:0,width:Array(7).fill(0),rearward:Array(7).fill(0),rise:Array(7).fill(0),mount:Array(7).fill(0),section:Array(7).fill(0),mountRange:[0,1],mountCurve:null,mountRoll:[0,0,40,82],edgeCurve:null,outerSupport:false};
 }
 function v32CleanEditor(editor,p){
  if(!editor||typeof editor!=='object')return null;
@@ -8753,6 +8753,10 @@ function v32CleanEditor(editor,p){
    for(const [key,[lo,hi]] of Object.entries(limits))if(Array.isArray(src[key]))d[key]=d[key].map((n,j)=>Number.isFinite(src[key][j])?kA(src[key][j],lo,hi):0);
   }
   if(src&&Array.isArray(src.mountRange)&&src.mountRange.length===2&&src.mountRange.every(Number.isFinite)){const a=kA(src.mountRange[0],0,.96),b=kA(src.mountRange[1],a+.02,1);d.mountRange=[a,b]}
+  if(Array.isArray(src?.mountCurve)&&src.mountCurve.length===4&&src.mountCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.mountCurve=src.mountCurve.map(p=>[kA(p[0],0,10),kA(p[1],-2,10),kA(p[2],-20,20)]);
+  if(Array.isArray(src?.mountRoll)&&src.mountRoll.length===4&&src.mountRoll.every(Number.isFinite))d.mountRoll=src.mountRoll.map(n=>kA(n,-30,105));
+  if(Array.isArray(src?.edgeCurve)&&src.edgeCurve.length===4&&src.edgeCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.edgeCurve=src.edgeCurve.map(p=>[kA(p[0],0,10),kA(p[1],-2,10),kA(p[2],-20,20)]);
+  if(typeof src?.outerSupport==="boolean")d.outerSupport=src.outerSupport;
   d.section[0]=0; // attachment-side cross-section stays welded to the flange
   e[side].push(d);
  }
@@ -8765,8 +8769,8 @@ function v32Blade(p,side,slot){
 }
 function v32StationValue(values,u){
  const t=kA(u,0,1)*(values.length-1),i=Math.min(values.length-2,Math.floor(t)),v=t-i;
- // C1 curve with bounded ordinates. Smooth transitions without overshoot.
- return bA(values[i],values[i+1],v*v*(3-2*v));
+ // Linear between explicit stations; no automatic tangent or ease.
+ return bA(values[i],values[i+1],v);
 }
 
 // Precision-fit output can trim a blade after the authored surface is built.
@@ -8777,10 +8781,17 @@ function v32FinalHandles(parts,car){
   const part=parts.find(p=>p.id===r.id),g=part?.group.children[0]?.geometry,pa=g?.attributes.position;if(!pa?.count)continue;
   const copy=g.clone(),bvh=new car.body.bvh.constructor(copy);
   const nearest=p=>{const h=bvh.closestPointToPoint(hA(...p));return h?{at:h.point.toArray(),gap:h.distance*1000}:{at:p,gap:0}};
-  r.fitTrimMm=r.editHandles.map(h=>{const tip=nearest(h.tip),root=nearest(h.root);h.tip=tip.at;h.root=root.at;return tip.gap});copy.dispose();
+  r.fitTrimMm=r.editHandles.map(h=>{const tip=nearest(h.tip),root=nearest(h.root);h.tip=tip.at;h.root=root.at;return tip.gap});
+  if(r.linearSamples){
+   r.linearTrimMm=r.linearSamples.map(p=>nearest(p).gap);
+   const misses=r.linearSamples.filter((p,i)=>r.linearTrimMm[i]>4);
+   if(misses.length){car.generationSkipped??=[];car.generationSkipped.push({id:r.id,name:"Straight edge trim · "+r.id,coverage:Math.round(100*(r.linearSamples.length-misses.length)/r.linearSamples.length),reason:"The straight authored edge was trimmed by fit clearance. Red marks identify the removed edge sections.",issuePoints:misses.map(p=>({point:p,reason:"Authored edge trimmed"}))});}
+  }
+  copy.dispose();
  }
 }
 
+function v33Bezier(points,u){const v=1-u;return points[0].clone().multiplyScalar(v*v*v).addScaledVector(points[1],3*v*v*u).addScaledVector(points[2],3*v*u*u).addScaledVector(points[3],u*u*u)}
 function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  const originalP=p,custom=v32Blade(p,side,slot);
  if(custom&&!custom.enabled)return railOnly?[]:null;
@@ -8793,6 +8804,8 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  const fenders=parts.filter(q=>q.family==="frontFlare"&&q.id.includes("_"+key+"_")&&/(Full_Panel|Leading_Return|Blister|_1)$/.test(q.id)&&!Q.hidden[q.id]);
  const tree=q=>({id:q.id,kind:q.family==="frontFlare"?"fender":"bumper",bvh:new car.body.bvh.constructor(q.group.children[0].geometry.clone()),box:q.box});
  const colliders=[...fascia,...fenders].map(tree),ray=car.ray.clone();
+ const lips=custom?.mountCurve?parts.filter(q=>q.family==="splitter"&&!Q.hidden[q.id]&&q.group.children[0]?.geometry).map(q=>({...tree(q),kind:"lip"})):[];
+ const curveColliders=[...colliders,...lips];
  const seamZ=fenders.length?Math.max(...fenders.map(q=>q.box.max.z)):wheel+mark.fArch+.045;
  const bumperMax=fascia.length?Math.max(...fascia.map(q=>q.box.max.z)):car.max.z;
  let lo=limit+.014-(custom?custom.endReach*.001:0),hi=bumperMax-.025;
@@ -8833,7 +8846,71 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  // Longitudinal length expands to a real seam rather than terminating
  // at an arbitrary 310 mm maximum. p.length controls the forward tongue.
  const railCandidates=[],step=.008;
- for(const onset of (hi-lo>=.10?[-1,.20,.34,.56,.68]:[]))
+ let curveMiss=[];
+ if(custom?.mountCurve){
+  const points=custom.mountCurve.map(q=>hA(side*q[0],q[1],q[2]));
+  const near=(point,kind=null)=>{
+   let best=null;
+   for(const c of curveColliders){
+    if(kind&&c.kind!==kind)continue;
+    const hit=c.bvh.closestPointToPoint(point);
+    if(!hit||side*hit.point.x<-.001)continue;
+    if(!best||hit.distance<best.distance)best={id:c.id,kind:c.kind,q:hit.point.clone(),distance:hit.distance};
+   }
+   return best;
+  };
+  // The author sets a true cubic Bézier path. Snap to closest actual
+  // bumper/fender/lip triangles with a finite tolerance. A lip station
+  // uses its horizontal top rather than a fictional vertical flange.
+  const count=Math.max(56,Math.ceil(points[0].distanceTo(points[1])*100+points[1].distanceTo(points[2])*100+points[2].distanceTo(points[3])*100));
+  let run=[],runs=[];
+  const flush=()=>{if(run.length>=2&&run[0].q.distanceTo(run.at(-1).q)>.009)runs.push(run);run=[];};
+  for(let i=0;i<=count;i++){
+   const u=i/count,target=v33Bezier(points,u),hit=near(target);
+   if(!hit||hit.distance>.090){curveMiss.push({point:target.toArray(),reason:"S-curve point has no nearby attachment"});flush();continue}
+   const tangent=v33Bezier(points,Math.min(1,u+.01)).sub(v33Bezier(points,Math.max(0,u-.01)));
+   const outward=hA(-side*tangent.z,0,side*tangent.x).normalize();
+   if(outward.lengthSq()<.1)outward.set(side,0,0);
+   if(outward.x*side<0)outward.negate();
+   let flangeGoal=hit.q.clone().add(hA(0,flange,0));
+   if(hit.kind==="lip")flangeGoal=hit.q.clone().addScaledVector(outward,-flange);
+   const f=near(flangeGoal,hit.kind);
+   if(!f||f.distance>.045){curveMiss.push({point:hit.q.toArray(),reason:"No adjacent flange contact"});flush();continue}
+   const q={...hit,f:f.q,u,outward};
+   if(run.length){
+    const prev=run.at(-1),middle=prev.q.clone().lerp(q.q,.5),m=near(middle);
+    if(!m||m.distance>.014||prev.q.distanceTo(q.q)>.063){curveMiss.push({point:middle.toArray(),reason:"Mounting seam is discontinuous"});flush()}
+    else if(prev.q.distanceTo(q.q)<.0009)continue;
+   }
+   run.push(q);
+  }
+  flush();
+  // A hand-authored blade may span an actual gap between mounting pads.
+  // Join only neighboring measured runs; count the intervening material
+  // as free span, never as supported mounting length. Red marks remain.
+  const assembled=[];
+  for(const run of runs){
+   const old=assembled.at(-1);
+   if(!old){assembled.push(run.slice());continue}
+   const a=old.at(-1),b=run[0],distance=a.q.distanceTo(b.q);
+   if(distance>.20||b.u-a.u>.23){assembled.push(run.slice());continue}
+   if(distance>.001){
+    const n=Math.max(2,Math.ceil(distance/.009));
+    for(let j=1;j<n;j++){const t=j/n;old.push({q:a.q.clone().lerp(b.q,t),f:a.f.clone().lerp(b.f,t),outward:a.outward.clone().lerp(b.outward,t).normalize(),u:bA(a.u,b.u,t),kind:"span",id:"Free span"})}
+    curveMiss.push({point:a.q.clone().lerp(b.q,.5).toArray(),reason:"Free span between supported mount pads"});
+   }
+   old.push(...run)
+  }
+  for(const rail of assembled){
+   let length=0,lengths={bumper:0,fender:0,lip:0,body:0,span:0};
+   for(let i=1;i<rail.length;i++){const d=rail[i].q.distanceTo(rail[i-1].q);length+=d;if(rail[i].kind===rail[i-1].kind)lengths[rail[i].kind]+=d}
+   if(length<.045)continue;
+   railCandidates.push({rail,length,lengths,score:length,manual:true,wrap:lengths.fender>=.025&&lengths.bumper>=.025,fallback:false,start:rail[0].q.y,requestedStart:points[0].y,rise:rail.at(-1).q.y-rail[0].q.y});
+  }
+  // No auto rail may override the user's curve; absent support stays red.
+  if(!railCandidates.length&&!railOnly){car.v33CurveMiss??={};car.v33CurveMiss[side+"_"+slot]=curveMiss;}
+ }
+ for(const onset of (!custom?.mountCurve&&hi-lo>=.10?[-1,.20,.34,.56,.68]:[]))
  for(const rise of custom?[desiredRise*.72,desiredRise,desiredRise*.48,Math.max(.015,desiredRise+.03),.055,.105,.215,.015]:[donor.rise*.72,donor.rise,.055,.105,.155,.215,.285,.015])
  for(const bias of [0,-.025,.025,-.055,.055,-.09,.09,-.135,.135,.18,-.17,.225]){
   const start=kA(targetY+bias,d.floor+.024,Math.min(car.H*.53,d.topY-.012));
@@ -8867,7 +8944,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
   }
   finish()
  }
- if(!railCandidates.length&&custom){
+ if(!railCandidates.length&&custom&&!custom.mountCurve){
   // No full wrap at any regular placement. Build a narrow, local rail on
   // actual generated or retained stock triangles. Every flange and
   // between-station sample must touch; never bridge an unsupported gap.
@@ -8954,7 +9031,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  // lower rail independently can steal the upper mount from the fender.
  // Preserve a real pair of landing rails and reserve the vertical gap.
  let chosen=railCandidates[0];
- if(slot===0&&slots>1&&(!custom||v32Blade(originalP,side,1)?.enabled)){
+ if(!custom?.mountCurve&&slot===0&&slots>1&&(!custom||v32Blade(originalP,side,1)?.enabled)){
   const upper=fittedFrontCanard(car,mark,parts,r,side,1,originalP,Q,true);
   const above=(lower,higher)=>{
    const L=lower.rail,H=higher.rail;
@@ -8966,7 +9043,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  }
  const rail=chosen.rail,length=chosen.length;
  const width=Math.max(.018,Math.min(requested,length*(custom ? .95 : .58),car.bodyW*(custom ? .22 : .14)));
- const thickness=custom?custom.thickness*.001:kA($A(Q.thickness),.002,.0045),attack=Oo(kA(p.attack,custom?-20:0,55)-22),cup=($A(p.cup)-.020)*.42+($A(p.tipFence)-.013)*.35;
+ const thickness=custom?custom.thickness*.001:kA($A(Q.thickness),.002,.0045),attack=Oo(kA(p.attack,custom?-20:0,55)-22),cup=custom?.surface==="Clean plate"?$A(p.cup)*.42+$A(p.tipFence)*.35:($A(p.cup)-.020)*.42+($A(p.tipFence)-.013)*.35;
  // The root rail stays on exact fascia/fender triangle contacts. A
  // smoothed outer rail absorbs scan edge irregularity without twisting
  // the free surface along every local change in the body's tangent.
@@ -8974,25 +9051,34 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  for(let iter=0;iter<(custom?100:18);iter++){const old=smooth.map(q=>q.clone());for(let j=1;j<old.length-1;j++)smooth[j].copy(old[j-1]).addScaledVector(old[j],2).add(old[j+1]).multiplyScalar(.25)}
  const at=u=>{
   const f=kA(u,0,1)*(rail.length-1),j=Math.min(rail.length-2,Math.floor(f)),t=f-j;
-  return {q:rail[j].q.clone().lerp(rail[j+1].q,t),f:rail[j].f.clone().lerp(rail[j+1].f,t),outer:smooth[j].clone().lerp(smooth[j+1],t)}
+  return {q:rail[j].q.clone().lerp(rail[j+1].q,t),f:rail[j].f.clone().lerp(rail[j+1].f,t),outer:smooth[j].clone().lerp(smooth[j+1],t),outward:chosen.manual?rail[j].outward.clone().lerp(rail[j+1].outward,t).normalize():null,kind:rail[j].kind,curveU:chosen.manual?bA(rail[j].u,rail[j+1].u,t):u}
  };
  const rawSection=(u,v,back=false)=>{
-  const {q,f,outer}=at(u),section=rowAt(u);
+  const {q,f,outer,outward,kind}=at(u),section=rowAt(u);
   // Root flange follows the actual host; the concave carbon laminate
   // then starts at its bottom. The blade spans the measured donor cross
   // section, NOT a rotated tangent strip. Front and rear taper from
   // the modeled outline, and the return grows in the same proportion.
   if(v<.12){
    const t=1-v/.12,flangeTaper=.48+.52*tC(u/.24);
+   if(chosen.manual&&kind==="lip")return q.clone().lerp(f,t).add(hA(0,back?-.00045:.002,0));
+   if(chosen.manual)return q.clone().lerp(f,t).addScaledVector(outward,back?-.00045:.002);
    return q.clone().lerp(f,t*flangeTaper).add(hA(side*(back?-.00045:.002),0,0));
   }
-  const t=(v-.12)/.88,clean=custom?.surface==="Clean plate",span=width*(clean?(.10+.90*Math.sin(Math.PI*u)**.65):section[1]*bA(.20,1,tC(u/.035))*bA(.42,1,tC((1-u)/.045))),mode=clean?1:p.form==="Original"?.82:p.form==="Fin"?.94:1;
+  const t=(v-.12)/.88,clean=custom?.surface==="Clean plate",span=width*(clean?v32StationValue([.10,.68,.94,1,.94,.68,.10],u):section[1]*bA(.20,1,tC(u/.035))*bA(.42,1,tC((1-u)/.045))),mode=clean?1:p.form==="Original"?.82:p.form==="Fin"?.94:1;
   let i=0;while(i<st.length-2&&t>st[i+1])i++;
   const zt=kA((t-st[i])/(st[i+1]-st[i]),0,1);
   const ya=section[2+i],yb=section[3+i],pa=section[2+Math.max(0,i-1)],pb=section[2+Math.min(st.length-1,i+2)],
    da=(yb-pa)*.5,db=(pb-ya)*.5,ordinate=bA(ya,yb,zt*zt*(3-2*zt))+da*zt*(zt-1)*(zt-1)+db*zt*zt*(zt-1);
   const customSpan=custom?kA(span*mode+v32StationValue(custom.width,u)*.001,.004,.36):span*mode;
-  const x=customSpan*t,dy=(clean?0:ordinate*width)+Math.tan(attack)*(custom?customSpan:span)*t*.45+cup*tC((t-.45)/.55)*tC(u/.55)+(custom?(v32StationValue(custom.rise,u)*tC(t)+v32StationValue(custom.section,t))*.001:0);
+  if(chosen.manual){
+   const ext=customSpan*t,dy=Math.tan(attack)*ext*.45+cup*tC((t-.45)/.55)*tC(u/.55)+(v32StationValue(custom.rise,u)*t+v32StationValue(custom.section,t))*.001;
+   const sweep=-($A(p.sweep)-.055)*.23*u*t-v32StationValue(custom.rearward,u)*.001*t;
+   const a=q.clone().addScaledVector(outward,ext+.0015).add(hA(0,dy-(back?thickness*Math.min(1,t/.12):0),sweep));
+   if(kind==="lip")a.y+=.002;
+   return a;
+  }
+  const x=customSpan*t,dy=(clean?0:ordinate*width)+Math.tan(attack)*(custom?customSpan:span)*t*.45+cup*tC((t-.45)/.55)*tC(u/.55)+(custom?(v32StationValue(custom.rise,u)*t+v32StationValue(custom.section,t))*.001:0);
   const weight=tC(t/(custom ? .38 : .85))*.90,ex=Math.max(.0015,x+side*(outer.x-q.x)*weight);
   const y=dy+(outer.y-q.y)*weight;
   // Source ordinates are measured at constant longitudinal stations.
@@ -9019,7 +9105,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  const relief=Array.from({length:rail.length},(_,i)=>{
   const u=i/(rail.length-1);
   return Array.from({length:nWidth+1},(_,j)=>{
-   if(!j)return [0,0];
+   if(!j||chosen.manual)return [0,0];
    const t=j/nWidth,v=.12+.88*t,p=rawSection(u,v,true);
    const lift=Math.max(0,Math.max(d.floor+.014,floorAt(p.x,p.z)+.005)-p.y);
    p.y+=lift;
@@ -9044,7 +9130,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
   for(let it=0;it<18;it++){const old=loPass.map(v=>v.slice());for(let i=1;i<loPass.length-1;i++)for(let k=0;k<2;k++)loPass[i][k]=Math.max(envelopes[i][k],old[i-1][k]*.25+old[i][k]*.5+old[i+1][k]*.25)}
   for(let i=0;i<field.length;i++)for(let j=1;j<=nWidth;j++)for(let k=0;k<2;k++)field[i][j][k]=Math.max(field[i][j][k],loPass[i][k]*tC(j/nWidth/.50));
  }
- const section=(u,v,back=false)=>{
+ const fittedSection=(u,v,back=false)=>{
   const p=rawSection(u,v,back);
   if(v>.12){
    const t=(v-.12)/.88,f=u*(field.length-1),i=Math.min(field.length-2,Math.floor(f)),a=f-i,g=t*nWidth,j=Math.min(nWidth-1,Math.floor(g)),b=g-j;
@@ -9053,7 +9139,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
    // Precision pass on the actual tessellated exposed plate. The
    // smoothed field does the bulk of the work; this removes sub-grid
    // residuals without transferring a whole panel's contour into it.
-   if(t>.018){
+   if(t>.018&&!chosen.manual){
     const safeY=Math.max(d.floor+.014,floorAt(p.x,p.z)+.005);
     p.y=Math.max(p.y,safeY+(back?0:thickness));
     const host=sample(p.z,p.y);
@@ -9062,8 +9148,83 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
   }
   return p
  };
+ // Linear authoring: seven outside control nodes connected by straight
+ // segments. Each exposed panel is a ruled strip. Only the narrow
+ // mounting transition follows the detailed body scan. Clearance runs at
+ // station ends instead of displacing every vertex into a ripple.
+ const manualPts=chosen.manual?custom.mountCurve.map(p=>hA(side*p[0],p[1],p[2])):null;
+ const firstCurveU=chosen.manual?rail[0].u:0,lastCurveU=chosen.manual?rail.at(-1).u:1;
+ const normalizeCurveU=u=>kA((u-firstCurveU)/Math.max(.001,lastCurveU-firstCurveU),0,1);
+ const fairPts=manualPts?(()=>{
+  const p0=rail[0].q.clone(),p3=rail.at(-1).q.clone();let aa=0,ab=0,bb=0,ap=hA(0,0,0),bp=hA(0,0,0);
+  for(const r of rail){const u=normalizeCurveU(r.u),v=1-u,a=3*v*v*u,b=3*v*u*u,w=r.kind==="span"?.12:1;
+   const target=r.q.clone().addScaledVector(p0,-v*v*v).addScaledVector(p3,-u*u*u);
+   aa+=w*a*a;ab+=w*a*b;bb+=w*b*b;ap.addScaledVector(target,w*a);bp.addScaledVector(target,w*b)
+  }
+  const det=aa*bb-ab*ab;if(Math.abs(det)<1e-9)return manualPts;
+  return [p0,ap.clone().multiplyScalar(bb).addScaledVector(bp,-ab).multiplyScalar(1/det),bp.clone().multiplyScalar(aa).addScaledVector(ap,-ab).multiplyScalar(1/det),p3]
+ })():null;
+ const scalarBezier=(values,u)=>{const v=1-u;return values[0]*v*v*v+3*values[1]*v*v*u+3*values[2]*v*u*u+values[3]*u*u*u};
+ const rollAt=u=>Oo(scalarBezier(custom.mountRoll,u));
+ const planNormal=u=>{let d=v33Bezier(fairPts,Math.min(1,u+.01)).sub(v33Bezier(fairPts,Math.max(0,u-.01))),n=hA(-side*d.z,0,side*d.x).normalize();if(n.x*side<0)n.negate();if(n.lengthSq()<.1)n.set(side,0,0);return n};
+ const tipCurve=manualPts?(custom.edgeCurve?custom.edgeCurve.map(p=>hA(side*p[0],p[1],p[2])):fairPts.map((p,i)=>{const u=i/3,n=planNormal(u),roll=Oo(custom.mountRoll[i]),span=width*[.06,1,1,.08][i];return p.clone().addScaledVector(n,.008+span*Math.cos(roll)).add(hA(0,span*Math.sin(roll),0))})):null;
+ const linear=custom&&!chosen.manual?Array.from({length:7},(_,i)=>{
+  const u=i/6,root=at(u).q,front=fittedSection(u,1,false),back=fittedSection(u,1,true);
+  front.y=Math.max(front.y,back.y+thickness);back.copy(front).y-=thickness;
+  const rootFront=rawSection(u,.12,false),rootBack=rawSection(u,.12,true);
+  return {root,front,back,rootFront,rootBack};
+ }):null;
+ const linearAt=(u,key)=>{const n=kA(u,0,1)*6,i=Math.min(5,Math.floor(n));return linear[i][key].clone().lerp(linear[i+1][key],n-i)};
+ const section=(u,v,back=false)=>{
+  if(manualPts){
+   if(v<=.12)return rawSection(u,v,back);
+   const t=kA((v-.12)/.88,0,1),w=normalizeCurveU(at(u).curveU),n=planNormal(w),roll=rollAt(w);
+   const base=v33Bezier(fairPts,w),end=v33Bezier(tipCurve,w);
+   const ext=v32StationValue(custom.width,u)*.001;
+   end.addScaledVector(n,Math.cos(roll)*ext).y+=Math.sin(roll)*ext+v32StationValue(custom.rise,u)*.001;
+   end.z-=v32StationValue(custom.rearward,u)*.001+($A(custom.sweep)-.055)*.23*w;
+   const a=base.clone().lerp(end,t),tangent=v33Bezier(fairPts,Math.min(1,w+.01)).sub(v33Bezier(fairPts,Math.max(0,w-.01))),span=end.clone().sub(base);
+   const thickNormal=tangent.clone().cross(span).normalize();if(thickNormal.y<0)thickNormal.negate();if(thickNormal.lengthSq()<.1)thickNormal.set(0,1,0);
+   // Explicit attack and cross-section controls only; no per-vertex host relief.
+   a.addScaledVector(thickNormal,v32StationValue(custom.section,t)*.001+Math.tan(attack)*width*t*.45+(custom.cup*.001)*Math.max(0,(t-.45)/.55)+(custom.fence*.001)*Math.max(0,(t-.80)/.20));
+   if(back)a.addScaledVector(thickNormal,-thickness*Math.min(1,t/.12));
+   const mount=rawSection(u,.12,back),ideal=base.clone();
+   if(back)ideal.addScaledVector(thickNormal,0);
+   a.addScaledVector(mount.sub(ideal),Math.max(0,1-t/.14));
+   return a;
+  }
+  if(!linear)return fittedSection(u,v,back);
+  if(v<=.12)return rawSection(u,v,back);
+  const t=kA((v-.12)/.88,0,1),inner=linearAt(u,back?"rootBack":"rootFront"),tip=linearAt(u,back?"back":"front");
+  const a=inner.clone().lerp(tip,t);
+  const realRoot=rawSection(u,.12,back),neck=Math.max(0,1-t/.16);
+  a.addScaledVector(realRoot.sub(inner),neck);
+  if(t<1){
+   // Explicit transverse section offsets. Preserve chosen endpoints.
+   let bend=(v32StationValue(custom.section,t)-t*custom.section[6])*.001;
+   const shape=(w,j)=>{const ss=rawSection(w,.12+.88*j,false),lo=rawSection(w,.12,false),hi=rawSection(w,1,false);return ss.y-bA(lo.y,hi.y,j)-(v32StationValue(custom.section,j)-j*custom.section[6])*.001};
+   if(custom.surface!=="Clean plate"||custom.cup||custom.fence){
+    const f=kA(u,0,1)*6,i=Math.min(5,Math.floor(f)),q=kA(t,0,1)*6,j=Math.min(5,Math.floor(q));
+    const val=w=>bA(shape(w,j/6),shape(w,(j+1)/6),q-j);
+    bend+=bA(val(i/6),val((i+1)/6),f-i);
+   }
+   a.y+=bend;
+  }
+  return a;
+ };
  const editHandles=custom?Array.from({length:7},(_,i)=>{const u=i/6,root=at(u).q,tip=section(u,1);return {u,root:root.toArray(),tip:tip.toArray()}}):null;
- return {section,report:{side,slot,front:true,length,width,flange,rise:cup,root:rail.map(v=>v.q.toArray()),rootHosts:rail.map(v=>v.id),donorSection:donor.type,reliefMm:[Math.max(...field.flatMap(r=>r.map(v=>v[0])))*1000,Math.max(...field.flatMap(r=>r.map(v=>v[1])))*1000],mountLengths:chosen.lengths,wheelLimit:limit,installed:!!fascia.length,wrap:!chosen.fallback||chosen.wrap,fallback:!!chosen.fallback,custom:!!custom,editHandles,editValues:custom?{width:custom.width.slice(),rearward:custom.rearward.slice(),rise:custom.rise.slice(),mount:custom.mount.slice()}:null,mountRange:custom?[kA((hi-rail[0].q.z)/(hi-lo),0,.96),kA((hi-rail.at(-1).q.z)/(hi-lo),.02,1)]:null,requestedLength:custom?.length??null,mountShiftMm:custom?(chosen.start-chosen.requestedStart)*1000:0,thicknessMm:thickness*1000}};
+ let support=null;
+ if(chosen.manual&&custom.outerSupport&&lips.length){
+  const tops=[section(.78,.58),section(.90,.58)],bases=tops.map(q=>{
+   let best=null;for(const lip of lips){const target=hA(q.x,lip.box.max.y,q.z),hit=lip.bvh.closestPointToPoint(target);if(hit&&(!best||hit.distance<best.distance))best=hit}
+   return best&&best.distance<.16?best.point.clone():null
+  });
+  if(bases.every(Boolean)&&tops.every((q,i)=>q.y-bases[i].y>.025)){
+   support={top:tops.map(q=>q.toArray()),base:bases.map(q=>q.toArray()),normal:planNormal(.84).toArray(),thickness:Math.max(.002,Math.min(.006,thickness))}
+  }else curveMiss.push({point:tops[0].toArray(),reason:"Outer support cannot reach lower lip"});
+ }
+ const linearSamples=custom&&!chosen.manual?Array.from({length:6},(_,i)=>[.25,.5,.75].map(t=>section((i+t)/6,1).toArray())).flat():null;
+ return {section,report:{side,slot,front:true,length,width,flange,rise:cup,root:rail.map(v=>v.q.toArray()),rootHosts:rail.map(v=>v.id),donorSection:donor.type,reliefMm:[Math.max(...field.flatMap(r=>r.map(v=>v[0])))*1000,Math.max(...field.flatMap(r=>r.map(v=>v[1])))*1000],mountLengths:chosen.lengths,wheelLimit:limit,installed:!!fascia.length,wrap:chosen.manual?chosen.wrap:!chosen.fallback||chosen.wrap,fallback:!!chosen.fallback,manual:!!chosen.manual,curveMiss,support,edgeControls:tipCurve?.map(p=>p.toArray()),custom:!!custom,linearSamples,editHandles,editValues:custom?{width:custom.width.slice(),rearward:custom.rearward.slice(),rise:custom.rise.slice(),mount:custom.mount.slice()}:null,mountRange:custom?[kA((hi-rail[0].q.z)/(hi-lo),0,.96),kA((hi-rail.at(-1).q.z)/(hi-lo),.02,1)]:null,requestedLength:custom?.length??null,mountShiftMm:custom?(chosen.start-chosen.requestedStart)*1000:0,thicknessMm:thickness*1000}};
 }
 function fittedCanard(car,mark,parts,r,side,slot,p,front,Q){
  if(front)return fittedFrontCanard(car,mark,parts,r,side,slot,p,Q);
@@ -9896,7 +10057,7 @@ for(let j=0;j<slots.length;j++){
  };
  o("Front_Lip_Endplate_"+h,"Splitter fence "+h,"splitter",fence,hA(T,0,0),r.supportStat,{nu:8*(rail.length-1),nv:4,thickness:.003})
 }}if(Q.enabled.canards){
- P.canardFit=[];
+ P.canardFit=[];P.v33CurveMiss={};
  const p={...v6CanardDefaults,...Q.canards};
  for(const front of [true,false]){
   if(!front&&!p.rear)continue;const bumper=j[front?1:-1];if(!bumper)continue;
@@ -9904,10 +10065,14 @@ for(let j=0;j<slots.length;j++){
    if(front&&p.editor?.active&&!v32Blade(p,side,slot)?.enabled)continue;
    const id=front?"Canard_"+key+"_"+(slot+1):"Canard_Rear_"+key;
    const blade=fittedCanard(P,A,C,bumper,side,slot,p,front,Q);
-   if(!blade){g.push({id,name:"Fitted canard "+key,coverage:0,reason:"No continuous bumper-to-fender mounting rail at this height (inspect front kit seam and tire clearances)"});continue}
+   if(!blade){const missed=P.v33CurveMiss?.[side+"_"+slot];g.push({id,name:"Fitted canard "+key,coverage:0,reason:missed?"S-curve has no continuous supported rail at this placement.":"No continuous bumper-to-fender mounting rail at this height (inspect front kit seam and tire clearances)",issuePoints:missed});continue}
    const {section,report}=blade;P.canardFit.push({id,...report});
+   if(report.manual&&report.curveMiss?.length)g.push({id,name:"S-curve attachment · "+id,coverage:Math.round(100*report.root.length/(report.root.length+report.curveMiss.length)),reason:"The requested S-curve crosses unsupported sections. Red marks identify gaps or unsupported free spans; only measured host pads count as mount contact.",issuePoints:report.curveMiss});
    if(front&&report.fallback&&!report.wrap)g.push({id,name:"Partial mount · "+id,coverage:100,reason:"A continuous supported local rail is available; no complete bumper-to-fender wrap exists at this placement. The blade is editable on the supported host. Inspect the rail end.",issuePoints:[{point:report.root.at(-1),reason:"Supported mounting rail ends here"}]});
-   o(id,(front?"Formed front canard ":"Formed rear corner blade ")+key+(front?" · "+(slot+1):""),"canards",(u,v)=>section(u,v),hA(0,1,0),Dz(1,1),{makeGeometry:()=>v6Shell((u,v)=>section(u,v),(u,v)=>section(u,v,true),hA(0,1,0),front?Math.max(72,report.root.length*2):48,25,[],0,1,front?report.root.map((_,i)=>i/(report.root.length-1)):[]),minCoverage:100});
+   o(id,(front?"Formed front canard ":"Formed rear corner blade ")+key+(front?" · "+(slot+1):""),"canards",(u,v)=>section(u,v),hA(0,1,0),Dz(1,1),{makeGeometry:()=>v6Shell((u,v)=>section(u,v),(u,v)=>section(u,v,true),hA(0,1,0),front?Math.max(72,report.root.length*2):48,25,[],0,1,front?report.root.map((_,i)=>i/(report.root.length-1)).concat(report.custom?Array.from({length:7},(_,i)=>i/6):[]):[],report.custom?[.12,.12+.88*.16,...Array.from({length:7},(_,i)=>.12+.88*i/6)]:[]),minCoverage:100});
+   if(report.support){const s=report.support,T=s.top.map(p=>hA(...p)),B=s.base.map(p=>hA(...p)),N=hA(...s.normal),fn=(u,v,back=false)=>B[0].clone().lerp(B[1],u).lerp(T[0].clone().lerp(T[1],u),v).addScaledVector(N,(back?-.5:.5)*s.thickness);
+    o(id+"_Support","Canard outer support "+key,"canards",(u,v)=>fn(u,v),N,Dz(1,1),{makeGeometry:()=>v6Shell((u,v)=>fn(u,v),(u,v)=>fn(u,v,true),N,12,8),minCoverage:100});
+   }
   }
  }
 }
@@ -10923,8 +11088,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&v31Inspection&&!doc
 
 // V32: viewport authoring overlay is screen-space SVG, never scene geometry.
 // Both drag handles and numerical controls write the same saved recipe.
-var v32UI={slot:0,side:'L',mode:'width',station:3,handles:true,drag:null,plotDrag:null};
-const v32Modes={width:{name:'Projection',axis:'x',lo:-180,hi:200},rearward:{name:'Sweep',axis:'z',lo:-100,hi:180},rise:{name:'Tip rise',axis:'y',lo:-100,hi:180},mount:{name:'Mount rail',axis:'y',lo:-80,hi:80},section:{name:'Cross-section',axis:'none',lo:-70,hi:100}};
+var v32UI={slot:0,side:'L',mode:'curve',station:3,handles:true,drag:null,plotDrag:null};
+const v32Modes={curve:{name:'S-curve mount',axis:'curve',lo:0,hi:1},width:{name:'Projection',axis:'x',lo:-180,hi:200},rearward:{name:'Sweep',axis:'z',lo:-100,hi:180},rise:{name:'Tip rise',axis:'y',lo:-100,hi:180},mount:{name:'Mount rail',axis:'y',lo:-80,hi:80},section:{name:'Cross-section',axis:'none',lo:-70,hi:100}};
 function v32Selected(){const e=IQ.canards.editor;return e?.active?e[e.mirror?'L':v32UI.side][v32UI.slot]:null;}
 function v32SyncMirror(){const e=IQ.canards.editor;if(e?.mirror)e.R=JSON.parse(JSON.stringify(e.L));}
 function v32Start(){
@@ -10934,6 +11099,105 @@ function v32Start(){
  IQ.enabled.canards=true;v32SyncMirror();UB();Jl();mC();
 }
 function v32OpenCanard(){GD='shape';OP='canards';vE();v32Start();}
+// Four independent Bézier points, in real vehicle coordinates.
+// Top-plan graph and on-car handles share the same persistent recipe.
+let v33Point=0,v33Drag=null,v33Target="mount",v33Projection="front";
+function v33Points(b=v32Selected()){return v33Target==="edge"?b?.edgeCurve:b?.mountCurve}
+function v33InitEdge(){
+ const b=v32Selected(),r=v32Report();if(!b||b.edgeCurve)return;
+ if(r?.edgeControls?.length===4)b.edgeCurve=r.edgeControls.map(p=>[Math.abs(p[0]),p[1],p[2]]);
+ else if(b.mountCurve)b.edgeCurve=b.mountCurve.map((p,i)=>[p[0]+.025+[0,.12,.11,0][i],p[1]+[0,.02,.08,.04][i],p[2]+.025]);
+ v32SyncMirror();UB();Jl()
+}
+function v33InitCurve(){
+ const b=v32Selected();if(!b||b.mountCurve)return;
+ const r=v32Report(),root=r?.root;
+ if(root?.length>3){b.mountCurve=[0,1/3,2/3,1].map(t=>{const p=root[Math.round(t*(root.length-1))];return [Math.abs(p[0]),p[1],p[2]]})}
+ else {const x=CA.bodyW/2,y=Math.max(.05,(ZQ?.fy||.25)+.04),z=CA.max.z; b.mountCurve=[[x*.2,y,z-.03],[x*.7,y,z-.03],[x,y,z-.25],[x,y+.12,z-.5]]}
+ v32SyncMirror();UB();Jl();
+}
+function v33Bounds(){
+ return {x:Math.max(.25,Math.max(Math.abs(CA.min.x),Math.abs(CA.max.x))*1.38),z0:Math.max(CA.min.z,(ZQ?.fZ??CA.max.z-.9)-.3),z1:CA.max.z+.45,y0:Math.max(0,CA.min.y),y1:Math.max(.65,CA.H*.78)};
+}
+function v33HideCurve(){
+ const p=DA("v33CurvePanel");if(p)p.style.display="none";const g=DA("v32Graph");if(g)g.style.display="";
+ for(const id of ["v32Station","v32StationNumber","v32StationLabel","v32GraphHint","v32ResetCurve"]){const e=DA(id);if(e)(id==="v32Station"||id==="v32StationNumber"?e.closest(".row"):e).style.display=""}
+ DA("v33MountOverlay")?.remove();
+}
+function v33CurveGraph(){
+ const b=v32Selected(),panel=DA("v33CurvePanel"),old=DA("v32Graph");if(!b||!panel||!CA)return;
+ panel.style.display="";if(old)old.style.display="none";
+ for(const id of ["v32Station","v32StationNumber","v32StationLabel","v32GraphHint","v32ResetCurve"]){const e=DA(id);if(e)(id==="v32Station"||id==="v32StationNumber"?e.closest(".row"):e).style.display="none"}
+ if(!b.mountCurve){panel.innerHTML='<button class="primary" id="v33Activate" style="width:100%">Draw S-curve mount</button>';DA("v33Activate").onclick=()=>{v33InitCurve();mC()};return}
+ if(v33Target==="edge"&&!b.edgeCurve)v33InitEdge();
+ const bounds=v33Bounds(),x=n=>24+252*n/bounds.x,z=n=>18+140*(bounds.z1-n)/(bounds.z1-bounds.z0),y=n=>18+140*(bounds.y1-n)/(bounds.y1-bounds.y0),map=p=>[x(p[0]),v33Projection==="front"?y(p[1]):z(p[2])];
+ const xy=v33Points(b).map(map),mountXY=b.mountCurve.map(map),edgeXY=b.edgeCurve?.map(map);
+ if(!DA("v33CurveGraph")){
+  panel.innerHTML='<p class="hint">Connect two S-curves to make a sheet: mounting rail and free edge. Drag endpoints and tangent handles in either front or top view.</p><div class="v32buttonrow"><button id="v33MountRail">Mounting rail</button><button id="v33FreeEdge">Free edge</button></div><div class="v32buttonrow"><button id="v33FrontGraph">Front profile</button><button id="v33PlanGraph">Top profile</button></div><svg id="v33CurveGraph" viewBox="0 0 300 185" style="width:100%;background:#11171d;border:1px solid #39434d;border-radius:7px;touch-action:none" aria-label="Four S-curve mounting handles"></svg><div class="row"><label>Selected point</label><select id="v33Point"><option value="0">Nose endpoint</option><option value="1">Nose tangent</option><option value="2">Fender tangent</option><option value="3">Fender endpoint</option></select></div><div class="row"><label>From center (mm)</label><input id="v33X" type="number" min="0" step="5" style="width:86px"></div><div class="row"><label>Height (mm)</label><input id="v33Y" type="number" step="5" style="width:86px"></div><div class="row"><label>Longitudinal Z (mm)</label><input id="v33Z" type="number" step="5" style="width:86px"></div><div class="row"><label>Blade roll (°)</label><input id="v33Roll" type="number" min="-30" max="105" step="5" style="width:86px"></div><p class="hint">0° flat on the lip; 90° vertical at the fender. Each S-curve handle controls its own roll.</p><div class="v32buttonrow"><button id="v33Lip">Snap to lip</button><button id="v33Bumper">Snap to bumper</button><button id="v33Fender">Snap to fender</button></div><div class="v32buttonrow"><button id="v33Top">Top view</button></div><div class="v32buttonrow"><button id="v33Auto">Use automatic mount</button><button id="v33AutoEdge">Auto edge</button></div><div class="row"><label>Outer support plate</label><input id="v33Support" type="checkbox"></div>';
+  DA("v33MountRail").onclick=()=>{v33Target="mount";v33CurveGraph();pP=true};
+  DA("v33FreeEdge").onclick=()=>{v33InitEdge();v33Target="edge";v33CurveGraph();pP=true};
+  DA("v33FrontGraph").onclick=()=>{v33Projection="front";v33CurveGraph();$o("front");pP=true};
+  DA("v33PlanGraph").onclick=()=>{v33Projection="top";v33CurveGraph();$o("top");pP=true};
+  DA("v33Support").onchange=e=>{v32Selected().outerSupport=e.target.checked;v32NeedUpdate(true)};
+  DA("v33AutoEdge").onclick=()=>{v32Selected().edgeCurve=null;v33Target="mount";v32NeedUpdate(true)};
+  const svg=DA("v33CurveGraph");
+  svg.onpointerdown=e=>{const t=e.target.closest("[data-bezier]");if(!t)return;v33Point=+t.dataset.bezier;v33Drag={source:"graph",i:v33Point};svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault()};
+  svg.onpointermove=e=>{if(v33Drag?.source!=="graph")return;const rect=svg.getBoundingClientRect(),B=v33Bounds(),x=(e.clientX-rect.left)*300/rect.width,z=(e.clientY-rect.top)*185/rect.height,a=v33Points()[v33Drag.i];a[0]=kA((x-24)/252*B.x,0,B.x);if(v33Projection==="front")a[1]=kA(B.y1-(z-18)/140*(B.y1-B.y0),B.y0,B.y1);else a[2]=kA(B.z1-(z-18)/140*(B.z1-B.z0),B.z0,B.z1);v32NeedUpdate()};
+  const end=()=>{if(v33Drag?.source==="graph"){v33Drag=null;UB();Jl();v33CurveGraph()}};
+  svg.onpointerup=end;svg.onpointercancel=end;
+  DA("v33Point").onchange=e=>{v33Point=+e.target.value;v33CurveGraph();pP=true};
+  ["v33X","v33Y","v33Z"].forEach((id,i)=>{const el=DA(id);el.oninput=()=>{if(el.value===""||!Number.isFinite(+el.value))return;const P=v33Points()[v33Point];P[i]=i===0?kA(+el.value*.001,0,Math.max(2,v33Bounds().x)):kA(+el.value*.001,-10,10);v32NeedUpdate()};el.onchange=()=>{UB();Jl();v33CurveGraph()}});
+  DA("v33Auto").onclick=()=>{v32Selected().mountCurve=null;v32Selected().edgeCurve=null;v33Target="mount";v32SyncMirror();UB();Jl();v33CurveGraph();pP=true};
+  DA("v33Roll").oninput=e=>{if(e.target.value!==""&&Number.isFinite(+e.target.value)){v32Selected().mountRoll[v33Point]=kA(+e.target.value,-30,105);v32NeedUpdate()}};
+  DA("v33Roll").onchange=()=>{UB();Jl();v33CurveGraph()};
+  DA("v33Top").onclick=()=>{$o("top");pP=true};
+  const snap=(family,label)=>{
+   const a=v33Points()[v33Point],sgn=v32UI.side==="L"?-1:1,q=hA(sgn*a[0],a[1],a[2]);let best=null;
+   for(const part of aQ.filter(p=>p.family===family&&p.group.visible)){
+    const g=part.group.children[0]?.geometry;if(!g)continue;
+    const copy=g.clone(),bvh=new CA.body.bvh.constructor(copy);const hit=bvh.closestPointToPoint(q);if(hit&&hit.point.x*sgn>=-.002&&(!best||hit.distance<best.distance))best={point:hit.point.clone(),distance:hit.distance};copy.dispose()
+   }
+   if(!best){qQ("Enable a "+label+" first.");return}a.splice(0,3,Math.abs(best.point.x),best.point.y,best.point.z);v32NeedUpdate(true)
+  };
+  DA("v33Lip").onclick=()=>snap("splitter","front lower lip");
+  DA("v33Bumper").onclick=()=>snap("frontBumper","front bumper");
+  DA("v33Fender").onclick=()=>snap("frontFlare","front fender");
+ }
+ const r=v32Report(),fit=r?.root?.map(p=>map([Math.abs(p[0]),p[1],p[2]]))||[];
+ const edgeDraw=edgeXY||r?.edgeControls?.map(p=>map([Math.abs(p[0]),p[1],p[2]]));
+ const bez=xy=>"M"+xy[0].join(",")+" C"+xy[1].join(",")+" "+xy[2].join(",")+" "+xy[3].join(",");
+ const rails=edgeDraw?'<path d="'+bez(mountXY)+'" fill="none" stroke="#7bbbd0" stroke-width="2"/><path d="'+bez(edgeDraw)+'" fill="none" stroke="#e7c07c" stroke-width="2"/>'+[0,1,2,3].map(i=>'<line x1="'+mountXY[i][0]+'" y1="'+mountXY[i][1]+'" x2="'+edgeDraw[i][0]+'" y2="'+edgeDraw[i][1]+'" stroke="#6c8192" stroke-width="1" stroke-dasharray="4 4"/>').join(""):'';
+ DA("v33MountRail").classList.toggle("active",v33Target==="mount");DA("v33FreeEdge").classList.toggle("active",v33Target==="edge");DA("v33FrontGraph").classList.toggle("active",v33Projection==="front");DA("v33PlanGraph").classList.toggle("active",v33Projection==="top");DA("v33Support").checked=b.outerSupport;DA("v33Roll").disabled=v33Target==="edge";
+ const graph=DA("v33CurveGraph");graph.innerHTML='<rect width="300" height="185" fill="#11171d" rx="6"/><path d="M24 18 V158 H276" stroke="#4b6072" fill="none"/><text x="24" y="12" fill="#a6bac8" font-size="10">CENTER</text><text x="276" y="12" text-anchor="end" fill="#a6bac8" font-size="10">OUTBOARD</text><text x="276" y="174" text-anchor="end" fill="#a6bac8" font-size="10">FENDER</text><text x="24" y="174" fill="#a6bac8" font-size="10">'+(v33Projection==="front"?"FRONT PROFILE":"TOP PROFILE")+'</text>'+
+ (fit.length?'<polyline points="'+fit.map(p=>p.join(",")).join(" ")+'" stroke="#7bbbd0" fill="none" stroke-width="1.5" stroke-dasharray="4 4"/>':'')+rails+
+ '<path d="M'+xy[0].join(",")+' C'+xy[1].join(",")+' '+xy[2].join(",")+' '+xy[3].join(",")+'" fill="none" stroke="#ffa971" stroke-width="3"/><path d="M'+xy[0].join(",")+' L'+xy[1].join(",")+' M'+xy[2].join(",")+' L'+xy[3].join(",")+'" stroke="#e5b08a" stroke-dasharray="4 4" fill="none"/>'+
+ xy.map((p,i)=>'<circle data-bezier="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(v33Point===i?8:6)+'" stroke="#ffe1cc" fill="'+(i===0||i===3?"#ffae70":"#546a7b")+'" style="cursor:grab"/><text x="'+(p[0]+10)+'" y="'+(p[1]-8)+'" fill="#ffe1cc" font-size="11">'+(i+1)+'</text>').join("");
+ DA("v33Point").value=v33Point;if(document.activeElement!==DA("v33Roll"))DA("v33Roll").value=Math.round(b.mountRoll[v33Point]);
+ ["v33X","v33Y","v33Z"].forEach((id,i)=>{const e=DA(id);if(document.activeElement!==e)e.value=Math.round(v33Points(b)[v33Point][i]*1000)});
+}
+function v33CurveOverlay(){
+ DA("v32ViewportEditor")?.remove();
+ const b=v32Selected(),vp=DA("viewport");
+ if(GD!=="shape"||OP!=="canards"||!v32UI.handles||!b?.mountCurve||!vp||Ug||AC==="map"||v31Inspection){DA("v33MountOverlay")?.remove();return}
+ let svg=DA("v33MountOverlay");
+ if(!svg){
+  svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="v33MountOverlay";Object.assign(svg.style,{position:"absolute",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"3",touchAction:"none"});vp.append(svg);
+  svg.addEventListener("pointerdown",e=>{const node=e.target.closest("[data-curve3d]");if(!node)return;v33Point=+node.dataset.curve3d;v33Drag={source:"view",i:v33Point};pC.enabled=false;svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault();e.stopPropagation()});
+  svg.addEventListener("pointermove",e=>{if(v33Drag?.source!=="view")return;const rect=svg.getBoundingClientRect(),ray=new Kw();ray.setFromCamera(new AA(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),uB);const a=v33Points()[v33Drag.i],v=ray.ray,front=v33Projection==="front",axis=front?"z":"y";if(Math.abs(v.direction[axis])<.035)return;const t=(a[front?2:1]-v.origin[axis])/v.direction[axis];if(t<0)return;const q=v.origin.clone().addScaledVector(v.direction,t),sgn=v32UI.side==="L"?-1:1,B=v33Bounds();a[0]=kA(q.x*sgn,0,B.x);if(front)a[1]=kA(q.y,B.y0,B.y1);else a[2]=kA(q.z,B.z0,B.z1);v32NeedUpdate()});
+  const end=()=>{if(v33Drag?.source==="view"){v33Drag=null;pC.enabled=true;UB();Jl();pP=true}};svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);svg.addEventListener("lostpointercapture",end)
+ }
+ const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ const sgn=v32UI.side==="L"?-1:1,pts=v33Points(b).map(p=>hA(sgn*p[0],p[1],p[2]));
+ const proj=p=>{const a=p.clone().project(uB);return [(a.x+1)*w/2,(1-a.y)*h/2]};
+ const handles=pts.map(proj),path=Array.from({length:65},(_,i)=>proj(v33Bezier(pts,i/64))),r=v32Report(),fit=r?.root?.map(p=>proj(hA(...p)))||[];
+ const mountPts=b.mountCurve.map(p=>hA(sgn*p[0],p[1],p[2])),edgePts=b.edgeCurve?b.edgeCurve.map(p=>hA(sgn*p[0],p[1],p[2])):r?.edgeControls?.map(p=>hA(...p));
+ const other=edgePts?(v33Target==="edge"?mountPts:edgePts):null;
+ const linked=other?'<polyline points="'+Array.from({length:65},(_,i)=>proj(v33Bezier(other,i/64)).join(",")).join(" ")+'" stroke="#74b9ce" stroke-width="2" fill="none"/>'+[0,1,2,3].map(i=>{const a=proj(mountPts[i]),b=proj(edgePts[i]);return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#a6bec5" stroke-width="1" stroke-dasharray="4 4"/>'}).join(""):"";
+ svg.innerHTML=linked+(fit.length?'<polyline points="'+fit.map(p=>p.join(",")).join(" ")+'" stroke="#88cbd6" stroke-width="2" fill="none" stroke-dasharray="5 4"/>':'')+
+ '<polyline points="'+path.map(p=>p.join(",")).join(" ")+'" stroke="#ffad7a" stroke-width="3" fill="none"/><path d="M'+handles[0].join(",")+' L'+handles[1].join(",")+' M'+handles[2].join(",")+' L'+handles[3].join(",")+'" stroke="#f1b58b" stroke-dasharray="5 4" fill="none"/>'+
+ handles.map((p,i)=>'<circle data-curve3d="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(v33Point===i?10:8)+'" stroke="#ffe1cc" stroke-width="2" fill="'+(i===0||i===3?'#ffae70':'#546a7b')+'" style="pointer-events:all;cursor:grab"/><text x="'+(p[0]+12)+'" y="'+(p[1]-8)+'" fill="#ffe1cc" style="paint-order:stroke;stroke:#222;stroke-width:2" font-size="12">'+(i+1)+'</text>').join("");
+}
+
 function v32CanardPanel(){
  const e=IQ.canards.editor;
  if(!e?.active)return VQ('Canard builder','<p class="hint">Start with a clean plate or the supplied modeled donor geometry. Edit the mounting line and the outer edge directly on the vehicle, or use millimeter controls.</p><button class="primary" id="v32Start" style="width:100%">Start canard design</button>'+uo('p.canards.rear','Rear corner blades')+gB('p.canards.rearReach','Rear blade reach',25,145),'DESIGN');
@@ -10948,7 +11212,7 @@ function v32CanardPanel(){
    <div class="v32buttonrow"><button id="v32Focus">Focus blade</button><button id="v32Handles" class="${v32UI.handles?'active':''}">3D handles</button><button id="v32Copy" ${e.mirror?"disabled":""}>Copy to other side</button></div>
    <p class="v32small" id="v32FitReadout">Resolving fitted rail…</p>
    <div class="v32buttonrow">${Object.entries(v32Modes).map(([k,d])=>`<button data-v32mode="${k}" class="${v32UI.mode===k?'active':''}">${d.name}</button>`).join('')}</div>
-   <svg id="v32Graph" viewBox="0 0 300 156" aria-label="Canard control point curve"></svg>
+   <div id="v33CurvePanel" style="display:none"></div><svg id="v32Graph" viewBox="0 0 300 156" aria-label="Canard control point curve"></svg>
    <div class="row"><label>Station</label><select id="v32Station">${Array.from({length:7},(_,i)=>`<option value="${i}" ${i===v32UI.station?'selected':''}>${i+1} · ${i===0?'nose':i===6?'fender':Math.round(i/6*100)+'%'}</option>`).join('')}</select></div>
    <div class="row"><label id="v32StationLabel">Offset (mm)</label><input id="v32StationNumber" type="number" style="width:78px" step="1"></div>
    <p class="hint" id="v32GraphHint"></p>
@@ -10969,7 +11233,7 @@ function v32BindCanardPanel(panel){
  DA('v32Mirror').onchange=ev=>{if(ev.target.checked){const from=e[v32UI.side];e.L=JSON.parse(JSON.stringify(from));e.R=JSON.parse(JSON.stringify(from))}e.mirror=ev.target.checked;v32NeedUpdate(true);mC()};
  panel.querySelectorAll('[data-v32side]').forEach(x=>x.onclick=()=>{v32UI.side=x.dataset.v32side;mC();v32Focus();});
  panel.querySelectorAll('[data-v32slot]').forEach(x=>x.onclick=()=>{v32UI.slot=Number(x.dataset.v32slot);mC();v32Focus();});
- panel.querySelectorAll('[data-v32mode]').forEach(x=>x.onclick=()=>{v32UI.mode=x.dataset.v32mode;if(v32UI.mode==='section'&&v32UI.station===0)v32UI.station=1;mC();pP=true;});
+ panel.querySelectorAll('[data-v32mode]').forEach(x=>x.onclick=()=>{v32UI.mode=x.dataset.v32mode;if(v32UI.mode==='section'&&v32UI.station===0)v32UI.station=1;if(v32UI.mode==='curve')v33InitCurve();mC();pP=true;});
  DA('v32Surface').onchange=ev=>{b.surface=ev.target.value;if(b.surface==='Modeled donor'){b.rootRise=100;b.attack=IQ.canards.attack??24;b.cup=IQ.canards.cup??22;b.fence=IQ.canards.tipFence??26;b.flange=IQ.canards.rootFlange??15}else {b.rootRise=50;b.attack=22;b.cup=0;b.fence=0;b.flange=12}v32NeedUpdate(true);mC()};
  DA('v32Enabled').onchange=ev=>{b.enabled=ev.target.checked;if(b.enabled)IQ.enabled.canards=true;v32NeedUpdate(true);mC()};
  DA('v32Focus').onclick=v32Focus;
@@ -10987,15 +11251,15 @@ function v32BindCanardPanel(panel){
  v32Graph();v32CanardReadout();pP=true;
 }
 function v32Graph(){
+ if(v32UI.mode==="curve"){v33CurveGraph();return}v33HideCurve();
  const svg=DA('v32Graph'),b=v32Selected();if(!svg||!b)return;
  const d=v32Modes[v32UI.mode],values=b[v32UI.mode],x=i=>22+256*i/6,y=n=>18+110*(d.hi-n)/(d.hi-d.lo);
  const pts=values.map((n,i)=>[x(i),y(n)]);
- let path='M'+pts[0].join(',');
- for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],m=(ax+bx)*.5;path+=` C${m},${ay} ${m},${by} ${bx},${by}`}
+ const path='M'+pts.map(p=>p.join(',')).join(' L');
  svg.innerHTML=`<rect x="0" y="0" width="300" height="156" fill="#11171d" rx="6"/><g font-size="9" font-family="monospace" fill="#8193a6"><text x="6" y="11">+${d.hi}mm</text><text x="6" y="141">${d.lo}mm</text><text x="294" y="151" text-anchor="end">${v32UI.mode==='section'?'FREE EDGE':'FENDER END'}</text><text x="6" y="151">${v32UI.mode==='section'?'ROOT':'NOSE'}</text></g><line x1="12" y1="${y(0)}" x2="288" y2="${y(0)}" stroke="#60707c" stroke-dasharray="4 4"/>${pts.map(([px,py],i)=>`<line x1="${px}" x2="${px}" y1="18" y2="128" stroke="#26333d"/>`).join('')}<path d="${path}" stroke="#ffac75" fill="none" stroke-width="2.5"/>${pts.map(([px,py],i)=>`<circle data-station="${i}" cx="${px}" cy="${py}" r="${i===v32UI.station?7:5.5}" stroke="#e5e5e5" stroke-width="1.2" fill="${i===v32UI.station?'#ffb17c':'#bc704b'}"/><text x="${px}" y="${py-10}" text-anchor="middle" fill="#eac4a8" font-size="9">${values[i]}</text>`).join('')}`;
  const n=DA('v32StationNumber');n.min=d.lo;n.max=d.hi;if(document.activeElement!==n)n.value=values[v32UI.station];n.disabled=v32UI.mode==='section'&&v32UI.station===0;
  DA('v32StationLabel').textContent=d.name+' offset (mm)';
- DA('v32GraphHint').textContent=v32UI.mode==='section'?'Drag section points to sculpt curvature across the blade width. The root point remains fixed to the flange.':v32UI.mode==='mount'?'Drag station height targets. The fitting engine finds the closest supported rail on the actual bumper and fender.':'Drag a curve point here or the orange handle on the actual fitted blade. Values are offsets from the selected starting surface.';
+ DA('v32GraphHint').textContent=v32UI.mode==='section'?'Straight segments between section stations. The root point stays fixed to the flange.':v32UI.mode==='mount'?'Drag station height targets. The fitting engine finds the closest supported rail on the actual bumper and fender.':'Drag a station or its orange handle on the actual blade. Station mode uses straight segments; S-curve mount uses the authored Bézier sweep.';
 }
 function v32Report(){
  if(!CA||!v32UI)return null;
@@ -11005,7 +11269,7 @@ function v32CanardReadout(pending=false){
  const el=DA('v32FitReadout');if(!el||!v32UI)return;
  const r=v32Report(),b=v32Selected();if(!b?.enabled){el.textContent='Blade not installed.';return}
  if(!r?.editHandles){el.textContent=pending||v26Pending()?'Fitting requested rail and section…':'No continuous mount at this placement. Shape controls remain editable; adjust the mounting rail to find reachable contact.';return}
- el.textContent=(pending||v26Pending()?'Draft edits · fitting… | ':r.fallback&&!r.wrap?'PARTIAL MOUNT · Full wrap unavailable | ':'Actual fit | ')+Math.round(r.length*1000)+' mm chord · '+Math.round(r.mountLengths.bumper*1000)+' mm bumper / '+Math.round(r.mountLengths.fender*1000)+' mm fender'+(r.mountLengths.body?' · '+Math.round(r.mountLengths.body*1000)+' mm retained stock':'')+' · '+r.thicknessMm.toFixed(1)+' mm laminate'+(Math.abs(r.mountShiftMm)>1?' · mount correction '+Math.round(r.mountShiftMm)+' mm':'')+(r.reliefMm.some(x=>x>1)?' · clearance correction '+r.reliefMm.map(Math.round).join('/ ')+' mm':'')+(Math.max(...(r.fitTrimMm||[0]))>4?' · red handles = trimmed edge':'');
+ el.textContent=(pending||v26Pending()?'Draft edits · fitting… | ':r.manual?'S-curve fit | ':r.fallback&&!r.wrap?'PARTIAL MOUNT · Full wrap unavailable | ':'Actual fit | ')+Math.round(r.length*1000)+' mm chord · '+Math.round(r.mountLengths.bumper*1000)+' mm bumper / '+Math.round(r.mountLengths.fender*1000)+' mm fender'+(r.mountLengths.lip?' · '+Math.round(r.mountLengths.lip*1000)+' mm lower lip':'')+(r.mountLengths.span?' · '+Math.round(r.mountLengths.span*1000)+' mm free span':'')+(r.mountLengths.body?' · '+Math.round(r.mountLengths.body*1000)+' mm retained stock':'')+' · '+r.thicknessMm.toFixed(1)+' mm laminate'+(Math.abs(r.mountShiftMm)>1?' · mount correction '+Math.round(r.mountShiftMm)+' mm':'')+(r.reliefMm.some(x=>x>1)?' · clearance correction '+r.reliefMm.map(Math.round).join('/ ')+' mm':'')+(Math.max(...(r.fitTrimMm||[0]))>4?' · red handles = trimmed edge':'');
 }
 function v32Focus(){
  if(!CA||!v32UI)return;const r=v32Report(),side=v32UI.side==='L'?-1:1,id='Canard_'+v32UI.side+'_'+(v32UI.slot+1);
@@ -11019,7 +11283,7 @@ function v32Focus(){
  const damping=pC.enableDamping;pC.enableDamping=false;pC.update();pC.target.copy(target);uB.position.copy(target.clone().addScaledVector(dir,distance));uB.lookAt(target);pC.update();pC.enableDamping=damping;pP=true;
 }
 function v32DrawHandles(){
- if(!v32UI)return;
+ if(!v32UI)return;if(v32UI.mode==="curve"){v33CurveOverlay();return}DA("v33MountOverlay")?.remove();
  const active=GD==='shape'&&OP==='canards'&&v32UI.handles&&v32UI.mode!=='section'&&DA('v32Graph')&&!Ug&&AC!=='map'&&EI&&!v31Inspection;
  const r=active?v32Report():null,blade=active?v32Selected():null;
  if(!r?.editHandles||!blade?.enabled){DA('v32ViewportEditor')?.remove();return}
