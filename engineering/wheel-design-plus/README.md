@@ -1,0 +1,27 @@
+# Wheel Studio Design+ / editable projects v2
+
+Extends the existing bundled Three.js Wheel Studio, not a replacement app. The V1 local-storage key, project fields, face / cut sketch, tire factory, hardware catalog, finish maps, camera and Photo Mode, GLB exporter and offset-works/v1 wheel-local-meters bridge remain. A v1 recipe gets defaults for new fields; saving writes version 2. Reference images are downsampled into editable JSON and excluded from GLB metadata. Keep JSON copies of designs.
+
+## Design workflow
+
+1. Open **Design+**. Select Legacy three-piece (original), Two-piece, One-piece visual (fused on export), or Raised face + plate. The backing ring is an actual independent drilled mesh, not a decal. It has separate material and axial thickness, outer bolt count, diameters and clocking. The raised CNC center has its own inner bolt row. The backing ring sits at the front flange; a rear-mounted raised plate is not supported. Set offset, bead diameter and width, hub bore and pattern in **Fitment**. Backspacing in Design+ is to the nominal bead plane, not including flange overhang.
+2. For the reference style, load your existing project, choose **Layered reference starting point**, refine the split and taper in **Face**, use **Scalloped hub / bosses**, and assign the backing plate material in **Finish**. This is editable construction geometry, not a scan or exact dimensional clone of the photographs.
+3. Adjust **Halves** for stepped/reverse lip, wall, drop and flange dimensions. In Design+, outer/inner wall overrides are independent, and orange cross-section nodes move paired outer/inner wall points. Bead and flange-mating points stay locked. Drag and release to rebuild, or reset the profile.
+4. Set **Cut symmetry** to linked array or a numbered individual sector. Open direct handles. Drag vertices, add/remove nodes, split/mirror cutouts, move a selected cut or relink the sector. Face retains width, sweep, split, bowl, bevel and fillet controls. Twist and thickness change fade to zero at hub and rim.
+5. **Union cutouts** and **Subtract cutouts** operate on the selected and next cut, optionally offsetting the next cutter in pitch percent. New cut adds a small unused cut; split creates independent profiles. These are actual planar polygon Booleans in editable polar sketch coordinates, then machined through the face. Results with isolated islands, other overlapping openings or too many cage points are rejected. Arbitrary freeform 3D Boolean operands and unrestricted vertex-level solid modeling are not implemented.
+6. Choose overall pocket profile (round, oval, hex), or individual mouth profiles and seat depths. The bolt bore remains round; hardware uses the individual seat height. Adjust global pocket diameter and nut style in Hardware. Clear individual overrides via Link all seats & profiles. Stop feedback reports insufficient space and invalid backing-ring drilling and prevents exporting stale valid geometry.
+7. Upload a reference PNG/JPEG/WebP; set width (mm), opacity, position, rotation and front sketch view. The overlay is in calibrated wheel-local coordinates, not automatically perspective-rectified.
+8. Save JSON, undo/redo, wireframe, exploded, fit, Photo Mode and GLB export as before. One- and two-piece visual previews retain responsive generation; final GLB uses Manifold 3.2.1 for real union and requires one connected closed result. Per-material triangle runs preserve finish assignments. The two-piece export has a separate face and fused barrel; three-piece and backing-plate modes retain named assemblies. GLB uses meters via root scale .001.
+
+## Verification
+
+Five in-browser project loads, saves, reloads, exports and independent GLB re-imports: supplied v1 Split Five; 19×12.5J 130 mm deep dish with tire; raised five-split reference with separate backing ring; asymmetric cut with mixed lug profile, shell edits and twist; one-piece. User's original supplied JSON and photos are not included in public evidence.
+
+Browser actions exercised drag of a single radial sector, undo/redo, cut union/difference, reference upload/opacity, axial station drag, individual pocket shapes/depths, invalid plate-hole feedback and refusal to export. Body Lab received an actual approximately 19.6 MB wheel GLB through the unchanged bridge on both axles. Independent re-import audited CNC face, drilled flanges, main barrel and plate solids (position-welded; normal/UV seams retained in export), plus combined material primitives of fused assemblies.
+
+Headless cloud Chromium with software WebGL: timings do not predict Windows or mobile GPU performance. Geometry edits coalesce for 70 ms during input and apply at release; face cache remains, reference changes don't rebuild. Some geometry-heavy cases still take seconds. One/two-piece fusion runs only at export. Full arbitrary 3D CAD, unrestricted edge selection, toolpath simulation, FEA, exact brake/caliper or vehicle fitment verification and road certification are outside this release. Older requested-vs-built pocket-diameter constraints remain visible.
+
+## Files
+- Readable new functions in wheels/index.html (combined repo) or index.html (standalone).
+- Vendored manifold.js, manifold.wasm, polygon-clipping.js and licenses. No runtime CDN or paid API. Existing shared scripts preserved.
+- qa-results.json, glb-reimport.json, ui-checks.json, bridge-result.json: test evidence. glb-audit.py repeats independent re-import on the five named exported GLBs with trimesh and numpy.

@@ -1,0 +1,45 @@
+{
+  "data": {
+    "scrollWidth": 412,
+    "viewport": 412,
+    "tabRects": [
+      {
+        "name": "FACE",
+        "left": 0,
+        "right": 137.328125
+      },
+      {
+        "name": "DESIGN+",
+        "left": 137.328125,
+        "right": 274.65625
+      },
+      {
+        "name": "FITMENT",
+        "left": 274.65625,
+        "right": 411.984375
+      },
+      {
+        "name": "HALVES",
+        "left": 0,
+        "right": 137.328125
+      },
+      {
+        "name": "HARDWARE",
+        "left": 137.328125,
+        "right": 274.65625
+      },
+      {
+        "name": "TIRES",
+        "left": 274.65625,
+        "right": 411.984375
+      },
+      {
+        "name": "FINISH →",
+        "left": 0,
+        "right": 137.328125
+      }
+    ]
+  },
+  "errors": [],
+  "bytes": 6955332
+}

@@ -1,0 +1,6 @@
+<!doctype html><html><body style="display:flex;margin:0"><iframe id="wheel" src="wheels/" style="width:42vw;height:95vh"></iframe><iframe id="body" src="body/" style="width:58vw;height:95vh"></iframe><script>
+window.log=[];window.payload=null;
+addEventListener("message",event=>{const m=event.data;if(m?.ns!=="offset-works/v1")return;const source=event.source===wheel.contentWindow?"wheel":"body";log.push({source,type:m.type,id:m.id,meta:m.meta,detail:m.detail,error:m.error,bytes:m.buffers?.[0]?.byteLength});if(m.type==="payload"&&source==="wheel"){window.payload=m;requestImport()}});
+function requestImport(){const m=payload;if(!m)return;body.contentWindow.postMessage({ns:"offset-works/v1",type:"import",command:"wheel",id:"bridge-int",meta:m.meta,buffers:m.buffers},location.origin)}
+function requestWheel(){wheel.contentWindow.postMessage({ns:"offset-works/v1",type:"export",command:"wheel",id:"bridge-out",options:{axle:"both"}},location.origin)}
+</script></body></html>

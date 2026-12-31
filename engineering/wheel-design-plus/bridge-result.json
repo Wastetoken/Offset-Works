@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "source": "wheel",
+      "type": "ready"
+    },
+    {
+      "source": "body",
+      "type": "ready"
+    },
+    {
+      "source": "wheel",
+      "type": "payload",
+      "id": "bridge-out",
+      "meta": {
+        "name": "Layered-reference.glb",
+        "axle": "both",
+        "frame": "wheel-local-meters"
+      },
+      "bytes": 19515868
+    },
+    {
+      "source": "body",
+      "type": "complete",
+      "id": "bridge-int",
+      "detail": "Wheel imported · both axles"
+    }
+  ],
+  "errors": []
+}

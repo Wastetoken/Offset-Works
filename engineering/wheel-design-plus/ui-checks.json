@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "directAsymmetricHandle": true,
+    "undo": true,
+    "redo": true,
+    "union": true,
+    "difference": true,
+    "imageOverlay": true,
+    "opacity": true,
+    "axialHandle": true,
+    "independentPocket": true,
+    "independentSeat": true,
+    "invalidFeedback": "Bead diameter: 457.2 mm\nNominal backspacing: 128.3 mm (bead plane)\nMounting plane: ET -5.0 mm\nPlate Ø 436.8 / inner PCD 376.2 / outer PCD 414.2 mm\nSTOP: Backing plate drill must be smaller than its fastener.",
+    "invalidExport": true
+  },
+  "errors": []
+}

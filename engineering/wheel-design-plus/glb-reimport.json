@@ -1,0 +1,237 @@
+{
+  "reference-v1": {
+    "boundsMeters": [
+      [
+        -0.24060000610351562,
+        -0.24060000610351562,
+        -0.13435000610351563
+      ],
+      [
+        0.24060000610351562,
+        0.24060000610351562,
+        0.13435000610351563
+      ]
+    ],
+    "nodes": 16,
+    "primitiveCount": 16,
+    "normals": 16,
+    "uvs": 16,
+    "solids": [
+      {
+        "node": "Inner half \u2022 drilled flange",
+        "triangles": 15904,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Inner half \u2022 revolved barrel",
+        "triangles": 23040,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Outer half \u2022 drilled flange",
+        "triangles": 15904,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Outer half \u2022 revolved lip",
+        "triangles": 25344,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "CNC face \u2022 radial cutouts + drilled bore",
+        "triangles": 265770,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      }
+    ]
+  },
+  "deep-dish": {
+    "boundsMeters": [
+      [
+        -0.32379998779296876,
+        -0.32379998779296876,
+        -0.15975
+      ],
+      [
+        0.32379998779296876,
+        0.32379998779296876,
+        0.15975
+      ]
+    ],
+    "nodes": 20,
+    "primitiveCount": 20,
+    "normals": 20,
+    "uvs": 20,
+    "solids": [
+      {
+        "node": "Inner half \u2022 drilled flange",
+        "triangles": 14512,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Inner half \u2022 revolved barrel",
+        "triangles": 11520,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Outer half \u2022 drilled flange",
+        "triangles": 14512,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Outer half \u2022 revolved lip",
+        "triangles": 12672,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "CNC face \u2022 radial cutouts + drilled bore",
+        "triangles": 161534,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      }
+    ]
+  },
+  "layered": {
+    "boundsMeters": [
+      [
+        -0.24060000610351562,
+        -0.24060000610351562,
+        -0.13435000610351563
+      ],
+      [
+        0.24060000610351562,
+        0.24060000610351562,
+        0.13435000610351563
+      ]
+    ],
+    "nodes": 20,
+    "primitiveCount": 20,
+    "normals": 20,
+    "uvs": 20,
+    "solids": [
+      {
+        "node": "Backing plate \u2022 two independently drilled rows",
+        "triangles": 34624,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Inner half \u2022 drilled flange",
+        "triangles": 14464,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Inner half \u2022 revolved barrel",
+        "triangles": 11520,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Outer half \u2022 drilled flange",
+        "triangles": 14464,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "Outer half \u2022 revolved lip",
+        "triangles": 12672,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "CNC face \u2022 radial cutouts + drilled bore",
+        "triangles": 128094,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      }
+    ]
+  },
+  "custom": {
+    "boundsMeters": [
+      [
+        -0.24060000610351562,
+        -0.24060000610351562,
+        -0.13435000610351563
+      ],
+      [
+        0.24060000610351562,
+        0.24060000610351562,
+        0.13435000610351563
+      ]
+    ],
+    "nodes": 14,
+    "primitiveCount": 14,
+    "normals": 14,
+    "uvs": 14,
+    "solids": [
+      {
+        "node": "CNC face \u2022 radial cutouts + drilled bore",
+        "triangles": 181512,
+        "watertight": true,
+        "winding": true,
+        "zeroArea": 0
+      },
+      {
+        "node": "combined fused material primitives",
+        "triangles": 37504,
+        "watertight": true,
+        "winding": true,
+        "components": 1,
+        "zeroArea": 0
+      }
+    ]
+  },
+  "one-piece": {
+    "boundsMeters": [
+      [
+        -0.24060000610351562,
+        -0.24060000610351562,
+        -0.13435000610351563
+      ],
+      [
+        0.24060000610351562,
+        0.24060000610351562,
+        0.13435000610351563
+      ]
+    ],
+    "nodes": 10,
+    "primitiveCount": 10,
+    "normals": 10,
+    "uvs": 10,
+    "solids": [
+      {
+        "node": "combined fused material primitives",
+        "triangles": 123616,
+        "watertight": true,
+        "winding": true,
+        "components": 1,
+        "zeroArea": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "results": [
+    {
+      "id": "reference-v1",
+      "checks": [
+        "Pocket adjusted for nut and bore clearance."
+      ],
+      "parts": [
+        [
+          "CNC center",
+          2
+        ],
+        [
+          "Outer half",
+          2
+        ],
+        [
+          "Inner half",
+          2
+        ],
+        [
+          "Backing plate",
+          0
+        ],
+        [
+          "Assembly bolts",
+          3
+        ],
+        [
+          "Lug hardware",
+          2
+        ],
+        [
+          "Center cap",
+          0
+        ],
+        [
+          "Valve stem",
+          5
+        ],
+        [
+          "Tire assembly",
+          0
+        ]
+      ],
+      "roundTrip": true,
+      "d": {
+        "bead": 228.6,
+        "W": 266.7,
+        "front": 133.35,
+        "back": -133.35,
+        "R": 240.6,
+        "lip": 99,
+        "joint": 34.349999999999994,
+        "seatR": 221.4,
+        "discR": 218.4,
+        "boltR": 207.08090143586125,
+        "boltH": 2.9,
+        "washerR": 5.819098564138756,
+        "bevel": 2.3190985641387565,
+        "outer": 193.54270430758373,
+        "bore": 36.55,
+        "lugR": 57.15,
+        "lugH": 7.5,
+        "hub": 78.06180287172249,
+        "centerBack": 38.349999999999994,
+        "centerTop": 59.349999999999994,
+        "offset": -5,
+        "dish": 43.349999999999994,
+        "exposed": true,
+        "well": 15.111802871722489,
+        "mouth": 16.91180287172249,
+        "headR": 11,
+        "capR": 39.238197128277505,
+        "recess": 12,
+        "reliefR": 0,
+        "deck": 18.319098564138756,
+        "inner": 74.2118028717225,
+        "shoulder": 100.00317414453613,
+        "seat": 6.319098564138756
+      },
+      "bytes": 21853916,
+      "exportMs": 2693
+    },
+    {
+      "id": "deep-dish",
+      "checks": [
+        "Pocket adjusted for nut and bore clearance."
+      ],
+      "parts": [
+        [
+          "CNC center",
+          3
+        ],
+        [
+          "Outer half",
+          2
+        ],
+        [
+          "Inner half",
+          2
+        ],
+        [
+          "Backing plate",
+          0
+        ],
+        [
+          "Assembly bolts",
+          3
+        ],
+        [
+          "Lug hardware",
+          2
+        ],
+        [
+          "Center cap",
+          0
+        ],
+        [
+          "Valve stem",
+          5
+        ],
+        [
+          "Tire assembly",
+          1
+        ]
+      ],
+      "roundTrip": true,
+      "d": {
+        "bead": 241.29999999999998,
+        "W": 317.5,
+        "front": 158.75,
+        "back": -158.75,
+        "R": 253.29999999999998,
+        "lip": 130,
+        "joint": 28.75,
+        "seatR": 234.1,
+        "discR": 231.1,
+        "boltR": 219.64604542961325,
+        "boltH": 2.9,
+        "washerR": 5.953954570386752,
+        "bevel": 2.453954570386752,
+        "outer": 205.83813628883976,
+        "bore": 36.55,
+        "lugR": 57.15,
+        "lugH": 7.5,
+        "hub": 78.574,
+        "centerBack": 32.75,
+        "centerTop": 53.75,
+        "offset": -30,
+        "dish": 62.75,
+        "exposed": true,
+        "well": 14.842090859226497,
+        "mouth": 16.642090859226496,
+        "headR": 11,
+        "capR": 39.507909140773506,
+        "recess": 12,
+        "reliefR": 0,
+        "deck": -6.5460454296132475,
+        "inner": 73.9420908592265,
+        "shoulder": 102.75418589487956,
+        "seat": -18.546045429613248
+      },
+      "bytes": 48348228,
+      "exportMs": 2872
+    },
+    {
+      "id": "layered",
+      "checks": [
+        "Pocket adjusted for nut and bore clearance."
+      ],
+      "parts": [
+        [
+          "CNC center",
+          2
+        ],
+        [
+          "Outer half",
+          2
+        ],
+        [
+          "Inner half",
+          2
+        ],
+        [
+          "Backing plate",
+          1
+        ],
+        [
+          "Assembly bolts",
+          6
+        ],
+        [
+          "Lug hardware",
+          0
+        ],
+        [
+          "Center cap",
+          2
+        ],
+        [
+          "Valve stem",
+          5
+        ],
+        [
+          "Tire assembly",
+          0
+        ]
+      ],
+      "roundTrip": true,
+      "d": {
+        "bead": 228.6,
+        "W": 266.7,
+        "front": 133.35,
+        "back": -133.35,
+        "R": 240.6,
+        "lip": 99,
+        "joint": 34.349999999999994,
+        "seatR": 221.4,
+        "discR": 198.84070636689734,
+        "boltR": 189.2592936331027,
+        "boltH": 2.9,
+        "washerR": 5.640706366897314,
+        "bevel": 2.140706366897314,
+        "outer": 178.43788089930806,
+        "bore": 36.55,
+        "lugR": 57.15,
+        "lugH": 7.5,
+        "hub": 78.41858726620538,
+        "centerBack": 45.570706366897305,
+        "centerTop": 66.5707063668973,
+        "offset": -5,
+        "dish": 50.570706366897305,
+        "exposed": true,
+        "well": 15.468587266205375,
+        "mouth": 17.268587266205376,
+        "headR": 11,
+        "capR": 38.88141273379462,
+        "recess": 12,
+        "reliefR": 0,
+        "deck": 18.140706366897312,
+        "inner": 74.56858726620538,
+        "shoulder": 97.4222530564949,
+        "seat": 6.140706366897312,
+        "legacyDims": {
+          "bead": 228.6,
+          "W": 266.7,
+          "front": 133.35,
+          "back": -133.35,
+          "R": 240.6,
+          "lip": 99,
+          "joint": 34.349999999999994,
+          "seatR": 221.4,
+          "discR": 218.4,
+          "boltR": 207.2592936331027,
+          "boltH": 2.9,
+          "washerR": 5.640706366897314,
+          "bevel": 2.140706366897314,
+          "outer": 195.87788089930805,
+          "bore": 36.55,
+          "lugR": 57.15,
+          "lugH": 7.5,
+          "hub": 78.41858726620538,
+          "centerBack": 38.349999999999994,
+          "centerTop": 59.349999999999994,
+          "offset": -5,
+          "dish": 43.349999999999994,
+          "exposed": true,
+          "well": 15.468587266205375,
+          "mouth": 17.268587266205376,
+          "headR": 11,
+          "capR": 38.88141273379462,
+          "recess": 12,
+          "reliefR": 0,
+          "deck": 18.140706366897312,
+          "inner": 74.56858726620538,
+          "shoulder": 100.73585305649489,
+          "seat": 6.140706366897312
+        },
+        "plateBoltR": 207.2592936331027,
+        "plateHead": 4.52,
+        "plateBack": 38.349999999999994,
+        "plateTop": 43.349999999999994,
+        "plateInner": 180.61858726620537,
+        "plateOuter": 218.4,
+        "plateSpacing": 18
+      },
+      "bytes": 19515868,
+      "exportMs": 2019
+    },
+    {
+      "id": "custom",
+      "checks": [
+        "Two-piece preview: final GLB uses solid Boolean fusion of barrel and flange.",
+        "Pocket adjusted for nut and bore clearance."
+      ],
+      "parts": [
+        [
+          "CNC center",
+          2
+        ],
+        [
+          "Outer half",
+          0
+        ],
+        [
+          "Inner half",
+          2
+        ],
+        [
+          "Backing plate",
+          0
+        ],
+        [
+          "Assembly bolts",
+          3
+        ],
+        [
+          "Lug hardware",
+          2
+        ],
+        [
+          "Center cap",
+          0
+        ],
+        [
+          "Valve stem",
+          5
+        ],
+        [
+          "Tire assembly",
+          0
+        ]
+      ],
+      "roundTrip": true,
+      "d": {
+        "bead": 228.6,
+        "W": 266.7,
+        "front": 133.35,
+        "back": -133.35,
+        "R": 240.6,
+        "lip": 99,
+        "joint": 34.349999999999994,
+        "seatR": 221.4,
+        "discR": 218.4,
+        "boltR": 207.08090143586125,
+        "boltH": 2.9,
+        "washerR": 5.819098564138756,
+        "bevel": 2.3190985641387565,
+        "outer": 193.54270430758373,
+        "bore": 36.55,
+        "lugR": 57.15,
+        "lugH": 7.5,
+        "hub": 78.06180287172249,
+        "centerBack": 38.349999999999994,
+        "centerTop": 59.349999999999994,
+        "offset": -5,
+        "dish": 43.349999999999994,
+        "exposed": true,
+        "well": 15.111802871722489,
+        "mouth": 16.91180287172249,
+        "headR": 11,
+        "capR": 39.238197128277505,
+        "recess": 12,
+        "reliefR": 0,
+        "deck": 18.319098564138756,
+        "inner": 74.2118028717225,
+        "shoulder": 100.00317414453613,
+        "seat": 6.319098564138756
+      },
+      "bytes": 15425064,
+      "exportMs": 2331
+    },
+    {
+      "id": "one-piece",
+      "checks": [
+        "One-piece preview: the final GLB uses a solid Boolean fusion of barrel and face.",
+        "Pocket adjusted for nut and bore clearance."
+      ],
+      "parts": [
+        [
+          "CNC center",
+          2
+        ],
+        [
+          "Outer half",
+          0
+        ],
+        [
+          "Inner half",
+          1
+        ],
+        [
+          "Backing plate",
+          0
+        ],
+        [
+          "Assembly bolts",
+          0
+        ],
+        [
+          "Lug hardware",
+          2
+        ],
+        [
+          "Center cap",
+          0
+        ],
+        [
+          "Valve stem",
+          5
+        ],
+        [
+          "Tire assembly",
+          0
+        ]
+      ],
+      "roundTrip": true,
+      "d": {
+        "bead": 228.6,
+        "W": 266.7,
+        "front": 133.35,
+        "back": -133.35,
+        "R": 240.6,
+        "lip": 65,
+        "joint": 68.35,
+        "seatR": 221.4,
+        "discR": 218.4,
+        "boltR": 207.08090143586125,
+        "boltH": 2.9,
+        "washerR": 5.819098564138756,
+        "bevel": 2.3190985641387565,
+        "outer": 207.92090143586125,
+        "bore": 36.55,
+        "lugR": 57.15,
+        "lugH": 7.5,
+        "hub": 78.06180287172249,
+        "centerBack": 72.35,
+        "centerTop": 93.35,
+        "offset": -5,
+        "dish": 77.35,
+        "exposed": false,
+        "well": 15.111802871722489,
+        "mouth": 16.91180287172249,
+        "headR": 11,
+        "capR": 39.238197128277505,
+        "recess": 12,
+        "reliefR": 0,
+        "deck": 18.319098564138756,
+        "inner": 74.2118028717225,
+        "shoulder": 102.73503159890886,
+        "seat": 6.319098564138756
+      },
+      "bytes": 6955332,
+      "exportMs": 1684
+    }
+  ],
+  "errors": []
+}
