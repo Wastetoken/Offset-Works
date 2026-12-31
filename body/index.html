@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V34</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V31</title>
 <style>
 :root{color-scheme:dark;--bg:#111418;--panel:#181c21;--sub:#12161a;--line:#303a44;--line2:#46505a;--type:#e6ebef;--muted:#97a5ae;--accent:#f0a36c;--green:#8dd7bc;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--cyan:#83d4e1}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);font:13px Arial,Helvetica,sans-serif;color:var(--type);overflow:hidden}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:#222931;border:1px solid #39434d;border-radius:4px;padding:8px 10px;transition:.15s;white-space:nowrap}button:hover{background:#313b46;border-color:#657481}button.active{background:#3c2c24;border-color:#c78153;color:#ffc49e}button.primary{background:#e7a174;border:1px solid #f6b48c;color:#181615;font-weight:800}button.primary:hover{background:#ffbf95}button:disabled{opacity:.4;cursor:default}input[type=range]{width:100%;height:16px;accent-color:var(--accent);margin:2px 0}input[type=checkbox]{accent-color:var(--accent)}input[type=number],input[type=text],select{background:#11161a;border:1px solid #3b4650;border-radius:4px;padding:6px;outline:none;min-width:0}input:focus,select:focus{border-color:var(--accent)}input[type=color]{width:48px;height:28px;padding:2px;background:#101418;border:1px solid #43515e;border-radius:4px;cursor:pointer}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#414b56;border-radius:6px}
 #app{display:grid;height:100dvh;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:64px minmax(0,1fr) 30px}header{display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;background:#171c21;border-bottom:1px solid var(--line);z-index:4}.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.mark{width:33px;height:33px;border:2px solid var(--accent);transform:rotate(-18deg);border-radius:7px;position:relative}.mark:before,.mark:after{content:"";height:3px;position:absolute;left:5px;right:5px;top:9px;background:var(--accent);transform:skewY(-18deg)}.mark:after{top:19px;transform:skewY(18deg)}.brand b{font-size:16px;letter-spacing:1.8px;font-weight:900}.brand small{display:block;color:#a7b5be;font-size:10px;letter-spacing:2px;margin-top:3px}.project{display:flex;flex-direction:column;flex:1;min-width:0;padding-left:16px;border-left:1px solid var(--line);line-height:1.3}.project span{font:10px var(--mono);color:var(--muted)}.project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px}.actions{display:flex;gap:6px;align-items:center;flex-shrink:0}.workbench{min-height:0;min-width:0;display:grid;grid-template-columns:304px minmax(0,1fr) 310px;overflow:hidden}.side{min-width:0;min-height:0;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.tabs{display:flex;min-height:43px;border-bottom:1px solid var(--line);background:#151a1e}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;flex:1;color:var(--muted);padding:9px 4px;font-size:11px;letter-spacing:.25px;font-weight:bold}.tabs button.active{background:#242b32;color:var(--type);border-color:var(--accent)}.scroll{overflow:auto;min-height:0;flex:1;padding:14px 14px 25px}.head{font-size:11px;letter-spacing:1.25px;font-weight:bold;color:#bfc8ce;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.head span{color:var(--muted);font:10px var(--mono);letter-spacing:0;text-transform:none}.block{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.control{margin:0 0 12px}.control label{font-size:12px}.lab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.value{display:flex;align-items:center;gap:4px}.value input{font:11px var(--mono);width:63px;text-align:right;padding:4px 5px}.unit{font:10px var(--mono);color:var(--muted);min-width:16px}.control select{width:100%;margin-top:5px}.hint{font-size:11px;line-height:1.48;color:var(--muted);margin:6px 0 12px}.muted{color:var(--muted)}.small{font:10px var(--mono);color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.row label{font-size:12px}.row select{max-width:155px}.pill{font:10px var(--mono);color:var(--muted);border:1px solid #414d59;border-radius:4px;padding:4px 6px}.badge{font:10px var(--mono);color:var(--green);border:1px solid #325d50;background:#132a25;padding:4px 6px;border-radius:4px}.warn{color:#ffc18b}.good{color:var(--green)}.presetGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.preset{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:65px;padding:9px 8px;font-size:11px;background:#14191e}.preset svg{width:65px;height:22px;stroke:currentColor;fill:none;stroke-width:2}.preset small{color:var(--muted);font-size:9px}.family{display:flex;gap:8px;align-items:center;background:#14191e;border:1px solid #313b45;padding:9px 8px;margin:5px 0;border-radius:4px;cursor:pointer}.family.active{border-color:#d18c5b;background:#302620}.family b{font-size:11px;font-weight:600;flex:1}.family small{font:10px var(--mono);color:var(--muted)}.family input{margin-left:2px}.family:hover{border-color:#73808d}.part{padding:7px 8px;border:1px solid #313b45;border-radius:4px;margin-bottom:5px;display:flex;align-items:center;gap:7px;background:#13181c;cursor:pointer}.part.active{border-color:#e5a271;background:#352a24}.part b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.part .parttext{flex:1;min-width:0}.dot{width:8px;height:8px;border-radius:50%;background:#83c4a6;flex-shrink:0}.dot.warn{background:#dba46f}.part small{display:block;color:var(--muted);font:9px var(--mono);margin-top:3px}.tools{display:flex;gap:5px;flex-wrap:wrap}.tools button{font-size:11px;padding:6px 8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#11171c;border:1px solid #303a44;border-radius:4px;padding:9px}.stat small{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}.stat b{font:600 14px var(--mono);color:var(--type)}.stage{min-width:0;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#424c56,#242b32 48%,#11171c 87%)}#viewport,#blueprint{position:absolute;inset:0;touch-action:none}#viewport canvas,#blueprint canvas{width:100%;height:100%;display:block;touch-action:none}#blueprint{display:none;background:#121a20;z-index:1}#blueprint.open{display:block}.viewbar{position:absolute;left:12px;right:12px;top:12px;z-index:2;display:flex;justify-content:space-between;gap:7px}.viewbar .tools{gap:3px}.viewbar button{font-size:11px;background:#151b20e8;padding:7px 9px;white-space:nowrap}.stageTitle{position:absolute;left:18px;top:64px;pointer-events:none;z-index:2}.stageTitle h1{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.5px;text-shadow:0 2px 8px #0006}.stageTitle p{font:11px var(--mono);color:#b0bec8;margin:0}.legend{position:absolute;right:16px;top:64px;text-align:right;line-height:1.55;font:10px var(--mono);color:#b9c3c9;pointer-events:none;z-index:2}.overlay{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:end;justify-content:space-between;gap:8px;pointer-events:none;z-index:2}.toolbar{background:#171d23eb;border:1px solid #45515a;border-radius:5px;padding:7px 8px;display:flex;align-items:center;gap:7px;pointer-events:auto}.toolbar label{font:10px var(--mono);color:#b3c0c9}.toolbar input{width:78px}.toolbar button{padding:5px 8px;font-size:10px}.measure{text-align:right;line-height:1.5;font:10px var(--mono);color:#a7b6c1}.measure b{color:#e4ebef}.bluehelp{position:absolute;bottom:75px;left:14px;right:14px;font:10px var(--mono);text-align:center;color:#c2d2dc;pointer-events:none}.toast{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);max-width:85%;background:#222e37;border:1px solid #657a89;box-shadow:0 8px 32px #0007;padding:12px 16px;border-radius:6px;z-index:8;text-align:center;display:none}.toast.show{display:block}.busy{position:absolute;inset:0;background:#0a1017bb;z-index:10;display:none;place-items:center;backdrop-filter:blur(4px)}.busy.show{display:grid}.busy .dialog{padding:24px;background:#182128;border:1px solid #4d606e;border-radius:8px;max-width:85%;text-align:center;min-width:230px}.busy .progress{height:4px;background:#36434d;margin-top:15px;border-radius:5px;overflow:hidden}.busy .progress span{height:100%;display:block;background:var(--accent);transition:.2s}.statusbar{background:#15191f;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden;font:10px var(--mono);color:#a2b2bd;padding:0 12px}.materialGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.materialGrid button{display:flex;align-items:center;gap:6px;padding:7px 5px;font-size:10px;white-space:normal;text-align:left}.swatch{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 -6px 6px #0007;border:1px solid #f7f9fb24;flex-shrink:0}.record{display:flex;align-items:center;gap:6px;font-size:10px;padding:6px;border-bottom:1px solid #2d3943;min-width:0}.record b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-weight:500}.record span{font:9px var(--mono);color:var(--muted)}.mobile{display:none}.empty{padding:16px 8px;color:var(--muted);line-height:1.5}.groupSelect{width:100%;margin-bottom:8px}.divider{height:1px;background:var(--line);margin:14px 0}.search{width:100%;margin-bottom:8px}.srcUpload{width:100%;padding:11px;background:#222b32;border:1px dashed #62717d;text-align:center;color:#dbe5ed;border-radius:5px}.srcUpload:hover{border-color:var(--accent)}.swatchline{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}.chip{font:10px var(--mono);padding:5px 7px;border-radius:3px;background:#141a20;border:1px solid #34424c;color:#aabbc6}.del{color:#ffc9a7}.v11Align{margin:10px 0 12px;padding:10px;border:1px solid #a46f45;background:#25241f;border-radius:6px}.v11Align>b{font-size:11px;color:var(--accent);letter-spacing:.7px}.v11Align button.primary{width:100%;font-size:13px;padding:10px 6px;min-height:42px;margin:3px 0 7px}.v11Align .tools button{flex:1;min-height:34px}.v11Align p.hint{margin:6px 0}.kbd{font:10px var(--mono);padding:2px 4px;border:1px solid #425361;border-radius:3px;color:#b0bec7}
@@ -27,7 +27,7 @@
 @media(min-width:801px) and (max-width:1120px){.stageTitle{top:91px}.stageTitle p{display:none}.project{display:none}.workbench{grid-template-columns:234px minmax(0,1fr) 238px}.actions button{font-size:11px}.brand small{font-size:8px}.aeroCard small{font-size:9px}.viewbar button{padding:5px 3px}}
 @media(max-width:930px){.actions .offset-photo-open{display:none}}
 @media(max-width:800px){.aeroList{grid-template-columns:repeat(3,1fr)}.aeroCard svg{max-width:72px}}
-#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V34 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
+#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V35 · REVIEW</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
 <main class="workbench" id="workbench"><aside class="side left"><div id="leftTabs" class="tabs"><button data-tab="scan" class="active">SCAN</button><button data-tab="kit">KIT</button><button data-tab="shape">SCULPT</button><button data-tab="wheels">WHEELS</button><button class="mobile" id="mobileRight">PARTS →</button></div><div class="scroll" id="leftContent"></div></aside>
 <section class="stage" id="stage"><div id="viewport"></div><div id="blueprint"><canvas id="draft" aria-label="Orthographic scan outline drawing surface"></canvas><div id="bluehelp" class="bluehelp"></div><div id="zoneEditor" class="zone-editor">
  <div class="zone-primary"><label for="zoneSelect">TRACE REGION</label><select id="zoneSelect" aria-label="Select region to outline"></select><button type="button" id="zoneAxles">Axle landmarks</button><button type="button" id="zoneFit" title="Fit to selected outline">Fit region</button><button type="button" id="zoneWhole">Fit vehicle</button></div>
@@ -4841,7 +4841,7 @@ function bumperLoop(d,h){
 // a separately designed loft: never sample the warped painted surface again
 // as the depth increases. A planar rear station gives the core and slats a
 // genuine mounting plane rather than a distorted copy of the bumper skin.
-function bumperDuctLoft(d,h,axis,thickness,depth,N){
+function bumperDuctLoft(d,h,axis,thickness,depth,N,build=true){
  const loop=bumperLoop(d,h),mouth=loop.map(([a,b])=>d.surface(a,b)),n=mouth.length;
  const home=d.surface((h.u0+h.u1)/2,(h.v0+h.v1)/2);
  const up=hA(0,1,0),right=up.clone().cross(axis).normalize();
@@ -4877,6 +4877,7 @@ function bumperDuctLoft(d,h,axis,thickness,depth,N){
    return center.clone().addScaledVector(right,x).addScaledVector(up,y)
      .addScaledVector(axis,bA(q.dot(axis),plane(x,y)-setback,t));
  };
+ if(!build)return {position:(u,v,t)=>loft(d.surface(bA(h.u0,h.u1,u),bA(h.v0,h.v1,v)),t)};
  const wall=Math.min(.0032,Math.max(.0018,thickness*.72)),r=wall*.5;
  const fit=Math.max(.0017,thickness*.45); // physical installed seam
  const edgeZ=Math.max(.0032,thickness*1.10); // modest recessed highlight at mouth, behind painted lip
@@ -7788,7 +7789,167 @@ function v11Direction(root,axis,bounds){
  for(const kind of ['mount','wheel','body']){let [f,r]=groups[kind];if(!!f.length===!!r.length)continue;let x=med(f.length?f:r);if(Math.abs(x-center)>extent*.25)return{sign:(x>center?1:-1)*(f.length?1:-1),method:'Single-ended '+kind+' evidence (check nose)',reliable:false};}
  return{sign:1,method:'No reliable front/rear labels; positive source axis assumed',reliable:false};
 }
-function cl(P,A={}){P.updateMatrixWorld(!0);let Q=new sE().setFromObject(P,!0),B=Q.getSize(hA());if(!Number.isFinite(B.length())||B.length()<1e-8)throw Error("The GLB does not contain a usable mesh.");let C=["X","Y","Z"],g=C.slice().sort((G,z)=>B[G.toLowerCase()]-B[z.toLowerCase()]),I=A.up&&A.up!=="Auto"?A.up.replace("-",""):g[0],D=String(A.up).startsWith("-")?-1:1;A.up==="Auto"&&B.y<B[g[2].toLowerCase()]*.65&&B.y<B[g[0].toLowerCase()]*1.33&&(I="Y");let w=A.forward&&A.forward!=="Auto"?A.forward:C.filter(G=>G!==I).sort((G,z)=>B[z.toLowerCase()]-B[G.toLowerCase()])[0];w===I&&(w=C.find(G=>G!==I));let direction=v11Direction(P,w,Q);if(direction.method.startsWith("No reliable"))direction=cabinDirection(P,Q,w,I,D)||direction;let E=direction.sign,i=[],t=[];P.traverse(G=>{if(/^MOUNT_[FR][LR]$/i.test(G.name||"")){let Y=G.getWorldPosition(hA())[w.toLowerCase()];(/^MOUNT_F/i.test(G.name)?i:t).push(Y)}});A.flip&&(E*=-1);let e=sl(I).multiplyScalar(D),n=sl(w).multiplyScalar(E),o=e.clone().cross(n).normalize(),c=new Hs().set(o.x,o.y,o.z,0,e.x,e.y,e.z,0,n.x,n.y,n.z,0,0,0,0,1);A.yaw&&c.premultiply(new Hs().makeRotationY(A.yaw*Math.PI/180));let v=new sE;P.traverse(G=>{G.isMesh&&G.geometry?.attributes.position&&(G.geometry.computeBoundingBox(),v.union(Ho(G.geometry,c.clone().multiply(G.matrixWorld))))});let j=v.getSize(hA()),r=v.getCenter(hA()),a=1,k=j.z,U=[1,.01,.001,.0254,.3048],l=U.filter(G=>k*G>=3.3&&k*G<=5.65),T=i.length&&t.length?Math.abs(hQ(i)-hQ(t)):0;l.length?a=l.sort((G,z)=>Math.abs(k*G-4.5)-Math.abs(k*z-4.5))[0]:a=T>k*.4&&T<k*.82?2.65/T:4.43/k,(k*a<3.3||k*a>5.8)&&(a=4.43/k),A.length>0&&(a=A.length/k);let h=new Hs().makeScale(a,a,a).multiply(new Hs().makeTranslation(-r.x,-v.min.y,-r.z)).multiply(c);return{matrix:h,inverse:h.clone().invert(),scale:a,up:I,forward:w,sign:E,directionMethod:direction.method,directionReliable:direction.reliable,flipped:!!A.flip,sourceBounds:Q,rawLength:k,estimated:!A.length&&U.indexOf(a)<0}}function gz(P,A){P.updateMatrixWorld(!0);let Q=[];return P.traverse(B=>{if(!B.isMesh||!B.geometry?.attributes.position)return;let C=el(B),g=B.geometry;g.computeBoundingBox();let I=A.clone().multiply(B.matrixWorld);if(B.isInstancedMesh){let D=new Hs;for(let w=0;w<B.count;w++){B.getMatrixAt(w,D);let E=I.clone().multiply(D),M=Ho(g,E);Q.push({o:B,geom:g,m:E,box:M,name:C+" #"+w,kind:il(C)})}}else{let D=Ho(g,I);Q.push({o:B,geom:g,m:I,box:D,name:C,kind:il(C)})}}),Q}function tl(P){let A=0,Q=0;for(let M of P)A+=M.geom.attributes.position.count,Q+=M.geom.index?.count||M.geom.attributes.position.count;if(!A||Q<3)return null;if(A>12e6||Q>36e6)throw Error("Mesh exceeds local scan budget. Decimate the car below 12M vertices or 12M triangles first.");let B=new Float32Array(A*3),C=new Uint32Array(Q),g=0,I=0,D=hA();for(let M of P){let s=M.geom.attributes.position,i=s.count,t=M.geom.index;for(let e=0;e<i;e++)M.o.isSkinnedMesh||M.o.morphTargetInfluences?.some(n=>n!==0)?M.o.getVertexPosition(e,D):D.fromBufferAttribute(s,e),D.applyMatrix4(M.m),D.toArray(B,(g+e)*3);if(t)for(let e=0;e<t.count;e++)C[I++]=g+t.getX(e);else for(let e=0;e<i;e++)C[I++]=g+e;g+=i}let w=new XA;w.setAttribute("position",new _A(B,3)),w.setIndex(new _A(C,1)),w.computeBoundingBox();let E=new H8(w,{strategy:2,maxLeafSize:12});return{geo:w,bvh:E,triangles:Q/3}}function bo(P){P&&P.geo.dispose()}var N8=class{constructor(A,Q,B=[]){this.source=A,this.transform=Q,this.records=gz(A,Q.matrix),this.bounds=new sE;for(let C of this.records)this.bounds.union(C.box);this.size=this.bounds.getSize(hA()),this.L=this.size.z,this.W=this.size.x,this.H=this.size.y,this.min=this.bounds.min,this.max=this.bounds.max,this.excluded=new Set(B),this.ray=new Pz,this.cache=new Map,this.full=tl(this.records),this.classifyWheels();
+function cl(P,A={}){P.updateMatrixWorld(!0);let Q=new sE().setFromObject(P,!0),B=Q.getSize(hA());if(!Number.isFinite(B.length())||B.length()<1e-8)throw Error("The GLB does not contain a usable mesh.");let C=["X","Y","Z"],g=C.slice().sort((G,z)=>B[G.toLowerCase()]-B[z.toLowerCase()]),I=A.up&&A.up!=="Auto"?A.up.replace("-",""):g[0],D=String(A.up).startsWith("-")?-1:1;A.up==="Auto"&&B.y<B[g[2].toLowerCase()]*.65&&B.y<B[g[0].toLowerCase()]*1.33&&(I="Y");let w=A.forward&&A.forward!=="Auto"?A.forward:C.filter(G=>G!==I).sort((G,z)=>B[z.toLowerCase()]-B[G.toLowerCase()])[0];w===I&&(w=C.find(G=>G!==I));let direction=v11Direction(P,w,Q);if(direction.method.startsWith("No reliable"))direction=cabinDirection(P,Q,w,I,D)||direction;let E=direction.sign,i=[],t=[];P.traverse(G=>{if(/^MOUNT_[FR][LR]$/i.test(G.name||"")){let Y=G.getWorldPosition(hA())[w.toLowerCase()];(/^MOUNT_F/i.test(G.name)?i:t).push(Y)}});A.flip&&(E*=-1);let e=sl(I).multiplyScalar(D),n=sl(w).multiplyScalar(E),o=e.clone().cross(n).normalize(),c=new Hs().set(o.x,o.y,o.z,0,e.x,e.y,e.z,0,n.x,n.y,n.z,0,0,0,0,1);A.yaw&&c.premultiply(new Hs().makeRotationY(A.yaw*Math.PI/180));let v=new sE;P.traverse(G=>{G.isMesh&&G.geometry?.attributes.position&&(G.geometry.computeBoundingBox(),v.union(Ho(G.geometry,c.clone().multiply(G.matrixWorld))))});let j=v.getSize(hA()),r=v.getCenter(hA()),a=1,k=j.z,U=[1,.01,.001,.0254,.3048],l=U.filter(G=>k*G>=3.3&&k*G<=5.65),T=i.length&&t.length?Math.abs(hQ(i)-hQ(t)):0;l.length?a=l.sort((G,z)=>Math.abs(k*G-4.5)-Math.abs(k*z-4.5))[0]:a=T>k*.4&&T<k*.82?2.65/T:4.43/k,(k*a<3.3||k*a>5.8)&&(a=4.43/k),A.length>0&&(a=A.length/k);let h=new Hs().makeScale(a,a,a).multiply(new Hs().makeTranslation(-r.x,-v.min.y,-r.z)).multiply(c);return{matrix:h,inverse:h.clone().invert(),scale:a,up:I,forward:w,sign:E,directionMethod:direction.method,directionReliable:direction.reliable,flipped:!!A.flip,sourceBounds:Q,rawLength:k,estimated:!A.length&&U.indexOf(a)<0}}function gz(P,A){P.updateMatrixWorld(!0);let Q=[];return P.traverse(B=>{if(!B.isMesh||!B.geometry?.attributes.position)return;let C=el(B),g=B.geometry;g.computeBoundingBox();let I=A.clone().multiply(B.matrixWorld);if(B.isInstancedMesh){let D=new Hs;for(let w=0;w<B.count;w++){B.getMatrixAt(w,D);let E=I.clone().multiply(D),M=Ho(g,E);Q.push({o:B,geom:g,m:E,box:M,name:C+" #"+w,kind:il(C)})}}else{let D=Ho(g,I);Q.push({o:B,geom:g,m:I,box:D,name:C,kind:il(C)})}}),Q}function tl(P){let A=0,Q=0;for(let M of P)A+=M.geom.attributes.position.count,Q+=M.geom.index?.count||M.geom.attributes.position.count;if(!A||Q<3)return null;if(A>12e6||Q>36e6)throw Error("Mesh exceeds local scan budget. Decimate the car below 12M vertices or 12M triangles first.");let B=new Float32Array(A*3),C=new Uint32Array(Q),g=0,I=0,D=hA();for(let M of P){let s=M.geom.attributes.position,i=s.count,t=M.geom.index;for(let e=0;e<i;e++)M.o.isSkinnedMesh||M.o.morphTargetInfluences?.some(n=>n!==0)?M.o.getVertexPosition(e,D):D.fromBufferAttribute(s,e),D.applyMatrix4(M.m),D.toArray(B,(g+e)*3);if(t)for(let e=0;e<t.count;e++)C[I++]=g+t.getX(e);else for(let e=0;e<i;e++)C[I++]=g+e;g+=i}let w=new XA;w.setAttribute("position",new _A(B,3)),w.setIndex(new _A(C,1)),w.computeBoundingBox();let E=new H8(w,{strategy:2,maxLeafSize:12});return{geo:w,bvh:E,triangles:Q/3}}function bo(P){P&&P.geo.dispose()}// V34 shared host query: record/material ownership, exterior-only triangle
+// index, ray normals and local continuity. Works on imported GLBs without
+// depending on a named car, and maintains source provenance through BVH.
+function v34SurfaceMaterial(rec,mat){
+ const m=mat||{},own=String(rec.o?.name||""),mn=String(m.name||""),label=own+" "+mn,
+ protectedMaterial=/glass|window|windshield|windscreen|transparent|head.?lamp|head.?light|tail.?light|lamp.?lens|light.?glass|optic|projector|reflector|brake|caliper|rotor|grill(?:e)?|radiator|intercooler|honeycomb|mesh.?intake|license|number.?plate|exhaust|interior|cockpit|seat|dashboard|wheel.?liner|wheel.?well|undertray|underbody|chassis|engine|suspension|mirror/i,
+ paint=/paint|livrea|livery|karosser|carrosser|body.?color|body.?shell|bodywork|bodycoat|primer/i,
+ skin=/fender|quarter|bumper|fascia|valance|hood|bonnet|door|rocker|sill|skirt|trunk|bootlid|decklid|roof/i;
+ if(rec.wheel||rec.lensCandidate||m.opacity<.90||m.transmission>.06||m.transparent&&m.opacity<.98)return null;
+ // A material name is stronger evidence than an inherited object name.
+ // Mixed primitives can retain paint while excluding their lens groups.
+ if(protectedMaterial.test(mn)&&!paint.test(mn))return null;
+ if(protectedMaterial.test(own)&&!paint.test(mn)&&!skin.test(own))return null;
+ const explicit=paint.test(mn)||paint.test(own)||skin.test(label);
+ if(rec.kind==="detail"&&!rec.mergedShell&&!explicit)return null;
+ if(rec.kind==="detail"&&protectedMaterial.test(label)&&!paint.test(mn))return null;
+ const kind=/fender|quarter|wheel.?arch/i.test(label)?"fender":/bumper|fascia|valance/i.test(label)?"bumper":/hood|bonnet/i.test(label)?"hood":/door|rocker|sill|skirt/i.test(label)?"door":/trunk|bootlid|decklid/i.test(label)?"trunk":/roof/i.test(label)?"roof":rec.kind==="detail"?"body":rec.kind;
+ return {kind,confidence:explicit||rec.mergedShell?1:.7};
+}
+function v34SurfaceIndex(records){
+ const sources=[];let nv=0,ni=0;
+ for(const r of records){
+  if(r.wheel||r.lensCandidate)continue;
+  const g=r.geom,pa=g.attributes.position,total=g.index?.count||pa.count,mats=Array.isArray(r.o.material)?r.o.material:[r.o.material],ranges=[];
+  const groups=g.groups.length?g.groups:[{start:0,count:total,materialIndex:0}];
+  for(const group of groups){
+   const mat=mats[group.materialIndex]||mats[0],tag=v34SurfaceMaterial(r,mat);
+   if(!tag)continue;
+   const start=Math.ceil(Math.max(0,group.start)/3)*3,end=Math.floor(Math.min(total,group.start+group.count)/3)*3;
+   if(end>start){ranges.push({start,end,tag,mat});ni+=end-start}
+  }
+  if(ranges.length){sources.push({r,ranges});nv+=pa.count}
+ }
+ if(!nv||!ni)return null;
+ if(nv>12e6||ni>36e6)throw Error("Exterior scan exceeds local mesh budget.");
+ const pos=new Float32Array(nv*3),idx=new Uint32Array(ni),owners=[],v=hA();let vi=0,ii=0;
+ for(const {r,ranges} of sources){
+  const g=r.geom,a=g.attributes.position,ix=g.index;
+  for(let i=0;i<a.count;i++){
+   if(r.o.isSkinnedMesh||r.o.morphTargetInfluences?.some(n=>n!==0))r.o.getVertexPosition(i,v);
+   else v.fromBufferAttribute(a,i);v.applyMatrix4(r.m).toArray(pos,(vi+i)*3);
+  }
+  for(const range of ranges){
+   const first=ii/3;
+   for(let j=range.start;j<range.end;j++)idx[ii++]=vi+(ix?ix.getX(j):j);
+   owners.push({first,last:ii/3,record:r,kind:range.tag.kind,confidence:range.tag.confidence,material:range.mat?.name||""});
+  }
+  vi+=a.count;
+ }
+ const geo=new XA();geo.setAttribute("position",new _A(pos,3));geo.setIndex(new _A(idx,1));geo.computeBoundingBox();
+ // Indirect BVH retains original triangle numbering for source attribution.
+ const bvh=new H8(geo,{strategy:2,maxLeafSize:12,indirect:true});
+ return {geo,bvh,triangles:ii/3,owners};
+}
+function v34Owner(index,face){
+ if(!index?.owners||!Number.isInteger(face))return null;
+ let a=0,b=index.owners.length-1;
+ while(a<=b){const j=(a+b)>>1,r=index.owners[j];if(face<r.first)b=j-1;else if(face>=r.last)a=j+1;else return r}
+ return null;
+}
+function v34TraceRay(car,ray,opts={}){
+ const index=opts.index||(car.body?.owners?car.body:car.v34Exterior||(car.v34Exterior=v34SurfaceIndex(car.bodyRecords||car.records.filter((r,i)=>!car.excluded?.has(i)))));
+ if(!index)return null;
+ const max=opts.limit??(20+car.L),first=index.bvh.raycastFirst(ray,2,0,max);
+ if(!first)return null;
+ const owner=v34Owner(index,first.faceIndex),normal=first.face?.normal?.clone()||hA(0,0,0),alignment=Math.abs(normal.dot(ray.direction)),minNormal=opts.minNormal??.06;
+ const sideOK=h=>opts.side==="R"?h.point.x>0:opts.side==="L"?h.point.x<0:true;
+ const admitted=(h,o,n)=>o&&sideOK(h)&&(!opts.kinds||opts.kinds.includes(o.kind))&&(!opts.accept||opts.accept(h.point,o.record,n,o));
+ const eligible=(h,o,n)=>admitted(h,o,n)&&Math.abs(n.dot(ray.direction))>=minNormal;
+ const output=(h,o,n,aligned)=>({point:h.point.clone(),normal:n.clone(),record:o.record,kind:o.kind,confidence:o.confidence*(aligned?1:.5),distance:h.distance,material:o.material,alignment:Math.abs(n.dot(ray.direction))});
+ if(eligible(first,owner,normal))return output(first,owner,normal,true);
+ // Only look just behind the initial exterior hit. Never fall through
+ // a grille or arch to an unrelated deep interior panel.
+ const depth=opts.searchBehind??opts.maxBehind??.024,near=index.bvh.raycast(ray,2,Math.max(0,first.distance-.00001),Math.min(max,first.distance+depth)).sort((a,b)=>a.distance-b.distance);
+ for(const h of near){const o=v34Owner(index,h.faceIndex),n=h.face?.normal||hA(0,0,0);if(eligible(h,o,n))return output(h,o,n,true)}
+ if(!opts.strict&&admitted(first,owner,normal))return output(first,owner,normal,false);
+ return null;
+}
+function v34ExteriorRay(car,side,a,b,opts={}){
+ const ray=new Pz(),D=2;
+ if(side==="R"){ray.origin.set(car.max.x+D,a,b);ray.direction.set(-1,0,0)}
+ else if(side==="L"){ray.origin.set(car.min.x-D,a,b);ray.direction.set(1,0,0)}
+ else if(side==="F"){ray.origin.set(a,b,car.max.z+D);ray.direction.set(0,0,-1)}
+ else if(side==="B"){ray.origin.set(a,b,car.min.z-D);ray.direction.set(0,0,1)}
+ else if(side==="T"){ray.origin.set(a,car.max.y+D,b);ray.direction.set(0,-1,0)}
+ else return null;
+ return v34TraceRay(car,ray,{...opts,side});
+}
+function v34ExteriorSample(car,side,a,b,opts={}){
+ const h=v34ExteriorRay(car,side,a,b,opts);return h?side==="R"||side==="L"?Math.abs(h.point.x):side==="F"||side==="B"?h.point.z:h.point.y:null;
+}
+// Local support recovery is measured on a small neighborhood. Require
+// a coherent cluster with multiple actual hits and no large depth jump.
+function v34LocalFit(car,side,a,b,fallback,stats,accept=null){
+ if(stats)stats.total++;
+ const valid=v=>v!=null&&(!accept||accept(v));
+ const directly=car.sample(side,a,b);if(valid(directly)){if(stats)stats.direct++;return directly}
+ for(const r of [.008,.016,.028,.040]){
+  const hits=[];for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1],[.707,.707],[-.707,.707],[.707,-.707],[-.707,-.707]]){
+   const q=v34ExteriorRay(car,side,a+x*r,b+y*r,{strict:true,minNormal:.10});
+   if(!q||q.confidence<.7)continue;const v=side==="R"||side==="L"?Math.abs(q.point.x):side==="F"||side==="B"?q.point.z:q.point.y;
+   if(valid(v))hits.push({v,kind:q.kind,record:q.record,normal:q.normal});
+  }
+  if(hits.length<3)continue;
+  hits.sort((x,y)=>x.v-y.v);
+  const maxSpread=Math.min(.036,r*.9+.006);let best=[];
+  for(let i=0;i<hits.length;i++){const cluster=hits.filter(h=>Math.abs(h.v-hits[i].v)<=maxSpread*.5&&Math.abs(h.normal.dot(hits[i].normal))>.65);if(cluster.length>best.length)best=cluster}
+  if(best.length<3||best.length<hits.length*.6)continue;
+  if(stats)stats.near++;return hQ(best.map(h=>h.v))
+ }
+ if(stats)stats.miss++;return fallback;
+}
+
+// Independent visible-surface audit. It compares actual rays through
+// final generated panels with the retained original triangles, not
+// support percentages, and retains the specific offending source record.
+function v34RetainedRecords(car){
+ const map=new Map((car.v6Preview||[]).map(r=>[r.obj,r]));
+ return car.records.filter(r=>!r.wheel&&!map.get(r.o)?.hidden&&!car.excluded?.has(car.records.indexOf(r))).map(r=>({...r,geom:map.get(r.o)?.cut||r.geom}));
+}
+function v34AuditHostExposure(car,parts,opts={}){
+ const retained=v34RetainedRecords(car),index=v34SurfaceIndex(retained),report=[];
+ if(!index)return {status:"unavailable",parts:[]};
+ const targets=parts.filter(p=>p.group.visible&&(/^(Front|Rear)_(Fender|Bumper_Fascia)|^Side_Skirt_[LR]_1/.test(p.id))&&!/Joint|Upper_Mount|Support|Return|Bracket/.test(p.id));
+ try{
+  for(const p of targets){
+   const mesh=p.group.children[0];if(!mesh?.geometry?.attributes.position)continue;
+   const copy=mesh.geometry.clone(),bvh=new H8(copy,{strategy:2,maxLeafSize:12}),box=p.box,side=p.family==="frontBumper"?"F":p.family==="rearBumper"?"B":box.getCenter(hA()).x<0?"L":"R",
+     spanA=side==="R"||side==="L"?"y":"x",spanB=side==="R"||side==="L"?"z":"y",dim=box.getSize(hA()),n=Math.max(12,Math.min(64,Math.ceil(dim[spanA]/.018))),m=Math.max(12,Math.min(64,Math.ceil(dim[spanB]/.018)));
+   const ray=new Pz(),grid=[],points=[];let samples=0,exposed=0,maxMm=0;
+   const draw=(a,b)=>{
+    if(side==="R"){ray.origin.set(car.max.x+1,a,b);ray.direction.set(-1,0,0)}
+    if(side==="L"){ray.origin.set(car.min.x-1,a,b);ray.direction.set(1,0,0)}
+    if(side==="F"){ray.origin.set(a,b,car.max.z+1);ray.direction.set(0,0,-1)}
+    if(side==="B"){ray.origin.set(a,b,car.min.z-1);ray.direction.set(0,0,1)}
+   };
+   for(let i=0;i<=n;i++){
+    const row=[];for(let j=0;j<=m;j++){
+     const a=bA(box.min[spanA],box.max[spanA],i/n),b=bA(box.min[spanB],box.max[spanB],j/m);
+     draw(a,b);const kit=bvh.raycastFirst(ray,2,0,20+car.L),host=kit&&index.bvh.raycastFirst(ray,2,0,20+car.L);
+     row.push(kit?{kit,host}:null)
+    }grid.push(row)
+   }
+   for(let i=1;i<n;i++)for(let j=1;j<m;j++){
+    const x=grid[i][j];if(!x||!grid[i-1][j]||!grid[i+1][j]||!grid[i][j-1]||!grid[i][j+1])continue;
+    // Exclude the strip naturally occupied by the mating flange or
+    // requested panel outline. Avoid interpreting a seam as poke-through.
+    samples++;
+    if(!x.host)continue;
+    const protrude=x.kit.distance-x.host.distance;
+    if(protrude<.004)continue;
+    exposed++;maxMm=Math.max(maxMm,protrude*1000);
+    const owner=v34Owner(index,x.host.faceIndex);if(points.length<100)points.push({point:x.host.point.toArray(),kitPoint:x.kit.point.toArray(),distanceMm:protrude*1000,source:owner?.record?.name||"unresolved source"});
+   }
+   copy.dispose();report.push({id:p.id,family:p.family,side,samples,exposed,maxMm,points})
+  }
+ }finally{bo(index)}
+ return {status:"measured",parts:report};
+}
+
+var N8=class{constructor(A,Q,B=[]){this.source=A,this.transform=Q,this.records=gz(A,Q.matrix),this.bounds=new sE;for(let C of this.records)this.bounds.union(C.box);this.size=this.bounds.getSize(hA()),this.L=this.size.z,this.W=this.size.x,this.H=this.size.y,this.min=this.bounds.min,this.max=this.bounds.max,this.excluded=new Set(B),this.ray=new Pz,this.cache=new Map,this.full=tl(this.records),this.classifyWheels();
  // Flattened exports can give every primitive its glass parent's name.
  // Require an opaque, full-length hull extending from sill to roof.
  for(const r of this.records){
@@ -7797,7 +7958,7 @@ function cl(P,A={}){P.updateMatrixWorld(!0);let Q=new sE().setFromObject(P,!0),B
     r.mergedShell=true;r.kind="body"
   }
  }
- measureTires(this),this.body=null,this.rebuildBody(),this.landmarks=this.detect(),this.quality={}}classifyWheels(){let A=this.H,Q=this.L,B=this.W,C=this.records.filter(g=>fo(g.name)&&g.box.getSize(hA()).y>.14&&g.box.getSize(hA()).z>.14&&g.box.getSize(hA()).z<Q*.3);for(let g of this.records){let I=g.box.getSize(hA()),D=g.box.getCenter(hA()),w=Math.max(I.y,I.z),E=["body","wheel"].includes(g.kind)&&w>.18&&w<Math.min(Q*.28,A*.85)&&I.z>.18&&I.y>.18&&I.x>.045&&I.y/I.z>.65&&I.y/I.z<1.5&&g.box.min.y<A*.16&&D.y<A*.48&&Math.abs(D.x)>B*.26&&I.x<I.z*.88,M=g.kind==="wheel"&&w>.06&&w<Q*.32&&D.y<A*.65,s=C.some(i=>{let t=i.box.getSize(hA()),e=i.box.getCenter(hA());return Math.abs(D.z-e.z)<t.z*.28&&Math.abs(D.y-e.y)<t.y*.35&&I.z<t.z*1.12&&I.y<t.y*1.12&&(Math.abs(D.x)>B*.21||I.x>B*.66)&&!/paint|fender|quarter|bumper|door|sill/i.test(g.name)});g.wheel=M||E||s||C.includes(g),g.wheel&&(g.kind="wheel")}}rebuildBody(){this.body!==this.full&&bo(this.body);let A=this.records.filter((C,g)=>!this.excluded.has(g)&&!C.wheel&&!detachedWing(this,C)&&!["detail","wheel"].includes(C.kind));A.length||(A=this.records.filter((C,g)=>!this.excluded.has(g))),this.body=tl(A)||this.full,this.bodyRecords=A;let Q=new sE;for(let C of A)Q.union(C.box);this.bodyW=Q.getSize(hA()).x||this.W,this.cache.clear();let B=[];for(let C=0;C<8;C++)for(let g=0;g<22;g++){let I=this.H*(.2+C*.038),D=bA(this.min.z+.17,this.max.z-.17,g/21);for(let w of["R","L"]){let E=this.sample(w,I,D);E!=null&&E>this.W*.23&&B.push(E)}}B.length>30&&(B.sort((C,g)=>C-g),this.bodyW=Math.min(this.W,B[Math.floor(B.length*.91)]*2)),this.cache.clear()}hit(A,Q,B,C=!1){let g=C?this.full:this.body;if(!g)return null;let I=this.ray,D=2;switch(A){case"R":I.origin.set(this.max.x+D,Q,B),I.direction.set(-1,0,0);break;case"L":I.origin.set(this.min.x-D,Q,B),I.direction.set(1,0,0);break;case"F":I.origin.set(Q,B,this.max.z+D),I.direction.set(0,0,-1);break;case"B":I.origin.set(Q,B,this.min.z-D),I.direction.set(0,0,1);break;case"T":I.origin.set(Q,this.max.y+D,B),I.direction.set(0,-1,0);break}let w=g.bvh.raycastFirst(I,mQ,0,20+this.L);return!w||A==="R"&&w.point.x<=0||A==="L"&&w.point.x>=0?null:w.point}sample(A,Q,B,C=!1){let g=A+":"+Math.round(Q*1e3)+":"+Math.round(B*1e3)+":"+C,I=this.cache.get(g);if(I!==void 0)return I;let D=this.hit(A,Q,B,C),w=D?A==="L"||A==="R"?Math.abs(D.x):A==="F"||A==="B"?D.z:D.y:null;return this.cache.size>4e5&&this.cache.clear(),this.cache.set(g,w),w}radial(A,Q,B,C){let g=Math.sin(Q),I=A*Math.cos(Q),D=this.ray;D.origin.set(g*(this.L+1),B,C+I*(this.L+1)),D.direction.set(-g,0,-I);let w=this.body.bvh.raycastFirst(D,mQ,0,this.L+1.1);return!w||A*(w.point.z-C)<-.1?null:w.point.clone()}fit(A,Q,B,C,g,I=null){g&&g.total++;let D=E=>E!=null&&(!I||I(E)),w=this.sample(A,Q,B);if(D(w))return g&&g.direct++,w;for(let E of[.008,.02,.045,.08,.13]){let M=[];for(let[s,i]of[[1,0],[-1,0],[0,1],[0,-1],[.707,.707],[-.707,.707],[.707,-.707],[-.707,-.707]]){let t=this.sample(A,Q+s*E,B+i*E);D(t)&&M.push(t)}if(M.length)return g&&g.near++,hQ(M)}return g&&g.miss++,C}detect(){let A=this.H,Q=this.L,B=this.W,C=this.min,g=this.max,I=this.records.filter(Y=>Y.wheel).map(Y=>({c:Y.box.getCenter(hA()),s:Y.box.getSize(hA()),named:ol(Y.name)})).filter(Y=>Y.s.z>.18&&Y.s.y>.18),D=this.records.filter(Y=>Y.wheel&&fo(Y.name)&&Y.box.getSize(hA()).y>.3&&Y.box.getSize(hA()).z>.3).map(Y=>({c:Y.box.getCenter(hA()),s:Y.box.getSize(hA()),named:!0}));D.length>=2&&(I=D);let w="bounds fallback",E=Q*.29,M=-Q*.29,s=A*.24,i=s,t=kA(A*.24,.25,.5),e=t,n=.3;if(I.length>=2){let Y=I.map(R=>R.c.z),H=(Math.max(...Y)+Math.min(...Y))/2,N=I.filter(R=>R.c.z>H),O=I.filter(R=>R.c.z<H);if(N.length&&O.length&&Math.max(...Y)-Math.min(...Y)>Q*.28){let R=V=>V.filter(cA=>Math.min(cA.s.y,cA.s.z)>.35).sort((cA,vA)=>Math.min(vA.s.y,vA.s.z)-Math.min(cA.s.y,cA.s.z)),X=R(N),u=R(O);X.length||(X=N),u.length||(u=O);let S=V=>{let cA=Math.max(...V.map(vA=>Math.min(vA.s.y,vA.s.z)));return V.filter(vA=>Math.min(vA.s.y,vA.s.z)>=cA*.91)};X=S(X),u=S(u),E=hQ(X.map(V=>V.c.z)),M=hQ(u.map(V=>V.c.z)),s=hQ(X.map(V=>V.c.y)),i=hQ(u.map(V=>V.c.y)),t=hQ(X.map(V=>Math.min(V.s.y,V.s.z)/2)),e=hQ(u.map(V=>Math.min(V.s.y,V.s.z)/2)),w=I.some(V=>V.named)?"named wheel meshes":"wheel-shaped mesh bounds",n=.93}}let o={F:[],R:[]};if(this.source.traverse(Y=>{if(/^MOUNT_[FR][LR]$/i.test(Y.name)){let H=Y.getWorldPosition(hA()).applyMatrix4(this.transform.matrix);o[Y.name.toUpperCase().includes("MOUNT_F")?"F":"R"].push(H)}}),o.F.length&&o.R.length){let Y=o.F,H=o.R;hQ(Y.map(N=>N.z))<hQ(H.map(N=>N.z))&&([Y,H]=[H,Y]),E=hQ(Y.map(N=>N.z)),M=hQ(H.map(N=>N.z)),s=hQ(Y.map(N=>N.y)),i=hQ(H.map(N=>N.y)),n<.7&&(t=kA(s,.2,.6),e=kA(i,.2,.6)),w="vehicle wheel-mount markers",n=.98}if(n<.7){let Y=[];for(let N of["R","L"])for(let O=0;O<18;O++){let R=C.y+A*(.028+O*.0095),X=[],u=-1;for(let S=0;S<=240;S++){let V=bA(C.z,g.z,S/240),cA=this.sample(N,R,V,!0),vA=cA!=null&&cA>B*.25;if(vA&&u<0&&(u=S),(!vA||S===240)&&u>=0){let W=S-1,wA=(W-u)*Q/240,iA=bA(C.z,g.z,(W+u)/2/240);wA>Q*.04&&wA<Q*.25&&X.push({mid:iA,len:wA,y:R}),u=-1}}for(let S=0;S<X.length;S++)for(let V=S+1;V<X.length;V++){let cA=X[S],vA=X[V],W=vA.mid-cA.mid;if(W<Q*.4||W>Q*.79)continue;let wA=(cA.len+vA.len)/Q-Math.abs(cA.len-vA.len)/Q*.9-Math.abs((cA.mid+vA.mid)/Q)*.13;Y.push({a:cA,b:vA,score:wA})}}if(Y.length){let X=function(u){let S=u.sort((V,cA)=>cA.len-V.len).slice(0,Math.min(5,u.length));return kA(hQ(S.map(V=>((V.len*.5)**2+V.y*V.y)/(2*Math.max(.04,V.y)))),A*.16,A*.35)};Y.sort((u,S)=>S.score-u.score);let N=Y[0],O=Y.filter(u=>Math.abs(u.a.mid-N.a.mid)<Q*.035&&Math.abs(u.b.mid-N.b.mid)<Q*.035),R=O.slice(0,Math.max(4,Math.ceil(O.length*.5)));M=hQ(R.map(u=>u.a.mid)),E=hQ(R.map(u=>u.b.mid)),t=X(O.map(u=>({...u.b}))),e=X(O.map(u=>({...u.a}))),s=C.y+t,i=C.y+e,w="bilateral low silhouette",n=O.length>=6?.82:.62}}if(this.tireScan){
+ measureTires(this),this.body=null,this.rebuildBody(),this.landmarks=this.detect(),this.quality={}}classifyWheels(){let A=this.H,Q=this.L,B=this.W,C=this.records.filter(g=>fo(g.name)&&g.box.getSize(hA()).y>.14&&g.box.getSize(hA()).z>.14&&g.box.getSize(hA()).z<Q*.3);for(let g of this.records){let I=g.box.getSize(hA()),D=g.box.getCenter(hA()),w=Math.max(I.y,I.z),E=["body","wheel"].includes(g.kind)&&w>.18&&w<Math.min(Q*.28,A*.85)&&I.z>.18&&I.y>.18&&I.x>.045&&I.y/I.z>.65&&I.y/I.z<1.5&&g.box.min.y<A*.16&&D.y<A*.48&&Math.abs(D.x)>B*.26&&I.x<I.z*.88,M=g.kind==="wheel"&&w>.06&&w<Q*.32&&D.y<A*.65,s=C.some(i=>{let t=i.box.getSize(hA()),e=i.box.getCenter(hA());return Math.abs(D.z-e.z)<t.z*.28&&Math.abs(D.y-e.y)<t.y*.35&&I.z<t.z*1.12&&I.y<t.y*1.12&&(Math.abs(D.x)>B*.21||I.x>B*.66)&&!/paint|fender|quarter|bumper|door|sill/i.test(g.name)});g.wheel=M||E||s||C.includes(g),g.wheel&&(g.kind="wheel")}}rebuildBody(){this.body!==this.full&&bo(this.body);let A=this.records.filter((C,g)=>!this.excluded.has(g)&&!C.wheel&&!detachedWing(this,C)&&(Array.isArray(C.o.material)?C.o.material:[C.o.material]).some(m=>v34SurfaceMaterial(C,m)));this.body=v34SurfaceIndex(A);if(!this.body)throw Error("No measurable exterior body surfaces. Check source mesh and scan exclusions.");this.bodyRecords=A;let Q=new sE;for(let C of A)Q.union(C.box);this.bodyW=Q.getSize(hA()).x||this.W,this.cache.clear();let B=[];for(let C=0;C<8;C++)for(let g=0;g<22;g++){let I=this.H*(.2+C*.038),D=bA(this.min.z+.17,this.max.z-.17,g/21);for(let w of["R","L"]){let E=this.sample(w,I,D);E!=null&&E>this.W*.23&&B.push(E)}}B.length>30&&(B.sort((C,g)=>C-g),this.bodyW=Math.min(this.W,B[Math.floor(B.length*.91)]*2)),this.cache.clear()}hit(A,Q,B,C=!1){if(!C)return v34ExteriorRay(this,A,Q,B)?.point||null;let g=this.full;if(!g)return null;let I=this.ray,D=2;switch(A){case"R":I.origin.set(this.max.x+D,Q,B),I.direction.set(-1,0,0);break;case"L":I.origin.set(this.min.x-D,Q,B),I.direction.set(1,0,0);break;case"F":I.origin.set(Q,B,this.max.z+D),I.direction.set(0,0,-1);break;case"B":I.origin.set(Q,B,this.min.z-D),I.direction.set(0,0,1);break;case"T":I.origin.set(Q,this.max.y+D,B),I.direction.set(0,-1,0);break}let w=g.bvh.raycastFirst(I,mQ,0,20+this.L);return!w||A==="R"&&w.point.x<=0||A==="L"&&w.point.x>=0?null:w.point}sample(A,Q,B,C=!1){let g=A+":"+Math.round(Q*1e3)+":"+Math.round(B*1e3)+":"+C,I=this.cache.get(g);if(I!==void 0)return I;let D=this.hit(A,Q,B,C),w=D?A==="L"||A==="R"?Math.abs(D.x):A==="F"||A==="B"?D.z:D.y:null;return this.cache.size>4e5&&this.cache.clear(),this.cache.set(g,w),w}radial(A,Q,B,C){let g=Math.sin(Q),I=A*Math.cos(Q),D=this.ray;D.origin.set(g*(this.L+1),B,C+I*(this.L+1)),D.direction.set(-g,0,-I);let w=v34TraceRay(this,D,{limit:this.L+1.1});return!w||A*(w.point.z-C)<-.1?null:w.point.clone()}fit(A,Q,B,C,g,I=null){return v34LocalFit(this,A,Q,B,C,g,I)}detect(){let A=this.H,Q=this.L,B=this.W,C=this.min,g=this.max,I=this.records.filter(Y=>Y.wheel).map(Y=>({c:Y.box.getCenter(hA()),s:Y.box.getSize(hA()),named:ol(Y.name)})).filter(Y=>Y.s.z>.18&&Y.s.y>.18),D=this.records.filter(Y=>Y.wheel&&fo(Y.name)&&Y.box.getSize(hA()).y>.3&&Y.box.getSize(hA()).z>.3).map(Y=>({c:Y.box.getCenter(hA()),s:Y.box.getSize(hA()),named:!0}));D.length>=2&&(I=D);let w="bounds fallback",E=Q*.29,M=-Q*.29,s=A*.24,i=s,t=kA(A*.24,.25,.5),e=t,n=.3;if(I.length>=2){let Y=I.map(R=>R.c.z),H=(Math.max(...Y)+Math.min(...Y))/2,N=I.filter(R=>R.c.z>H),O=I.filter(R=>R.c.z<H);if(N.length&&O.length&&Math.max(...Y)-Math.min(...Y)>Q*.28){let R=V=>V.filter(cA=>Math.min(cA.s.y,cA.s.z)>.35).sort((cA,vA)=>Math.min(vA.s.y,vA.s.z)-Math.min(cA.s.y,cA.s.z)),X=R(N),u=R(O);X.length||(X=N),u.length||(u=O);let S=V=>{let cA=Math.max(...V.map(vA=>Math.min(vA.s.y,vA.s.z)));return V.filter(vA=>Math.min(vA.s.y,vA.s.z)>=cA*.91)};X=S(X),u=S(u),E=hQ(X.map(V=>V.c.z)),M=hQ(u.map(V=>V.c.z)),s=hQ(X.map(V=>V.c.y)),i=hQ(u.map(V=>V.c.y)),t=hQ(X.map(V=>Math.min(V.s.y,V.s.z)/2)),e=hQ(u.map(V=>Math.min(V.s.y,V.s.z)/2)),w=I.some(V=>V.named)?"named wheel meshes":"wheel-shaped mesh bounds",n=.93}}let o={F:[],R:[]};if(this.source.traverse(Y=>{if(/^MOUNT_[FR][LR]$/i.test(Y.name)){let H=Y.getWorldPosition(hA()).applyMatrix4(this.transform.matrix);o[Y.name.toUpperCase().includes("MOUNT_F")?"F":"R"].push(H)}}),o.F.length&&o.R.length){let Y=o.F,H=o.R;hQ(Y.map(N=>N.z))<hQ(H.map(N=>N.z))&&([Y,H]=[H,Y]),E=hQ(Y.map(N=>N.z)),M=hQ(H.map(N=>N.z)),s=hQ(Y.map(N=>N.y)),i=hQ(H.map(N=>N.y)),n<.7&&(t=kA(s,.2,.6),e=kA(i,.2,.6)),w="vehicle wheel-mount markers",n=.98}if(n<.7){let Y=[];for(let N of["R","L"])for(let O=0;O<18;O++){let R=C.y+A*(.028+O*.0095),X=[],u=-1;for(let S=0;S<=240;S++){let V=bA(C.z,g.z,S/240),cA=this.sample(N,R,V,!0),vA=cA!=null&&cA>B*.25;if(vA&&u<0&&(u=S),(!vA||S===240)&&u>=0){let W=S-1,wA=(W-u)*Q/240,iA=bA(C.z,g.z,(W+u)/2/240);wA>Q*.04&&wA<Q*.25&&X.push({mid:iA,len:wA,y:R}),u=-1}}for(let S=0;S<X.length;S++)for(let V=S+1;V<X.length;V++){let cA=X[S],vA=X[V],W=vA.mid-cA.mid;if(W<Q*.4||W>Q*.79)continue;let wA=(cA.len+vA.len)/Q-Math.abs(cA.len-vA.len)/Q*.9-Math.abs((cA.mid+vA.mid)/Q)*.13;Y.push({a:cA,b:vA,score:wA})}}if(Y.length){let X=function(u){let S=u.sort((V,cA)=>cA.len-V.len).slice(0,Math.min(5,u.length));return kA(hQ(S.map(V=>((V.len*.5)**2+V.y*V.y)/(2*Math.max(.04,V.y)))),A*.16,A*.35)};Y.sort((u,S)=>S.score-u.score);let N=Y[0],O=Y.filter(u=>Math.abs(u.a.mid-N.a.mid)<Q*.035&&Math.abs(u.b.mid-N.b.mid)<Q*.035),R=O.slice(0,Math.max(4,Math.ceil(O.length*.5)));M=hQ(R.map(u=>u.a.mid)),E=hQ(R.map(u=>u.b.mid)),t=X(O.map(u=>({...u.b}))),e=X(O.map(u=>({...u.a}))),s=C.y+t,i=C.y+e,w="bilateral low silhouette",n=O.length>=6?.82:.62}}if(this.tireScan){
  const [front,rear]=this.tireScan;
  if(n<.98){E=front.z;M=rear.z;s=front.y;i=rear.y;w="Bilateral tire outlines";n=.96}
  t=front.radius;e=rear.radius;
@@ -7941,7 +8102,7 @@ function v6Subtract(poly,planes,interpolate){
 function v6TrimGeometry(rec,regions,removed=null){
  const src=rec.geom,attr=src.attributes,keys=Object.keys(attr).filter(k=>attr[k].itemSize>=1&&attr[k].itemSize<=4),p=attr.position,ix=src.index,n=ix?.count||p.count;
  if(rec.o.isSkinnedMesh||rec.o.isInstancedMesh||Object.values(src.morphAttributes||{}).some(a=>a.length))return null;
- const isPipe=/exhaust|muffler|tailpipe|scarico|auspuff|metal|chrome|chassis/i.test(rec.name+" "+rec.o.material?.name);const relevant=regions.filter(r=>rec.box.max.y>=r.y0&&rec.box.min.y<=r.y1&&rec.box.max.z>=r.z0&&rec.box.min.z<=r.z1&&(r.x0===undefined||rec.box.max.x>=r.x0&&rec.box.min.x<=r.x1)&&(r.kind==="chassisSlot"?true:r.kind==="oldTips"?isPipe:r.axis==="y"?["hood","body"].includes(rec.kind):rec.kind==="hood"?false:r.axis==="z"?((["body","fender","bumper"].includes(rec.kind)||v7BumperSkinDetail(rec)||(r.replaceIntake&&stockIntakeDetail(rec)))&&(r.side>0?rec.box.max.z:-rec.box.min.z)>=r.threshold):(r.side>0?rec.box.max.x:-rec.box.min.x)>=r.threshold));
+ const isPipe=/exhaust|muffler|tailpipe|scarico|auspuff|metal|chrome|chassis/i.test(rec.name+" "+rec.o.material?.name);const relevant=regions.filter(r=>rec.box.max.y>=r.y0&&rec.box.min.y<=r.y1&&rec.box.max.z>=r.z0&&rec.box.min.z<=r.z1&&(r.x0===undefined||rec.box.max.x>=r.x0&&rec.box.min.x<=r.x1)&&(r.kind==="chassisSlot"?true:r.kind==="oldTips"?isPipe:r.kind==="intake-clearance"?stockIntakeObstruction34(rec):r.kind==="bumper-skin"&&!r.lowAero&&stockIntakeObstruction34(rec)&&rec.kind!=="hood"?true:r.axis==="y"?["hood","body"].includes(rec.kind):rec.kind==="hood"?false:r.axis==="z"?((["body","fender","bumper"].includes(rec.kind)||v7BumperSkinDetail(rec)||(r.replaceIntake&&stockIntakeDetail(rec)))&&(r.side>0?rec.box.max.z:-rec.box.min.z)>=r.threshold):(r.side>0?rec.box.max.x:-rec.box.min.x)>=r.threshold));
  if(!relevant.length&&!removed?.size)return null;
  // Transform once. Untouched faces keep their original indices, attributes,
  // normals and material groups. New vertices exist only at clipped boundaries.
@@ -7989,6 +8150,15 @@ function v6TrimGeometry(rec,regions,removed=null){
  g.setIndex(indices);for(const group of groups)g.addGroup(...group);g.computeBoundingBox();g.computeBoundingSphere();g.userData={v6Clipped:changed};return g;
 }
 function v7BumperSkinDetail(rec){const nm=rec.o.name+" "+(rec.o.material?.name||"");return rec.kind==="detail"&&/bumper|fascia|valance|paraurti/i.test(rec.name)&&!/lamp|light|fanali|faro|fari|brake|caliper|exhaust|scarico|grill|griglia|radiator|license|plate/i.test(nm)}
+function stockIntakeObstruction34(rec){
+ if(rec.wheel||rec.lensCandidate)return false;
+ const n=rec.name+" "+rec.o.name+" "+(rec.o.material?.name||"");
+ if(/head.?light|tail.?light|light.?cover|light.?glass|lamp|fanali|faro|fari|mirror|glass|brake|caliper|exhaust|tire|tyre|rim|wheel/i.test(n))return false;
+ // Do not guess the trim name: limit the operation geometrically to the
+ // aperture in front of the new modeled radiator/core. Generic GLBs
+ // frequently assign the same opaque material to painted fascia and plate.
+ return rec.o.material?.opacity!==0;
+}
 function stockIntakeDetail(rec){return !rec.wheel&&!rec.lensCandidate&&/grill(?:e)?|griglia|honeycomb|gitter|intake.?mesh/i.test(rec.name+" "+rec.o.name+" "+(rec.o.material?.name||""))&&!/lamp|light|fanali|faro|fari|mirror|glass|brake|caliper|exhaust|interior/i.test(rec.name+" "+rec.o.name+" "+(rec.o.material?.name||""))}
 function v6CutEligible(rec){if(rec.mergedShell)return true;return !rec.wheel&&!rec.lensCandidate&&(rec.kind==="hood"||v7BumperSkinDetail(rec)||['body','fender','bumper'].includes(rec.kind)||rec.kind==='detail'&&/wheel.?arch|wheel.?well|liner|chassis/i.test(rec.o.name+' '+rec.o.material?.name))&&!/lamp|light|fanali|faro|fari|mirror|glass|brake|caliper|rotor|exhaust|interior/i.test(rec.o.name+' '+rec.o.material?.name)}
 function v6RestoreCuts(car){if(!car?.v6Preview)return;for(const entry of car.v6Preview){if(entry.hidden){entry.obj.visible=entry.originalVisible;continue}entry.obj.geometry=entry.original;entry.cut.dispose()}car.v6Preview=[]}
@@ -8020,7 +8190,7 @@ function v6ApplyCuts(car,enabled){
     changed+=(rec.geom.index?.count||rec.geom.attributes.position.count)/3;
     continue;
   }
-  const eligible=v6CutEligible(rec),intake=stockIntakeDetail(rec)&&regions.some(r=>r.replaceIntake);if(!eligible&&!intake&&!exhaustPart&&!regions.some(r=>r.kind==="oldTips"&&rec.box.min.z<=r.z1&&rec.box.min.y<=r.y1))continue;done.add(rec.o);if(eligible&&regions.some(r=>v7OldAero(rec,r,car))){car.v6Preview.push({obj:rec.o,hidden:true,originalVisible:rec.o.visible});rec.o.visible=false;changed+=(rec.geom.index?.count||rec.geom.attributes.position.count)/3;continue}let cut=v6TrimGeometry(rec,eligible?regions:regions.filter(r=>r.kind==="oldTips"||(intake&&r.replaceIntake)),exhaustPart?.removed);if(cut){car.v6Preview.push({obj:rec.o,original:rec.geom,cut});rec.o.geometry=cut;changed+=cut.userData.v6Clipped}}
+  const eligible=v6CutEligible(rec),intake=(stockIntakeDetail(rec)||stockIntakeObstruction34(rec))&&regions.some(r=>r.replaceIntake),fascia=stockIntakeObstruction34(rec)&&rec.kind!=="hood"&&regions.some(r=>r.kind==="bumper-skin"&&!r.lowAero);if(!eligible&&!intake&&!fascia&&!exhaustPart&&!regions.some(r=>r.kind==="oldTips"&&rec.box.min.z<=r.z1&&rec.box.min.y<=r.y1))continue;done.add(rec.o);if(eligible&&regions.some(r=>v7OldAero(rec,r,car))){car.v6Preview.push({obj:rec.o,hidden:true,originalVisible:rec.o.visible});rec.o.visible=false;changed+=(rec.geom.index?.count||rec.geom.attributes.position.count)/3;continue}let cut=v6TrimGeometry(rec,eligible?regions:regions.filter(r=>r.kind==="oldTips"||(intake&&r.replaceIntake)||(fascia&&r.kind==="bumper-skin"&&!r.lowAero)),exhaustPart?.removed);if(cut){car.v6Preview.push({obj:rec.o,original:rec.geom,cut});rec.o.geometry=cut;changed+=cut.userData.v6Clipped}}
  return changed;
 }
 
@@ -8048,6 +8218,29 @@ function v27FairRail(data,count=9,upper=false){
  return a=>{const u=kA(a,0,1)*(count-1),i=Math.floor(u),t=u-i,at=j=>knots[kA(j,0,count-1)],t2=t*t,t3=t2*t;
   return ((1-3*t+3*t2-t3)*at(i-1)+(4-6*t2+3*t3)*at(i)+(1+3*t+3*t2-3*t3)*at(i+1)+t3*at(i+2))/6};
 }
+function v34FrontLampRail(car,mark,records){
+ const W=car.bodyW*.5, H=car.H, pts=[];
+ for(const r of records){
+  const n=r.name+" "+r.o.name+" "+(r.o.material?.name||"");
+  if(/fog.?light|indicator|turn.?signal|tail.?light|rear.?light|glass.?red|glass.?orange/i.test(n))continue;
+  const v=r.geom.attributes.position, q=hA();
+  for(let j=0;j<v.count;j++){
+   q.fromBufferAttribute(v,j).applyMatrix4(r.m);
+   if(q.z<mark.fZ+.15||q.y<H*.30||q.y>H*.72||Math.abs(q.x)<W*.25||Math.abs(q.x)>W*1.06)continue;
+   pts.push([q.x,q.y]);
+  }
+ }
+ const local=x=>{
+  const ys=pts.filter(p=>Math.abs(p[0]-x)<W*.085).map(p=>p[1]).sort((a,b)=>a-b);
+  if(ys.length<4)return null;
+  return ys[Math.floor((ys.length-1)*.08)]-.008
+ };
+ const values=[];
+ for(const f of [-.84,-.68,-.52,-.36,.36,.52,.68,.84]){let y=local(f*W);if(y!=null)values.push(y)}
+ if(values.length<4)return null;
+ const center=hQ(values);
+ return {center,at:x=>local(x)}
+}
 function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
  const front=dir===1,family=front?"frontBumper":"rearBumper",E=car.bodyW*.5,axle=front?mark.fZ:mark.rZ,radius=front?mark.fArch:mark.rArch;
  const outer=front?car.max.z:-car.min.z,axis=front?"F":"B";
@@ -8057,7 +8250,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
  const lightRecords=car.records.filter(r=>{let z=r.box.getCenter(hA()).z,n=r.o.name+" "+(r.o.material?.name||"")+" "+r.name;
   const clearLens=front&&/light.?glass|lamp.?glass|head.?lens|headlens|projector/i.test(n)&&!/tail.?light|rear.?light|glass.?red|glass.?orange|fog.?light|indicator|turn.?signal/i.test(n);
   return (front&&r.lensCandidate||clearLens||/head.?light|tail.?light|front.?light|rear.?light|lamp|fanali|faro|fari/i.test(n))&&dir*z>dir*axle+.18&&r.box.getSize(hA()).y<car.H*.36});
- const breakY=front&&!lightRecords.length?fasciaBreak(car,mark):null; if(breakY)car.noseStep=breakY;const lightFloor=lightRecords.length?Math.min(...lightRecords.map(r=>r.box.min.y))-.022:breakY??car.H*.46;
+ const breakY=front&&!lightRecords.length?fasciaBreak(car,mark):null; if(breakY)car.noseStep=breakY;const lampRail=front&&full&&!zone?v34FrontLampRail(car,mark,lightRecords):null;const lightFloor=lampRail?lampRail.center:lightRecords.length?Math.min(...lightRecords.map(r=>r.box.min.y))-.022:breakY??car.H*.46;
  if(!front&&full){const limit=Math.min(car.H*.48,lightFloor),overflow=Math.max(0,floor+height-limit);floor=Math.max(.055,floor-overflow*.72)}
  const topY=Math.max(floor+(full?.11:.038),Math.min(car.H*.48,lightFloor,full&&front&&lightRecords.length?Math.max(floor+height,lightFloor-.006):floor+height));
  // Sparse contact probes only set broad dimensions. No row-by-row height-field
@@ -8100,7 +8293,16 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
   const bottomZ=stations.map(u=>front?bA(centerBottomZ,Math.min(centerBottomZ,dir*lo.z),frontTurn(u)):bA(centerBottomZ,dir*lo.z,u**power));
   // Smooth curvature around the center uses just six stations, not 80 sampled rows.
   const topX=xProfile.map(n=>n*sideWidthTop),bottomX=xProfile.map(n=>n*sideWidthLow);
-  const yTop=stations.map(()=>hi.y);
+  let yTop=stations.map(()=>hi.y);
+  if(lampRail){
+   // Fit the upper shoulder under locally measured headlight geometry.
+   // Keep the inside and fender endpoints anchored, not warped each row.
+   yTop=stations.map((a,j)=>{
+    if(j===0||j===stations.length-1)return hi.y;
+    const measured=lampRail.at(side*topX[j]);
+    return measured===null?hi.y:kA(measured,Math.max(floor+.11,hi.y-.07),Math.min(car.H*.58,hi.y+.07));
+   });
+  }
   const yLow=stations.map(()=>floor);
   if(!front){
    // A full or partial rear shell must meet the stock rear upper seam,
@@ -8129,7 +8331,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
  }
  const rearWidth=full&&!front?kA(p.opening/100*.86+.12,.45,.81):0;
  const warp=(u,v)=>holes.length?aeroWarp(u,v,holes):[u,v];
- let fitEnvelope=null,rearJoin=null,frontLift=0;
+ let fitEnvelope=null,rearJoin=null,frontJoin=null,frontLift=0;
  const v31Envelope=(u,v)=>frontLift*Math.sin(Math.PI*v)**2*(1-tC((Math.abs(2*u-1)-.66)/.34));
  function surface(u,v,warped=true){
   if(warped)[u,v]=warp(u,v);
@@ -8181,6 +8383,12 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
   const detail=0;
   x+=side*detail*a;z+=dir*detail*(1-a);
   if(fitEnvelope)z+=dir*(front?v31Envelope(u,v):oB(fitEnvelope,u)*Math.sin(Math.PI*v)*(1-tC((a-.82)/.18)));
+  if(frontJoin){
+   // Seat the exposed upper edge to the host, not to the bumper's maximum
+   // protruding bounding depth. Blend displacement over the upper beam.
+   const upper=tC((v-.48)/.52)*(1-tC((a-.91)/.09));
+   z+=dir*oB(frontJoin,u)*upper;
+  }
   if(rearJoin){
    const upper=tC((v-.82)/.18)*(1-tC((a-.88)/.12)),edge=u<.5?.24:.76;
    const split=p.center!==p.corners?1-tC(Math.abs(u-edge)/.10):0;
@@ -8197,6 +8405,20 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
   ext.push(need)
  }fitEnvelope=Array.from({length:41},(_,j)=>v27FairRail(ext,5,true)(j/40));
  if(front)frontLift=Math.min(.045,Math.max(...ext));
+ if(front&&full&&!zone){
+  const raw=Array.from({length:65},(_,j)=>{
+   const u=j/64,q=surface(u,1,false),hits=[];
+   for(const dx of [-.012,0,.012]) for(const dy of [.003,.009,.015]){
+    const hit=sample(q.x+dx,q.y+dy);if(hit!=null)hits.push(hit);
+   }
+   if(hits.length<3)return null;
+   return kA(hQ(hits)+.004-dir*q.z,-.14,.05)
+  });
+  // Host ray miss does not mean "shift the whole rail"; use neighboring
+  // supported stations and suppress isolated narrow spikes.
+  const fair=v27FairRail(raw,11);
+  frontJoin=Array.from({length:65},(_,j)=>fair(j/64));
+ }
  if(!front&&full&&!zone){
   const delta=(u,v)=>{
    const q=surface(u,v,false),values=[];
@@ -8229,7 +8451,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
   if(zone&&z===null||d!==null&&d-.115>.003)points.push({u,point:p.toArray(),reason:z===null?"no upper body contact":"upper return cannot reach host",distanceMm:z===null?null:(d-.115)*1000});
  }
  car.v32FitIssues??={};car.v32FitIssues[family]={id:family,points,samples:49,reported:false};
- const mount=(u,v)=>{let top=surface(u,1,false),d=oB(contact,u);top.z-=dir*(d+.004)*v;top.x*=1-.008*v;top.y+=.006*v-.002;return top};
+ const mount=(u,v)=>{let top=surface(u,1,false),d=oB(contact,u);top.z-=dir*(d+.004)*v;top.x*=1-.008*v;top.y+=(front?-.006:.006)*v-.002;return top};
  const normal=(u,v,warped=true)=>{
   // The actual surface normal is evaluated at the warped point in the
   // unwarped fascia parameterization, so the corner's shared tangent
@@ -8261,6 +8483,24 @@ function v7Grille(add,d,h,dir,p,fit){
  if(isCenter)bar((u,v)=>loc(u,v).addScaledVector(hA(0,0,dir),-.012),24,14);
  const geo=qn(pieces);for(const g of pieces)g.dispose();
  if(geo)add(name,isCenter?"Recessed radiator and grille":"Recessed corner grille",d.family,(u,v)=>loc(u,v),hA(0,0,dir),d.support,{makeGeometry:N=>{const pos=geo.attributes.position;for(let k=0;k<pos.count;k++){let x=N(hA().fromBufferAttribute(pos,k));pos.setXYZ(k,x.x,x.y,x.z)}geo.computeVertexNormals();return geo},minCoverage:20})
+}
+function v34ClearIntake(car,d,h,dir,p,fit){
+ const loop=bumperLoop(d,h),mouth=loop.map(([u,v])=>d.surface(u,v));
+ const mid=mouth.reduce((a,b)=>a.add(b),hA()).divideScalar(mouth.length);
+ // Convex mouth hull in front projection; 2 mm seam margin.
+ const pts=mouth.map(q=>[q.x+Math.sign(q.x-mid.x)*.002,q.y+Math.sign(q.y-mid.y)*.002]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const cross=(A,B,C)=>(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);
+ const hull=arr=>{const a=[];for(const p of arr){while(a.length>1&&cross(a[a.length-2],a.at(-1),p)<=1e-10)a.pop();a.push(p)}return a};
+ const poly=hull(pts).slice(0,-1).concat(hull([...pts].reverse()).slice(0,-1));
+ if(poly.length<3)return;
+ const axis=hA(h.id==="Center_Intake"?0:Math.sign((h.u0+h.u1)*.5-.5)*.46,0,dir).normalize();
+ const pos=bumperDuctLoft(d,h,axis,fit.thickness,Math.max(.02,$A(p.throat)),q=>q,false).position;
+ const c=pos(.5,.5,1),dx=pos(.9,.5,1).sub(pos(.1,.5,1)),dy=pos(.5,.9,1).sub(pos(.5,.1,1)),n=dx.cross(dy).normalize();
+ if(n.z*dir<0)n.negate();
+ const offset=-n.dot(c)+.012;
+ const depth=Math.min(...poly.map(([x,y])=>dir*(-offset-n.x*x-n.y*y)/n.z))-.003,planes=[[n.x,n.y,n.z,offset]];
+ for(let k=0;k<poly.length;k++){const A=poly[k],B=poly[(k+1)%poly.length],dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy);if(len>1e-6)planes.push([-dy/len,dx/len,0,(dy*A[0]-dx*A[1])/len])}
+ car.v6Cuts.push({kind:"intake-clearance",replaceIntake:true,axis:"z",side:dir,threshold:depth,poly,planes,x0:Math.min(...poly.map(a=>a[0])),x1:Math.max(...poly.map(a=>a[0])),y0:Math.min(...poly.map(a=>a[1])),y1:Math.max(...poly.map(a=>a[1])),z0:dir>0?depth:car.min.z-.2,z1:dir>0?car.max.z+.2:-depth})
 }
 function v7BumperCut(car,d,dir,u0,u1,replaceIntake=false){
  // Source trim is a projected X/Y prism in the bumper zone only. It removes the
@@ -8369,7 +8609,20 @@ function v12FenderReturn(edge,side,car,E,config,skirt,pocket,axle,wheelRadius,th
  function measured(p,y,z){
   if(y<.015||Math.hypot(y-axle.y,z-axle.z)<wheelRadius+.004)return null;
   for(let t of [.25,.5,.75])if(Math.hypot(bA(p.y,y,t)-axle.y,bA(p.z,z,t)-axle.z)<wheelRadius+.003)return null;
-  const x=car.sample(dir,y,z);
+  let x=car.sample(dir,y,z);
+  if(config.archLanding&&(x==null||insideCut(x,y,z))){
+   // First hit is correct for visible exterior; only an arch return
+   // mounting onto a cut-away host can search for a retained inner skin.
+   const accept=(point)=>{let xx=side*point.x;return xx>=E*.48&&xx<=Math.abs(p.x)+.012&&Math.abs(p.x)-xx<.22&&!insideCut(xx,y,z)};
+   if(typeof v34ExteriorRay==="function"){
+    const hit=v34ExteriorRay(car,dir,y,z,{kinds:["body","fender","bumper","door","trunk"],strict:true,minNormal:.05,searchBehind:.22,accept});
+    x=hit?side*hit.point.x:null
+   }else{
+    const ray=new Pz();ray.origin.set(side>0?car.max.x+2:car.min.x-2,y,z);ray.direction.set(-side,0,0);
+    const hit=car.body.bvh.raycast(ray,mQ,0,20+car.L).sort((a,b)=>a.distance-b.distance).find(h=>accept(h.point));
+    x=hit?side*hit.point.x:null
+   }
+  }
   if(x===null||!Number.isFinite(x)||x<E*(config.rearFit?.72:.48)||x>Math.abs(p.x)+(config.rearFit?.030:.012)||insideCut(x,y,z))return null;
   if(config.rearFit&&Math.abs(p.x)-x>Math.max(.15,$A(config.widen+config.returnDepth)+.10))return null;
   return hA(side*Math.min(Math.abs(p.x)-.005,x-overlap),y,z);
@@ -9836,7 +10089,7 @@ if(cutback)v8CutbackSource(P,V,raw,T,l,E,{y:G,z:h});
 v6AddCuts(P,V,raw,q,trim,slots,E,{y:G,z:h});
 const return0=v12FenderReturn(v=>q(0,v),V,P,E,T,Q.skirts,pocket&&deckEnd===0,{y:G,z:h},z,M),
  return1=v12FenderReturn(v=>q(1,v),V,P,E,T,Q.skirts,pocket&&deckEnd===1,{y:G,z:h},z,M);
-const archBase=v12FenderReturn(a=>q(a,0),V,P,E,T,Q.skirts,false,{y:G,z:h},z,M);
+const archBase=v12FenderReturn(a=>q(a,0),V,P,E,{...T,archLanding:true},Q.skirts,false,{y:G,z:h},z,M);
 const archReturn=(a,v)=>{
  // Form the full liner outward from the actual wheel aperture, never
  // across the wheel opening. Preserve the cutback-domain shape.
@@ -9992,7 +10245,7 @@ for(let j=0;j<slots.length;j++){
   // before it reaches the overfender, keeping split-panel seams unchanged.
   const setback=evoFaces[Q.frontBumper.profile] ? Math.min(.085,(b-a)*.22) : 0;
   const mountStart=a+(a<.001?setback:0),mountEnd=b-(b>.999?setback:0);
-  if(made&&des.full){o(id+"_Upper_Mount","Molded upper mounting return",l,(u,v)=>des.mount(bA(mountStart,mountEnd,u),v),hA(0,1,0),W,{nu:i*2,nv:8,thickness:Math.max(.002,M),minCoverage:20});v7BumperCut(P,des,U,a,b,front&&T.profile!=="Original"&&hs.some(hole=>hole.id==="Center_Intake"));for(const hole of hs){if(hole.slot){aeroSlot(o,des,hole,T);continue}if(T.profile!=="Original"||!front){aeroInsert(o,des,hole,U,T,fit,i);continue}v7BumperDuct(o,des,hole,U,T,fit,i);if(front&&T.grille)v7Grille(o,des,hole,U,T,fit)}}
+  if(made&&des.full){o(id+"_Upper_Mount","Molded upper mounting return",l,(u,v)=>des.mount(bA(mountStart,mountEnd,u),v),hA(0,1,0),W,{nu:i*2,nv:8,thickness:Math.max(.002,M),minCoverage:20});v7BumperCut(P,des,U,a,b,front&&T.profile!=="Original"&&hs.some(hole=>hole.id==="Center_Intake"));for(const hole of hs){if(front&&!hole.slot)v34ClearIntake(P,des,hole,U,T,fit);if(hole.slot){aeroSlot(o,des,hole,T);continue}if(T.profile!=="Original"||!front){aeroInsert(o,des,hole,U,T,fit,i);continue}v7BumperDuct(o,des,hole,U,T,fit,i);if(front&&T.grille)v7Grille(o,des,hole,U,T,fit)}}
   if(made&&!front&&des.full&&Q.enabled.diffuser&&T.profile!=="Original"){
    for(const [sign,key] of wI){
     if(sign<0?a>.001:b<.999)continue;
@@ -10212,7 +10465,7 @@ function v26WorkerMain(){
   });
   car=Object.create(N8.prototype);
   Object.assign(car,d.scalars,{min:hA(...d.min),max:hA(...d.max),records:d.records.map(r=>({...r,o:objects[r.object],geom:objects[r.object].geometry,m:new Hs().fromArray(r.matrix),box:v26Box(r.bounds)})),ray:new Pz(),cache:new Map(d.cache),excluded:new Set(d.excluded)});
-  car.bodyRecords=d.body.map(i=>car.records[i]);car.full=tl(car.records);car.body=tl(car.bodyRecords)||car.full;
+  car.bodyRecords=d.body.map(i=>car.records[i]);car.full=tl(car.records);car.body=v34SurfaceIndex(car.bodyRecords);if(!car.body)throw Error("Worker exterior index unavailable");
  }
  function partPack(p){return {id:p.id,name:p.name,family:p.family,box:v26BoxPack(p.box),coverage:p.coverage,stats:p.stats,triangles:p.triangles,visible:p.visible,userData:p.group.userData,meshes:p.group.children.map(o=>({name:o.name,geo:v26GeoPack(o.geometry),mat:v26MatPack(o.material),userData:o.userData,position:o.position.toArray(),quaternion:o.quaternion.toArray(),scale:o.scale.toArray()}))}}
  const fields=['stockRails','v6Cuts','v13AutoZones','v13AutoRays','v32FitIssues','v13Seat','lampStatus','noseStep','ducktailFit','combinedWingFit','canardFit','hoodDumpActive','hoodDumpFit','hoodRearReport','rearTipsReplacement','generationSkipped','seats','shellFit','v6Trimmed'];
@@ -10266,7 +10519,7 @@ function v26HostPack(){
   let object=ids.get(r.o);
   if(object===undefined){
    object=objects.length;ids.set(r.o,object);
-   const mat=m=>({name:m.name,opacity:m.opacity,transparent:m.transparent,side:m.side,color:m.color?.getHex()??0xffffff});
+   const mat=m=>({name:m.name,opacity:m.opacity,transparent:m.transparent,side:m.side,color:m.color?.getHex()??0xffffff,transmission:m.transmission??0});
    const sourceMat=eE.get(r.o)||r.o.material;
    objects.push({name:r.o.name,visible:r.o.visible,skinned:!!r.o.isSkinnedMesh,instanced:!!r.o.isInstancedMesh,mat:Array.isArray(sourceMat)?sourceMat.map(mat):mat(sourceMat),geo:v26GeoPack(r.geom)});
   }
@@ -11318,7 +11571,7 @@ function v32BindHandles(svg){
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish)
 }
 
-window.__bodylab={canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
+window.__bodylab={exterior:{audit:()=>v34AuditHostExposure(CA,aQ),query:(side,a,b,opts)=>v34ExteriorRay(CA,side,a,b,opts),sample:(side,a,b,opts)=>v34ExteriorSample(CA,side,a,b,opts)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
 /*! Bundled license information:
 
 three/build/three.core.js:

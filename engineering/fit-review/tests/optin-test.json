@@ -1,0 +1,110 @@
+{
+  "startup": {
+    "preset": "V Wide",
+    "enabled": false,
+    "canards": [],
+    "unchecked": []
+  },
+  "installed": {
+    "preset": "V Wide",
+    "enabled": true,
+    "canards": [
+      "Canard_L_1",
+      "Canard_R_1"
+    ],
+    "unchecked": []
+  },
+  "presets": [
+    {
+      "preset": "S Touring",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "D Spec",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Evo Club",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Evo Sprint",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Evo Rally",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Evo Track",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "V Wide",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "D Pro",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "R Time Attack",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Rivet Circuit",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Flush Street",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Box Touring",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Attack Aero",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    },
+    {
+      "preset": "Retro Club",
+      "enabled": false,
+      "canards": [],
+      "unchecked": []
+    }
+  ],
+  "import": {
+    "preset": "V Wide",
+    "enabled": false,
+    "canards": [],
+    "unchecked": []
+  },
+  "errors": []
+}

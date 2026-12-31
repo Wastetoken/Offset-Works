@@ -1,0 +1,22 @@
+--- V35-engine-review/body/index.html	2026-12-31 00:14:19.246089811 -0800
++++ V35-engine-qa/body/index.html	2026-12-31 00:15:08.530698218 -0800
+@@ -11571,7 +11571,18 @@
+  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish)
+ }
+ 
+-window.__bodylab={exterior:{audit:()=>v34AuditHostExposure(CA,aQ),query:(side,a,b,opts)=>v34ExteriorRay(CA,side,a,b,opts),sample:(side,a,b,opts)=>v34ExteriorSample(CA,side,a,b,opts)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
++window.__bodylab={qaSynthetic:()=>{
++ const geom=new XA();const positions=new Float32Array([1,-1,-1,1,1,-1,1,1,1,1,-1,1,1.2,-1,-1,1.2,1,-1,1.2,1,1,1.2,-1,1]);
++ geom.setAttribute("position",new _A(positions,3));geom.setIndex([0,1,2,0,2,3,4,5,6,4,6,7]);geom.addGroup(0,6,0);geom.addGroup(6,6,1);geom.computeBoundingBox();
++ const mats=[new UC({name:"paint",opacity:1}),new UC({name:"window glass",opacity:.3,transparent:true})],obj=new GQ(geom,mats);
++ const r={o:obj,geom,m:new Hs(),box:geom.boundingBox,name:"anonymous mesh",kind:"body"},innerGeom=geom.clone();innerGeom.clearGroups();innerGeom.setDrawRange(0,6);innerGeom.translate(-.18,0,0);
++ const rr={o:new GQ(innerGeom,mats[0]),geom:innerGeom,m:new Hs(),box:innerGeom.boundingBox,name:"inner panel",kind:"body"};
++ const index=v34SurfaceIndex([r]),car={body:index,min:hA(-2,-1,-1),max:hA(2,1,1),L:4,records:[r]};
++ const hit=v34ExteriorRay(car,"R",0,0,{strict:true});const clipped=v34ExteriorRay(car,"R",0,0,{strict:true,accept:p=>p.x<.95});
++ const wheel={...r,o:new GQ(geom,mats[0]),wheel:true,kind:"wheel"};
++ const wheelIndex=v34SurfaceIndex([wheel]);
++ const result={mixedGroups:!!hit&&Math.abs(hit.point.x-1)<1e-5,material:hit?.material,record:hit?.record?.name,clippedReject:clipped===null,wheelExcluded:wheelIndex===null,normal:hit?.alignment,triangles:index.triangles};bo(index);geom.dispose();innerGeom.dispose();return result;
++},qaSnap:(view,id)=>{if(!CA||!aQ.length)return null;$o(view);if(id){const part=aQ.find(p=>p.id===id);if(part){$o("3d");const box=part.box,target=box.getCenter(hA()),dir=hA(target.x<0?-1:1,.45,target.z>=0?.62:-.62).normalize(),distance=Math.max(.7,box.getSize(hA()).length()*.9/Math.tan(uB.fov*Math.PI/360));pC.enableDamping=false;pC.target.copy(target);uB.position.copy(target.clone().addScaledVector(dir,distance));uB.lookAt(target);pC.update()}}BC.setPixelRatio(1);BC.render(vP,uB);return BC.domElement.toDataURL("image/png")},exterior:{audit:()=>v34AuditHostExposure(CA,aQ),query:(side,a,b,opts)=>v34ExteriorRay(CA,side,a,b,opts),sample:(side,a,b,opts)=>v34ExteriorSample(CA,side,a,b,opts)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
+ /*! Bundled license information:
+ 
+ three/build/three.core.js:
