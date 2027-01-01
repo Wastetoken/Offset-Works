@@ -1,0 +1,182 @@
+{
+  "v41-Nissan_Silvia_S13.json": {
+    "status": "\u25cf 99% sampled perimeter support (not collision proof)",
+    "fit": [],
+    "seat": [
+      {
+        "id": "Front_Fender_L_Full_Panel",
+        "maxMm": 1.52,
+        "misses": 0
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel",
+        "maxMm": 1.42,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_L_Full_Panel",
+        "maxMm": 2.18,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_R_Full_Panel",
+        "maxMm": 1.73,
+        "misses": 0
+      }
+    ],
+    "upperJoin": {
+      "samples": 97,
+      "maxDepthRecessionMm": 18,
+      "over25mm": 0,
+      "unanchored": 2,
+      "stations": 97
+    },
+    "unchecked": [],
+    "blocked": [],
+    "errors": []
+  },
+  "v41-Datsun_620_Widebody_Unlock.json": {
+    "status": "\u25b3 4 fit warnings \u00b7 inspect Parts",
+    "fit": [
+      {
+        "id": "frontBumper",
+        "reason": "1 unsupported mounting spans; inspect red points."
+      },
+      {
+        "id": "rearBumper",
+        "reason": "2 unsupported mounting spans; inspect red points."
+      },
+      {
+        "id": "Front_Fender_L_Full_Panel_Seat",
+        "reason": "3 actual final contact samples over 3 mm. Largest measured gap 29.07 mm."
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel_Seat",
+        "reason": "3 actual final contact samples over 3 mm. Largest measured gap 13.58 mm."
+      }
+    ],
+    "seat": [
+      {
+        "id": "Front_Fender_L_Full_Panel",
+        "maxMm": 29.07,
+        "misses": 3
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel",
+        "maxMm": 13.58,
+        "misses": 3
+      },
+      {
+        "id": "Rear_Fender_L_Full_Panel",
+        "maxMm": 1.32,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_R_Full_Panel",
+        "maxMm": 2.47,
+        "misses": 0
+      }
+    ],
+    "upperJoin": {
+      "samples": 97,
+      "maxDepthRecessionMm": 81,
+      "over25mm": 3,
+      "unanchored": 35,
+      "stations": 97
+    },
+    "unchecked": [],
+    "blocked": [],
+    "errors": []
+  },
+  "v41-Chevrolet_Chevelle_454.json": {
+    "status": "\u25b3 6 fit warnings \u00b7 inspect Parts",
+    "fit": [
+      {
+        "id": "Front_Fender_L_Full_Panel_Terminal_leading",
+        "reason": "73 underside stations have no retained host contact; inspect in Under view or calibrate scan"
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel_Terminal_leading",
+        "reason": "73 underside stations have no retained host contact; inspect in Under view or calibrate scan"
+      },
+      {
+        "id": "Front_Fender_L_Full_Panel_Seat",
+        "reason": "3 actual final contact samples over 3 mm. Largest measured gap 9.93 mm."
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel_Seat",
+        "reason": "5 actual final contact samples over 3 mm. Largest measured gap 8.44 mm."
+      },
+      {
+        "id": "Front_Bumper_Fascia_Upper_Mount_1",
+        "reason": "7 measured mounting contacts over 3 mm after precision fitting."
+      },
+      {
+        "id": "Rear_Bumper_Fascia_Upper_Mount_3",
+        "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+      }
+    ],
+    "seat": [
+      {
+        "id": "Front_Fender_L_Full_Panel",
+        "maxMm": 9.93,
+        "misses": 3
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel",
+        "maxMm": 8.44,
+        "misses": 5
+      },
+      {
+        "id": "Rear_Fender_L_Full_Panel",
+        "maxMm": 2.54,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_R_Full_Panel",
+        "maxMm": 2.53,
+        "misses": 0
+      }
+    ],
+    "upperJoin": {
+      "samples": 91,
+      "maxDepthRecessionMm": 7,
+      "over25mm": 0,
+      "unanchored": 0,
+      "stations": 97
+    },
+    "unchecked": [],
+    "blocked": [],
+    "errors": []
+  },
+  "v41-qa.json": {
+    "status": "\u25cf 92% sampled perimeter support (not collision proof)",
+    "fit": [],
+    "seat": [
+      {
+        "id": "Front_Fender_L_Full_Panel",
+        "maxMm": 2.79,
+        "misses": 0
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel",
+        "maxMm": 2.79,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_L_Full_Panel",
+        "maxMm": 2.41,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_R_Full_Panel",
+        "maxMm": 2.41,
+        "misses": 0
+      }
+    ],
+    "upperJoin": null,
+    "unchecked": [],
+    "blocked": [],
+    "errors": []
+  }
+}

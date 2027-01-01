@@ -27,7 +27,7 @@
 @media(min-width:801px) and (max-width:1120px){.stageTitle{top:91px}.stageTitle p{display:none}.project{display:none}.workbench{grid-template-columns:234px minmax(0,1fr) 238px}.actions button{font-size:11px}.brand small{font-size:8px}.aeroCard small{font-size:9px}.viewbar button{padding:5px 3px}}
 @media(max-width:930px){.actions .offset-photo-open{display:none}}
 @media(max-width:800px){.aeroList{grid-template-columns:repeat(3,1fr)}.aeroCard svg{max-width:72px}}
-#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V38 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
+#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V39 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
 <main class="workbench" id="workbench"><aside class="side left"><div id="leftTabs" class="tabs"><button data-tab="scan" class="active">SCAN</button><button data-tab="kit">KIT</button><button data-tab="shape">SCULPT</button><button data-tab="wheels">WHEELS</button><button class="mobile" id="mobileRight">PARTS →</button></div><div class="scroll" id="leftContent"></div></aside>
 <section class="stage" id="stage"><div id="viewport"></div><div id="blueprint"><canvas id="draft" aria-label="Orthographic scan outline drawing surface"></canvas><div id="bluehelp" class="bluehelp"></div><div id="zoneEditor" class="zone-editor">
  <div class="zone-primary"><label for="zoneSelect">TRACE REGION</label><select id="zoneSelect" aria-label="Select region to outline"></select><button type="button" id="zoneAxles">Axle landmarks</button><button type="button" id="zoneFit" title="Fit to selected outline">Fit region</button><button type="button" id="zoneWhole">Fit vehicle</button></div>
@@ -8615,21 +8615,74 @@ function v7OldAero(rec,region,car){
  const sz=rec.box.getSize(hA()),near=region.side>0?rec.box.min.z:-rec.box.max.z;
  return rec.box.max.y<region.y1+.035&&sz.y<.14&&sz.x>car.bodyW*.52&&sz.z<car.L*.36&&near>region.threshold-.22
 }
-function detachedWing(car,rec){
-  return rec.box.max.z < -car.L*.23 && rec.box.min.y>car.H*.33 &&
-     rec.box.max.z-rec.box.min.z < car.L*.21 &&
-     /(?:^|[^a-z])(?:rear[ _.-]*)?(?:wing|spoiler)(?:[0-9]|[^a-z]|$)/i.test(rec.o.name) &&
-     !/trunk|bootlid|decklid|tailgate/i.test(rec.o.name);
+// Stock rear aero is selected from the immutable source records, independently
+// of the generated kit. Anonymous detached blades require an open-air gap over
+// a lower deck; a mere rear bounding box is never sufficient.
+const stockWingCache=new WeakMap();
+function stockRearWings(car){
+ if(stockWingCache.has(car))return stockWingCache.get(car);
+ const result=new Set(),W=car.W,H=car.H,L=car.L;
+ const near=rec=>!rec.wheel&&!rec.o.isInstancedMesh&&!rec.o.isSkinnedMesh&&rec.box.max.z<car.min.z+L*.30&&rec.box.max.y>H*.49&&rec.box.min.y>H*.34&&rec.box.max.z-rec.box.min.z<L*.23;
+ const explicit=rec=> (/(?:^|[^a-z])(?:rear[ _.-]*)?(?:wing|spoiler|airfoil|ducktail)(?:[0-9]|[^a-z]|$)/i.test(rec.o.name+" "+(rec.o.parent?.name||""))||/(?:Spoiler|RearWing|Rearwing|Wing)(?:[0-9]|[^a-zA-Z]|$)/.test(rec.o.name))&&!/(?:trunk|bootlid|decklid|tailgate|fender|quarter|bumper|door|roof|windshield|windscreen|window)/i.test(rec.o.name);
+ const safe=rec=>!/(?:trunk|boot|decklid|tailgate|fender|quarter|bumper|door|roof|hood|bonnet|windshield|windscreen|window|interior|wheel|brake|caliper|rotor|exhaust)/i.test(rec.o.name)&&!rec.lensCandidate&&!(Array.isArray(rec.o.material)?rec.o.material:[rec.o.material]).some(m=>/glass|window|windscreen|headlight|taillight|lamp|interior|cockpit/i.test(m?.name||"")||m?.transparent&&m.opacity<.9);
+ const candidates=car.records.filter(r=>near(r)&&!car.excluded?.has(car.records.indexOf(r)));
+ for(const r of candidates)if(explicit(r))result.add(r);
+ const anon=candidates.filter(r=>{
+  const d=r.box.getSize(hA()),center=r.box.getCenter(hA());
+  return !result.has(r)&&safe(r)&&r.box.min.y>H*.53&&d.x>W*.49&&d.x<W*.96&&Math.abs(center.x)<W*.12&&d.y<H*.26&&d.z<L*.16&&d.z<d.x*.43&&d.z>.045
+ });
+ // The source BVH is unchanged and includes the actual deck, glass and
+ // other trim. Test candidate mesh coverage and exposed air from the rear.
+ if(anon.length&&car.full?.bvh){
+  const ray=new Pz(),own=v34SurfaceIndex(car.records.filter(r=>!r.wheel&&!r.lensCandidate)),gap=Math.max(.013,H*.012);
+  if(own)try{
+   for(const r of anon){
+    const b=r.box,d=b.getSize(hA());let above=0,open=0,lanes=new Set();
+    for(let i=0;i<11;i++)for(let j=0;j<9;j++){
+     const x=bA(b.min.x+d.x*.08,b.max.x-d.x*.08,i/10),z=bA(b.min.z+d.z*.07,b.max.z-d.z*.07,j/8);
+     ray.origin.set(x,car.max.y+.1,z);ray.direction.set(0,-1,0);
+     const hits=own.bvh.raycast(ray,2,0,H+1).sort((a,b)=>a.distance-b.distance);
+     const top=hits[0];if(!top)continue;
+     // Candidate can have separate nested paint/trim faces. Require its
+     // own surface among the top 12mm, not a hidden interior mesh.
+     const h=hits.find(h=>v34Owner(own,h.faceIndex)?.record===r&&h.distance-top.distance<.012);
+     if(!h)continue;above++;
+     const below=hits.find(t=>t.distance>h.distance+gap&&t.point.y<b.min.y-gap&&t.point.y>b.min.y-Math.min(.26,H*.22)&&Math.abs(t.face?.normal.y||0)>.35&&v34Owner(own,t.faceIndex)?.record!==r);
+     if(!below)continue;
+     let y=(below.point.y+b.min.y)*.5;
+     // A trunk panel has a closed rear wall or seam. A raised blade leaves
+     // a clear path beneath it at multiple independent transverse stations.
+     ray.origin.set(x,y,car.min.z-.15);ray.direction.set(0,0,1);
+     if(car.full.bvh.raycastFirst(ray,2,0,z-ray.origin.z-.005))continue;
+     open++;lanes.add(i);
+    }
+    if(above>=10&&open>=Math.max(5,above*.13)&&lanes.size>=3)result.add(r);
+   }
+  }finally{bo(own)}
+ }
+ // A confirmed wing may consist of nested paint, stand and hardware meshes.
+ // Include only pieces completely enclosed in its high compact envelope;
+ // never consume a neighboring deck or vehicle glazing.
+ const blades=[...result].filter(r=>r.box.getSize(hA()).x>W*.45);
+ for(const blade of blades){let b=blade.box;for(const r of candidates){
+  if(result.has(r)||r.box.min.x<b.min.x-.025||r.box.max.x>b.max.x+.025||r.box.min.z<b.min.z-.025||r.box.max.z>b.max.z+.025||r.box.min.y<b.min.y-.018||r.box.max.y>b.max.y+.025)continue;
+  if(/trunk|boot|decklid|tailgate|fender|quarter|bumper|door|roof|hood|bonnet|windshield|windscreen|window/i.test(r.o.name))continue;
+  // An attached center brake light may itself be glass, but it cannot be
+  // a window: this envelope is small, wholly inside an accepted blade.
+  if(safe(r)||r.box.getSize(hA()).x<W*.24&&r.box.getSize(hA()).y<H*.10&&r.box.getSize(hA()).z<L*.08)result.add(r);
+ }}
+ stockWingCache.set(car,result);return result
 }
+function detachedWing(car,rec){return stockRearWings(car).has(rec)}
 function v6ApplyCuts(car,enabled){
  v6RestoreCuts(car);
- const replaceWing=enabled&&aQ.some(part=>part.family==="spoiler" && /Wing|Spoiler/i.test(part.id));
+ const replaceWing=aQ.some(part=>part.family==="spoiler" && /Wing|Spoiler|Ducktail/i.test(part.id));
  const exhaust=car.hoodDumpActive||enabled&&car.rearTipsReplacement?hoodRearExhaust(car):new Map(),regions=enabled?car.v6Cuts||[]:(car.v6Cuts||[]).filter(r=>r.kind==="hoodDump"||r.kind==="chassisSlot");
  if(!regions.length&&!replaceWing&&!exhaust.size)return 0;
  car.v6Preview=[];let done=new Set(),changed=0;
  for(const rec of car.records){if(done.has(rec.o)||rec.wheel)continue;
-  // Exclude only explicitly named, detached rear wing meshes. A trunk or
-  // combined body mesh must remain intact. Restore on every new preview.
+  // Suppress fitted source aero only when an actual replacement exists.
+  // Preserve original geometry and restore visibility on every new preview.
   const exhaustPart=exhaust.get(rec);
   if((replaceWing && detachedWing(car,rec))||exhaustPart?.hide){
     done.add(rec.o);
@@ -8739,13 +8792,20 @@ function v37FasciaMountPlan(car,surface,dir,full,zone,generated=[]){
   }close();
   return runs.map(nodes=>{
    const start=nodes[0].u,end=nodes.at(-1).u;
+   const anchorCache=new Map();
    const anchor=u=>{
-    const k=kA((u-start)/(end-start),0,1)*(nodes.length-1),j=Math.min(nodes.length-2,Math.floor(k)),a=nodes[j].contact,b=nodes[j+1].contact,p=a.anchor.clone().lerp(b.anchor,k-j);
-    if(a.index===b.index&&a.axis===b.axis){
-     const hit=lookup(a.index,a.axis,p.x,p.y,p.z),coord=axesCoord(a.axis);
-     if(hit&&hit.point.distanceTo(p)<.012)p[coord]=hit.point[coord]-sign(a.axis)*.00065;
+    const key=Math.round(u*1e7);if(anchorCache.has(key))return anchorCache.get(key).clone();
+    const k=kA((u-start)/(end-start),0,1)*(nodes.length-1),j=Math.min(nodes.length-2,Math.floor(k)),a=nodes[j].contact,b=nodes[j+1].contact,p=a.anchor.clone().lerp(b.anchor,k-j),top=surface(u,1,false),options=[];
+    // Interpolation between different measured surfaces can land in empty
+    // space. Resolve each intermediate flange point against real exterior
+    // geometry, leaving an explicit failure where a safe local seat is absent.
+    for(const ref of [a,b]){
+     const hit=lookup(ref.index,ref.axis,p.x,p.y,p.z),coord=axesCoord(ref.axis);
+     if(hit&&hit.point.distanceTo(p)<.045&&hit.point.y>=top.y+.002&&hit.point.distanceTo(top)<reach+.02){const q=hit.point.clone();q[coord]-=sign(ref.axis)*.00065;options.push(q)}
+     const nearest=ref.index?.bvh.closestPointToPoint(p);
+     if(nearest&&nearest.distance<.035&&nearest.point.y>=top.y+.003&&nearest.point.distanceTo(top)<reach+.02)options.push(nearest.point.clone());
     }
-    return p;
+    options.sort((a,b)=>a.distanceToSquared(p)-b.distanceToSquared(p));const q=options[0]||p;anchorCache.set(key,q.clone());return q;
    };
    return {start,end,nodes,anchor};
   });
@@ -8842,6 +8902,37 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[]){
   const topX=xProfile.map(n=>n*sideWidthTop),bottomX=xProfile.map(n=>n*sideWidthLow);
   const yTop=stations.map(()=>hi.y);
   const yLow=stations.map(()=>floor);
+  // V39: the former generic corner arc retreated hundreds of millimetres
+  // behind real OEM bumper edges. Match the actual upper joining rail in
+  // the front direction across the full width, preserving the fender datum.
+  // Only a smoothed, one-dimensional depth correction drives the loft.
+  let frontJoin=null;
+  if(front&&full&&!zone){
+   const n=64,raw=[],support=[];
+   for(let j=0;j<=n;j++){
+    const u=j/n,x=side*v7Monotone(stations,topX,u,true),old=v7Monotone(stations,topZ,u),values=[];
+    for(const dx of [-.008,0,.008])for(const dy of [.004,.010,.020,.032]){
+     const q=v34ExteriorRay(car,'F',x+dx,hi.y+dy,{strict:true,minNormal:.065,searchBehind:.012});
+     if(!q||q.point.z<dir*axle+radius*.42||q.point.z>outer+.025||q.point.z<old-.12)continue;
+     values.push(q.point.z);
+    }
+    values.sort((a,b)=>a-b);
+    const z=values.length>=3?values[Math.floor((values.length-1)*.68)]:null;
+    raw.push(z==null?null:kA(z+.006-old,0,.36));support.push(values.length>=3);
+   }
+   // Hold the common center and terminal coordinates. Smooth the interior
+   // stations in physical longitudinal depth; prevent unsupported clusters
+   // from pulling the whole corner to the chassis/interior.
+   raw[0]=0;raw[n]=0;
+   const clean=Ez(raw,0),smooth=Array.from({length:n+1},(_,j)=>{
+    let lo=Math.max(0,j-2),hi=Math.min(n,j+2),a=clean.slice(lo,hi+1).sort((a,b)=>a-b);return a[Math.floor(a.length*.5)];
+   });
+   let fair=v27FairRail(smooth,25);
+   frontJoin=Array.from({length:n+1},(_,j)=>{
+    const u=j/n,fade=tC(u/.10)*(1-tC((u-.93)/.07));
+    return kA(fair(u),0,.36)*fade;
+   });
+  }
   if(!front){
    // A full or partial rear shell must meet the stock rear upper seam,
    // not float in front of it. Sample the actual six loft stations;
@@ -8854,7 +8945,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[]){
    sx.push(Math.abs(point.x));sz.push(dir*point.z+fit.gap)}
   sx[0]=sideWidthLow;sx[12]=sideWidthTop;sz[0]=dir*lo.z;sz[12]=dir*hi.z;
   sx=Tl(sx,3,.40);sz=Tl(sz,3,.40);
-  face.push({side,topZ,bottomZ,topX,bottomX,yTop,yLow,sx,sz});
+  face.push({side,topZ,bottomZ,topX,bottomX,yTop,yLow,sx,sz,frontJoin});
  }
  const profiled=full&&p.profile!=="Original";
  const slotted=full&&!front&&p.gills&&p.corners;
@@ -8879,7 +8970,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[]){
   const arc=tC(v),shoulder=kA(p.shoulder/100,0,1),ch=kA(p.chamfer/100,0,1);
   // One coherent section: rolled lower edge, broad convex face, upper fade.
   // No periodic profile and no independently reconstructed horizontal slices.
-  let swell=Math.sin(Math.PI*v)*$A(p.depth)*(.16+.27*shoulder)*(1-a**5);
+  let swell=Math.sin(Math.PI*v)*$A(p.depth)*(front?(.10+.15*shoulder):(.16+.27*shoulder))*(1-a**5);
   let x=side*(bA(x0,x1,arc)+$A(p.widen)*.24*Math.sin(Math.PI*a)**2*Math.sin(Math.PI*v)*(1-v*.4));
   // Reference lower bumper uses a shallow stepped relief, not a cut
   // through most of the painted fascia. The slider controls the usable
@@ -8888,24 +8979,25 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[]){
   if(profiled&&!front)relief*=1-.12*(a/rearWidth)**2;
   let y=bA(y0+relief,y1,v);
   let z=dir*(bA(z0,z1,v)+swell+$A(p.edgeRadius)*Math.sin(Math.PI*kA(v/.22,0,1))*(1-a**3)*.60+fit.gap*.40);
+  if(r.frontJoin){
+   const correction=oB(r.frontJoin,a),dist=Math.max(0,Math.abs(bA(r.bottomX.at(-1),r.topX.at(-1),arc))-Math.abs(x));
+   // Preserve physical seam overlap and lower mounting geometry. Smoothly
+   // fair the measured upper rail into the existing panel, not into its
+   // structural attachment band or the splitter's lower mounting rail.
+   z+=dir*correction*v*v*(v+(1-v)*tC(dist/.075));
+  }
   if(!front)z+=dir*rearFasciaSection(p,a,v)*(full?1:.62);
   if(profiled&&front){
-    {
-      const upper=1-tC((v-.60)/.30);
-      // Keep vent-specific sculpting under the upper beam. The beam itself
-      // is one continuous surface, with no isolated dents or side peaks.
-      const shared=aeroSection(p,front,0,v)*(1-tC((a-.70)/.30));
-      z+=dir*bA(shared,aeroSection(p,front,a,v),upper);
-    }
-    if(front){
-     // Form the chin in the actual fascia skin. Fade at the arch and
-     // under the center inlet, leaving no free edge along the duct.
-     const curl=$A(p.chin)*.74*tC((a-.43)/.17)*(1-tC((a-.84)/.16))*(1-tC((v-.04)/.135));
-     z+=dir*curl*(1-.72*a);x+=side*curl*a;
-    }
+   // One broad chin section: the lower rail carries the section, and a
+   // monotone cubic fade blends the projection into the upper beam. No
+   // narrow Gaussian cheek, inverse scallop or second competing curl.
+   const style=p.profile==='Drift'?1.12:p.profile==='Touring'?.74:p.profile==='Sprint'?.85:1;
+   const endFade=1-tC((a-.72)/.28),section=(1-v)*(1-v)*(1-v);
+   const chin=$A(p.chin)*style*.72*endFade*section;
+   z+=dir*chin;
   }
   // A visible molded upper ridge, smooth and singular, confined to the corner.
-  z+=dir*.010*shoulder*Math.sin(Math.PI*v)*a*(1-a)*ch;
+  z+=dir*(front?.003:.010)*shoulder*Math.sin(Math.PI*v)*a*(1-a)*ch;
   // Tuck the terminal mounting edge underneath the fender return, so the
   // visible top edge ends in a seam rather than a horn.
   const edge=tC((a-.80)/.20), seamX=oB(r.sx,v),seamZ=oB(r.sz,v);
@@ -10903,6 +10995,7 @@ for(let j=0;j<slots.length;j++){
  const front=U===1,l=front?"frontBumper":"rearBumper",h=front?"Front":"Rear",T={...v7BumperDefaults,...Q[l]},fit={gap:Math.max(.002,$A(Q.gap)),thickness:Math.max(.0025,M)};
  const zone=v13ActiveZone(P,A,Q,l,g);if(Q.zoneOutlines?.[l]&&!zone)continue;const des=v7BumperDesign(P,A,U,T,c,fit,zone,C),W=des.support;
  const audit=P.v32FitIssues[l];
+ if(front){const rows=des.mountPlan.rows;let n=0,maxDepth=0,over25=0,unanchored=0;for(const r of rows){const z=P.sample('F',r.top.x,r.top.y+.012);if(z!=null){const d=z-r.top.z;n++;maxDepth=Math.max(maxDepth,d);if(d>.025)over25++}if(!r.contact)unanchored++}audit.upperJoin={samples:n,maxDepthRecessionMm:Math.round(maxDepth*1000),over25mm:over25,unanchored,stations:rows.length};}
  // If a heavily stripped car has few supports, measured fender rails still
  // define the ends; report confidence rather than inventing an OEM surface.
  if(W.direct<W.total*.22&&!c[(front?"F":"R")+"R"]){g.push({id:l,coverage:Math.round(100*W.direct/W.total),reason:"Insufficient bumper and fender landmark support"});des.mountPlan.dispose();continue}
@@ -12354,7 +12447,7 @@ function v32BindHandles(svg){
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish)
 }
 
-window.__bodylab={canardBounds:(role="mount")=>v38CanardBounds(CA,ZQ,aQ,role),trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
+window.__bodylab={canardBounds:(role="mount")=>v38CanardBounds(CA,ZQ,aQ,role),trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,stockRearAero:()=>CA?[...stockRearWings(CA)].map(r=>({name:r.o.name,visible:r.o.visible,box:r.box.min.toArray().concat(r.box.max.toArray())})):[],parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
 /*! Bundled license information:
 
 three/build/three.core.js:
