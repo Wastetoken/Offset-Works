@@ -8615,21 +8615,74 @@ function v7OldAero(rec,region,car){
  const sz=rec.box.getSize(hA()),near=region.side>0?rec.box.min.z:-rec.box.max.z;
  return rec.box.max.y<region.y1+.035&&sz.y<.14&&sz.x>car.bodyW*.52&&sz.z<car.L*.36&&near>region.threshold-.22
 }
-function detachedWing(car,rec){
-  return rec.box.max.z < -car.L*.23 && rec.box.min.y>car.H*.33 &&
-     rec.box.max.z-rec.box.min.z < car.L*.21 &&
-     /(?:^|[^a-z])(?:rear[ _.-]*)?(?:wing|spoiler)(?:[0-9]|[^a-z]|$)/i.test(rec.o.name) &&
-     !/trunk|bootlid|decklid|tailgate/i.test(rec.o.name);
+// Stock rear aero is selected from the immutable source records, independently
+// of the generated kit. Anonymous detached blades require an open-air gap over
+// a lower deck; a mere rear bounding box is never sufficient.
+const stockWingCache=new WeakMap();
+function stockRearWings(car){
+ if(stockWingCache.has(car))return stockWingCache.get(car);
+ const result=new Set(),W=car.W,H=car.H,L=car.L;
+ const near=rec=>!rec.wheel&&!rec.o.isInstancedMesh&&!rec.o.isSkinnedMesh&&rec.box.max.z<car.min.z+L*.30&&rec.box.max.y>H*.49&&rec.box.min.y>H*.34&&rec.box.max.z-rec.box.min.z<L*.23;
+ const explicit=rec=> (/(?:^|[^a-z])(?:rear[ _.-]*)?(?:wing|spoiler|airfoil|ducktail)(?:[0-9]|[^a-z]|$)/i.test(rec.o.name+" "+(rec.o.parent?.name||""))||/(?:Spoiler|RearWing|Rearwing|Wing)(?:[0-9]|[^a-zA-Z]|$)/.test(rec.o.name))&&!/(?:trunk|bootlid|decklid|tailgate|fender|quarter|bumper|door|roof|windshield|windscreen|window)/i.test(rec.o.name);
+ const safe=rec=>!/(?:trunk|boot|decklid|tailgate|fender|quarter|bumper|door|roof|hood|bonnet|windshield|windscreen|window|interior|wheel|brake|caliper|rotor|exhaust)/i.test(rec.o.name)&&!rec.lensCandidate&&!(Array.isArray(rec.o.material)?rec.o.material:[rec.o.material]).some(m=>/glass|window|windscreen|headlight|taillight|lamp|interior|cockpit/i.test(m?.name||"")||m?.transparent&&m.opacity<.9);
+ const candidates=car.records.filter(r=>near(r)&&!car.excluded?.has(car.records.indexOf(r)));
+ for(const r of candidates)if(explicit(r))result.add(r);
+ const anon=candidates.filter(r=>{
+  const d=r.box.getSize(hA()),center=r.box.getCenter(hA());
+  return !result.has(r)&&safe(r)&&r.box.min.y>H*.53&&d.x>W*.49&&d.x<W*.96&&Math.abs(center.x)<W*.12&&d.y<H*.26&&d.z<L*.16&&d.z<d.x*.43&&d.z>.045
+ });
+ // The source BVH is unchanged and includes the actual deck, glass and
+ // other trim. Test candidate mesh coverage and exposed air from the rear.
+ if(anon.length&&car.full?.bvh){
+  const ray=new Pz(),own=v34SurfaceIndex(car.records.filter(r=>!r.wheel&&!r.lensCandidate)),gap=Math.max(.013,H*.012);
+  if(own)try{
+   for(const r of anon){
+    const b=r.box,d=b.getSize(hA());let above=0,open=0,lanes=new Set();
+    for(let i=0;i<11;i++)for(let j=0;j<9;j++){
+     const x=bA(b.min.x+d.x*.08,b.max.x-d.x*.08,i/10),z=bA(b.min.z+d.z*.07,b.max.z-d.z*.07,j/8);
+     ray.origin.set(x,car.max.y+.1,z);ray.direction.set(0,-1,0);
+     const hits=own.bvh.raycast(ray,2,0,H+1).sort((a,b)=>a.distance-b.distance);
+     const top=hits[0];if(!top)continue;
+     // Candidate can have separate nested paint/trim faces. Require its
+     // own surface among the top 12mm, not a hidden interior mesh.
+     const h=hits.find(h=>v34Owner(own,h.faceIndex)?.record===r&&h.distance-top.distance<.012);
+     if(!h)continue;above++;
+     const below=hits.find(t=>t.distance>h.distance+gap&&t.point.y<b.min.y-gap&&t.point.y>b.min.y-Math.min(.26,H*.22)&&Math.abs(t.face?.normal.y||0)>.35&&v34Owner(own,t.faceIndex)?.record!==r);
+     if(!below)continue;
+     let y=(below.point.y+b.min.y)*.5;
+     // A trunk panel has a closed rear wall or seam. A raised blade leaves
+     // a clear path beneath it at multiple independent transverse stations.
+     ray.origin.set(x,y,car.min.z-.15);ray.direction.set(0,0,1);
+     if(car.full.bvh.raycastFirst(ray,2,0,z-ray.origin.z-.005))continue;
+     open++;lanes.add(i);
+    }
+    if(above>=10&&open>=Math.max(5,above*.13)&&lanes.size>=3)result.add(r);
+   }
+  }finally{bo(own)}
+ }
+ // A confirmed wing may consist of nested paint, stand and hardware meshes.
+ // Include only pieces completely enclosed in its high compact envelope;
+ // never consume a neighboring deck or vehicle glazing.
+ const blades=[...result].filter(r=>r.box.getSize(hA()).x>W*.45);
+ for(const blade of blades){let b=blade.box;for(const r of candidates){
+  if(result.has(r)||r.box.min.x<b.min.x-.025||r.box.max.x>b.max.x+.025||r.box.min.z<b.min.z-.025||r.box.max.z>b.max.z+.025||r.box.min.y<b.min.y-.018||r.box.max.y>b.max.y+.025)continue;
+  if(/trunk|boot|decklid|tailgate|fender|quarter|bumper|door|roof|hood|bonnet|windshield|windscreen|window/i.test(r.o.name))continue;
+  // An attached center brake light may itself be glass, but it cannot be
+  // a window: this envelope is small, wholly inside an accepted blade.
+  if(safe(r)||r.box.getSize(hA()).x<W*.24&&r.box.getSize(hA()).y<H*.10&&r.box.getSize(hA()).z<L*.08)result.add(r);
+ }}
+ stockWingCache.set(car,result);return result
 }
+function detachedWing(car,rec){return stockRearWings(car).has(rec)}
 function v6ApplyCuts(car,enabled){
  v6RestoreCuts(car);
- const replaceWing=enabled&&aQ.some(part=>part.family==="spoiler" && /Wing|Spoiler/i.test(part.id));
+ const replaceWing=aQ.some(part=>part.family==="spoiler" && /Wing|Spoiler|Ducktail/i.test(part.id));
  const exhaust=car.hoodDumpActive||enabled&&car.rearTipsReplacement?hoodRearExhaust(car):new Map(),regions=enabled?car.v6Cuts||[]:(car.v6Cuts||[]).filter(r=>r.kind==="hoodDump"||r.kind==="chassisSlot");
  if(!regions.length&&!replaceWing&&!exhaust.size)return 0;
  car.v6Preview=[];let done=new Set(),changed=0;
  for(const rec of car.records){if(done.has(rec.o)||rec.wheel)continue;
-  // Exclude only explicitly named, detached rear wing meshes. A trunk or
-  // combined body mesh must remain intact. Restore on every new preview.
+  // Suppress fitted source aero only when an actual replacement exists.
+  // Preserve original geometry and restore visibility on every new preview.
   const exhaustPart=exhaust.get(rec);
   if((replaceWing && detachedWing(car,rec))||exhaustPart?.hide){
     done.add(rec.o);
@@ -12354,7 +12407,7 @@ function v32BindHandles(svg){
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish)
 }
 
-window.__bodylab={canardBounds:(role="mount")=>v38CanardBounds(CA,ZQ,aQ,role),trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
+window.__bodylab={canardBounds:(role="mount")=>v38CanardBounds(CA,ZQ,aQ,role),trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,stockRearAero:()=>CA?[...stockRearWings(CA)].map(r=>({name:r.o.name,visible:r.o.visible,box:r.box.min.toArray().concat(r.box.max.toArray())})):[],parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
 /*! Bundled license information:
 
 three/build/three.core.js:
