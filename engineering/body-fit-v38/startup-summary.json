@@ -1,0 +1,138 @@
+{
+  "review_blocked_cuts": [
+    {
+      "id": "Rear_Bumper_Fascia",
+      "other": "Rear_Fender_L_Full_Panel",
+      "components": 2,
+      "overlapVolume": 1.8750201523799054e-07,
+      "componentVolumes": [
+        0.0025384064841197833,
+        2.227904544472387e-07
+      ],
+      "componentBounds": [
+        {
+          "min": [
+            -0.9242810606956482,
+            0.24099907279014587,
+            -2.605403184890747
+          ],
+          "max": [
+            0.9242711067199707,
+            0.7084090709686279,
+            -1.998732566833496
+          ]
+        },
+        {
+          "min": [
+            -0.9242318272590637,
+            0.46634865717173124,
+            -2.082435649191072
+          ],
+          "max": [
+            -0.9213580745590818,
+            0.7084090709686279,
+            -2.0245408820643678
+          ]
+        }
+      ],
+      "areas": [
+        1.7165398403317838,
+        0.0011297402951339576
+      ]
+    },
+    {
+      "id": "Rear_Bumper_Fascia",
+      "other": "Rear_Fender_R_Full_Panel",
+      "components": 2,
+      "overlapVolume": 1.860267876889303e-07,
+      "componentVolumes": [
+        0.002538410321005097,
+        2.2042879668248382e-07
+      ],
+      "componentBounds": [
+        {
+          "min": [
+            -0.9242810606956482,
+            0.24099907279014587,
+            -2.605403184890747
+          ],
+          "max": [
+            0.9242711067199707,
+            0.7084090709686279,
+            -1.998732566833496
+          ]
+        },
+        {
+          "min": [
+            0.9213477831530064,
+            0.46634865717173124,
+            -2.0824361270945406
+          ],
+          "max": [
+            0.9242218732833862,
+            0.7084090709686279,
+            -2.0245408820643678
+          ]
+        }
+      ],
+      "areas": [
+        1.7165426236246026,
+        0.001124876865037807
+      ]
+    }
+  ],
+  "combined_boot": {
+    "status": "\u25cf 91% sampled perimeter support (not collision proof)",
+    "parts": 88,
+    "seats": [
+      {
+        "id": "Front_Fender_L_Full_Panel",
+        "maxMm": 2.79,
+        "misses": 0
+      },
+      {
+        "id": "Front_Fender_R_Full_Panel",
+        "maxMm": 2.79,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_L_Full_Panel",
+        "maxMm": 2.41,
+        "misses": 0
+      },
+      {
+        "id": "Rear_Fender_R_Full_Panel",
+        "maxMm": 2.41,
+        "misses": 0
+      }
+    ],
+    "warnings": [],
+    "blocked_cuts": [],
+    "unchecked": [],
+    "cleanup": [
+      {
+        "id": "Rear_Bumper_Fascia",
+        "other": "Rear_Fender_L_Full_Panel",
+        "removedMicroscopicFragments": 1
+      },
+      {
+        "id": "Rear_Bumper_Fascia",
+        "other": "Rear_Fender_R_Full_Panel",
+        "removedMicroscopicFragments": 1
+      },
+      {
+        "id": "Rear_Bumper_Fascia",
+        "before": 41122,
+        "after": 35306,
+        "toleranceMm": 0.035
+      }
+    ],
+    "browser_errors": []
+  },
+  "standalone_boot": {
+    "status": "\u25cf 91% sampled perimeter support (not collision proof)",
+    "warnings": [],
+    "blocked_cuts": [],
+    "browser_errors": []
+  }
+}
