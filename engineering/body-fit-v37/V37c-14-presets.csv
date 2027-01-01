@@ -1,0 +1,15 @@
+preset,fenders,contact_misses_over_3mm,max_gap_mm,warnings,unchecked,canards,browser_errors,status
+S Touring,4,4,3.3,3,[],0,0,△ 3 fit warnings · inspect Parts
+Evo Club,4,5,4.16,2,[],0,0,△ 2 fit warnings · inspect Parts
+D Spec,4,0,2.91,0,[],0,0,● 93% sampled perimeter support (not collision proof)
+Evo Sprint,4,0,2.92,0,[],0,0,● 92% sampled perimeter support (not collision proof)
+Evo Rally,4,6,3.91,4,[],0,0,△ 4 fit warnings · inspect Parts
+Evo Track,4,0,2.71,0,[],0,0,● 93% sampled perimeter support (not collision proof)
+V Wide,4,0,2.79,2,[],0,0,△ 2 fit warnings · inspect Parts
+D Pro,4,2,3.22,3,[],0,0,△ 3 fit warnings · inspect Parts
+Rivet Circuit,4,0,2.3,2,[],0,0,△ 2 fit warnings · inspect Parts
+Flush Street,4,0,1.72,1,[],0,0,△ 1 fit warnings · inspect Parts
+R Time Attack,4,0,2.38,0,[],0,0,● 93% sampled perimeter support (not collision proof)
+Box Touring,4,0,2.98,2,[],0,0,△ 2 fit warnings · inspect Parts
+Retro Club,4,0,2,3,[],0,0,△ 3 fit warnings · inspect Parts
+Attack Aero,4,0,2.25,3,[],0,0,△ 3 fit warnings · inspect Parts

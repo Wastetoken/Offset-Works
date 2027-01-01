@@ -6981,6 +6981,34 @@ function splitCreaseNormals(g, degrees=52){
  for(const [id,{attr,data}] of Object.entries(attrs))g.setAttribute(id,new _A(new attr.array.constructor(data),attr.itemSize,attr.normalized));
  g.setAttribute('normal',new LA(normals.slice(0,total*3),3));g.setIndex(tri);
 }
+// A finished shell is not validated by a pre-Boolean contact estimate.
+// Recheck the precise authored mounting rail against the retained host and
+// the final generated shell. Preserve measurements and marked locations.
+function v37FinalSeatAudit(car,parts){
+ if(!car.seats?.length)return;
+ const retained=v34RetainedRecords(car);
+ const fascia=parts.filter(p=>/^(?:(Front|Rear)_Bumper_Fascia(?:_Joint_[LR])?|Rocker_(Front|Rear)_Bracket_[LR])$/.test(p.id)).map(p=>{const o=p.group.children[0];return {o,geom:o.geometry,m:o.matrix,generatedSurface:true,name:o.name}});
+ const surface=v34SurfaceIndex(retained.concat(fascia));
+ if(!surface)return;
+ try{
+  for(const seat of car.seats){
+   const p=parts.find(x=>x.id===seat.id),points=seat.auditPoints||[];
+   if(!p||!points.length)continue;
+   const geo=p.group.children[0].geometry.clone(),shell=new H8(geo,{strategy:2,indirect:true,maxLeafSize:12}),issues=[];let max=0,hostMax=0,shellMax=0;
+   for(const point of points){
+    const v=hA(...point),host=surface.bvh.closestPointToPoint(v),kit=shell.closestPointToPoint(v),a=host?.distance??Infinity,b=kit?.distance??Infinity,d=Math.max(a,b);
+    hostMax=Math.max(hostMax,a);shellMax=Math.max(shellMax,b);max=Math.max(max,d);
+    if(d>.003)issues.push({point,distanceMm:Number.isFinite(d)?d*1000:null,reason:a>=b?"retained host gap":"mounting collar removed by precision fit"});
+   }
+   geo.dispose();
+   seat.preFitMaxMm=seat.maxMm;seat.hostMaxMm=Number.isFinite(hostMax)?Math.round(hostMax*1e5)/100:null;seat.shellMaxMm=Number.isFinite(shellMax)?Math.round(shellMax*1e5)/100:null;
+   seat.maxMm=Number.isFinite(max)?Math.round(max*1e5)/100:null;seat.misses=issues.length;seat.issuePoints=issues;
+   p.group.userData.perimeterContact=seat;
+   const id=p.id+"_Seat";car.generationSkipped=car.generationSkipped.filter(x=>x.id!==id);
+   if(issues.length)car.generationSkipped.push({id,name:p.name+" contact",coverage:Math.round(100*(1-issues.length/points.length)),reason:issues.length+" actual final contact samples over 3 mm. Largest measured gap "+seat.maxMm+" mm.",issuePoints:issues});
+  }
+ }finally{bo(surface)}
+}
 function v37CheckFragments(car){
  for(const x of car.shellFit?.blockedCuts||[])car.generationSkipped.push({id:x.id,name:x.id+" · adjacent-panel clearance",coverage:0,reason:"Intersection with "+x.other+" would split the panel into "+x.components+" disconnected shells. Kept the intact panel; inspect seam."});
  for(const x of car.shellFit?.fragmentWarnings||[])car.generationSkipped.push({id:x.id,name:x.id+" · shell separation",coverage:0,reason:x.components+" disconnected solid components remain after fitting; inspect the actual panel."});
@@ -7052,7 +7080,85 @@ function mountBolts(add, id, label, family, points, normal, support) {
 // Subdivide the two skins and the edge wall together at sharp host
 // creases. Adjacent faces share the inserted vertex, including the
 // backing skin, so there is no T-junction in the exported mesh.
-function refineSeat(g, path, edge, surface, lateral, side) {
+// Exact cross-section of the retained exterior through a mounting segment.
+// Triangles are intersected with the segment's side-plane rather than
+// independently sampled by nearest-point rays. Find a connected chain
+// from actual contact to actual contact; unsupported gaps remain warnings.
+function v37SeatSlice(surface,p,q,side,skinA,skinB){
+ const yz=hA(0,q.y-p.y,q.z-p.z),len=yz.length();
+ if(len<.00025||p.distanceTo(q)>.22)return null;
+ const tangent=yz.multiplyScalar(1/len),normal=hA(0,-tangent.z,tangent.y);
+ const box=new sE().setFromPoints([p,q]).expandByScalar(.004);box.min.x-=.125;box.max.x+=.125;
+ const nodes=[],adj=[],map=new Map(),eps=.0008;
+ const tOf=x=>((x.y-p.y)*tangent.y+(x.z-p.z)*tangent.z)/len;
+ const node=v=>{
+  const key=[Math.round(v.x/eps),Math.round(v.y/eps),Math.round(v.z/eps)].join(':');
+  let i=map.get(key);if(i!==undefined)return i;i=nodes.length;map.set(key,i);nodes.push(v.clone());adj.push([]);return i;
+ };
+ const link=(a,b,cost)=>{if(a===b)return;adj[a].push([b,cost]);adj[b].push([a,cost])};
+ const add=(a,b)=>{
+  let ta=tOf(a),tb=tOf(b);if(ta>tb){[a,b]=[b,a];[ta,tb]=[tb,ta]}
+  if(tb<-.002||ta>1.002)return;
+  if(ta<0&&tb>ta)a=a.clone().lerp(b,kA(-ta/(tb-ta),0,1));if(tb>1&&tb>ta)b=a.clone().lerp(b,kA((1-Math.max(0,ta))/(tb-Math.max(0,ta)),0,1));
+  if(a.distanceTo(b)<.0002)return;
+  if(side*a.x<=0||side*b.x<=0)return;
+  const i=node(a),j=node(b);
+  const t=kA((tOf(a)+tOf(b))*.5,0,1),skin=skinA.clone().lerp(skinB,t),mid=a.clone().lerp(b,.5);
+  if(side*(skin.x-mid.x)<-.004)return;
+  // Penalize a route retreating deep inside the body or deviating from
+  // the measured segment. A real local connected path still wins.
+  link(i,j,a.distanceTo(b)+mid.distanceTo(p.clone().lerp(q,t))*.08);
+ };
+ surface.bvh.shapecast({
+  intersectsBounds:b=>box.intersectsBox(b),
+  intersectsTriangle:tr=>{
+   if(nodes.length>1600)return true;
+   const vs=[tr.a,tr.b,tr.c],dist=vs.map(v=>(v.y-p.y)*normal.y+(v.z-p.z)*normal.z),cross=[];
+   for(let i=0;i<3;i++){
+    const j=(i+1)%3,a=vs[i],b=vs[j],da=dist[i],db=dist[j];
+    if(Math.abs(da)<1e-8)cross.push(a.clone());
+    if(da*db<-1e-16)cross.push(a.clone().lerp(b,da/(da-db)));
+   }
+   const unique=cross.filter((v,i)=>!cross.slice(0,i).some(w=>w.distanceToSquared(v)<1e-12));
+   if(unique.length>=2){let first=unique[0],last=unique[1],length=first.distanceToSquared(last);for(const a of unique)for(const b of unique){if(a.distanceToSquared(b)>length){first=a;last=b;length=a.distanceToSquared(b)}}add(first,last)}
+   return false;
+  }
+ });
+ if(nodes.length<2||nodes.length>1600)return null;
+ const start=nodes.length;nodes.push(p.clone());adj.push([]);const end=nodes.length;nodes.push(q.clone());adj.push([]);
+ for(let i=0;i<nodes.length-2;i++){
+  const a=nodes[i],t=tOf(a);
+  if(t<.06&&a.distanceTo(p)<.004)link(start,i,a.distanceTo(p));
+  if(t>.94&&a.distanceTo(q)<.004)link(i,end,a.distanceTo(q));
+ }
+ // Nearest endpoints often sit on the same triangle edge with a small
+ // UV/material seam. Weld only nearly coincident actual surface nodes.
+ for(let i=0;i<start;i++){
+  const a=nodes[i],x=Math.round(a.x/eps),y=Math.round(a.y/eps),z=Math.round(a.z/eps);
+  for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++)for(let dz=-2;dz<=2;dz++){const j=map.get([x+dx,y+dy,z+dz].join(":"));if(j>i&&a.distanceToSquared(nodes[j])<.0014**2)link(i,j,a.distanceTo(nodes[j]));}
+ }
+ const dist=new Float64Array(nodes.length);dist.fill(Infinity);dist[start]=0;
+ const prev=new Int32Array(nodes.length);prev.fill(-1);const done=new Uint8Array(nodes.length);
+ for(let step=0;step<nodes.length;step++){
+  let k=-1,best=Infinity;for(let i=0;i<dist.length;i++)if(!done[i]&&dist[i]<best){best=dist[i];k=i}
+  if(k<0||k===end)break;done[k]=1;
+  for(const [j,cost] of adj[k]){
+   // Reject substantial backtracking in the station plane.
+   if(tOf(nodes[j])<tOf(nodes[k])-.035)continue;
+   if(dist[k]+cost<dist[j]){dist[j]=dist[k]+cost;prev[j]=k}
+  }
+ }
+ if(!Number.isFinite(dist[end])||dist[end]>Math.max(.055,p.distanceTo(q)*2.6))return null;
+ let path=[];for(let i=end;i>=0;i=prev[i]){path.push(nodes[i]);if(i===start)break}if(path.at(-1)!==nodes[start])return null;
+ path.reverse();let candidate=null;
+ for(const a of path.slice(1,-1)){
+  const t=tOf(a);if(t<.055||t>.945)continue;const chord=p.clone().lerp(q,t),deviation=a.distanceTo(chord);
+  if(!candidate||deviation>candidate.deviation)candidate={target:a.clone(),t,deviation};
+ }
+ return candidate;
+}
+
+function refineSeat(g, path, edge, surface, lateral, side,exact=true) {
   const attr = g.attributes,
     outer = g.userData.outerCount;
   let seam = path.map((index, i) => ({
@@ -7091,14 +7197,17 @@ function refineSeat(g, path, edge, surface, lateral, side) {
       if(hit.distance>.00145){
         // Only fit a concealed edge. A same-station exterior ray is preferred;
         // a bounded local tangent correction is allowed near a scanned crease.
-        const skin=a.skin.clone().lerp(b.skin,t),direct=lateral(probe);
-        let target=direct?.clone();
+        let station=t,origin=probe,skin=a.skin.clone().lerp(b.skin,t);
+        const sliced=exact&&hit.distance>.004?v37SeatSlice(surface,p,q,side,a.skin,b.skin):null;
+        if(sliced){station=sliced.t;origin=p.clone().lerp(q,station);skin=a.skin.clone().lerp(b.skin,station);}
+        const direct=sliced?null:lateral(origin);
+        let target=sliced?sliced.target.clone():direct?.clone();
         if(target)target.x-=side*.00065;
         else if(hit.distance<.020&&Math.hypot(hit.point.y-probe.y,hit.point.z-probe.z)<.012){const rayHit=lateral(hit.point);if(rayHit&&rayHit.distanceTo(hit.point)<.003)target=hit.point.clone();}
-        const step=target?.distanceTo(probe);
-        if(target&&step<.024&&step<Math.max(.005,p.distanceTo(q)*1.4)&&side*(skin.x-target.x)>.001&&target.distanceTo(p)>.00035&&target.distanceTo(q)>.00035){
-          const inside=xyz(a.inside).lerp(xyz(b.inside),t).add(target).sub(probe);
-          more.push({index:insert(a.index,b.index,target,t),inside:insert(a.inside,b.inside,inside,t),skin});
+        const step=target?.distanceTo(origin);
+        if(target&&step<(sliced?.065:.024)&&step<Math.max(.005,p.distanceTo(q)*(sliced?2.0:1.4))&&side*(skin.x-target.x)>.001&&target.distanceTo(p)>.00035&&target.distanceTo(q)>.00035){
+          const inside=xyz(a.inside).lerp(xyz(b.inside),station).add(target).sub(origin);
+          more.push({index:insert(a.index,b.index,target,station),inside:insert(a.inside,b.inside,inside,station),skin});
         }
       }
       more.push(b);
@@ -7222,7 +7331,48 @@ function v37FairSkin(need){
  const reserve=v27FairRail(required.map((v,i)=>Math.max(...required.slice(Math.max(0,i-5),Math.min(nc,i+6)))),Math.min(12,nc),true);
  return fair.map(r=>r.map((v,i)=>v+Math.max(0,reserve(i/Math.max(1,nc-1)))));
 }
-function seatFenders(car, items, Q) {
+// Solve the actual mounting-contact graph in two passes: first minimize
+// the worst measured gap, then minimize displacement/roughness among
+// feasible paths. This prevents many small improvements from concealing
+// a single large invalid jump. It does not change the validation limit.
+function v37ChooseSeatPath(candidates,visible,surface,side){
+ const n=candidates.length,anchor=(o,i)=>{const p=(o.p||visible[i]).clone();p.x-=side*(o.p?.00065:.006);return p};
+ const points=candidates.map((row,i)=>row.map(o=>anchor(o,i)));
+ const vertex=points.map(row=>row.map(p=>surface.bvh.closestPointToPoint(p)?.distance??.3));
+ const links=[];
+ for(let i=1;i<n;i++){
+  const desired=visible[i].clone().sub(visible[i-1]),span=Math.hypot(desired.y,desired.z);
+  links.push(candidates[i].map((o,k)=>candidates[i-1].map((p,j)=>{
+   const a=points[i-1][j],b=points[i][k],d=b.clone().sub(a);
+   let gap=Math.max(vertex[i-1][j],vertex[i][k]),sum=0,miss=0;
+   for(const t of [.25,.5,.75]){
+    const h=surface.bvh.closestPointToPoint(a.clone().lerp(b,t)),v=h?.distance??.3;
+    gap=Math.max(gap,v);if(v>.003){sum+=v-.003;miss++;}
+   }
+   const excess=Math.max(0,Math.abs(d.x)-Math.max(.009,span*1.15)),deviation=Math.hypot(d.y-desired.y,d.z-desired.z),reverse=d.y*desired.y+d.z*desired.z<-.000001;
+   const nj=o.normal&&p.normal?Math.max(0,.65-Math.abs(o.normal.dot(p.normal)))*.009:0;
+   const change=o.owner&&p.owner&&o.owner!==p.owner?Math.min(.02,excess*.65+nj):0;
+   return {gap,cost:excess*3+deviation*1.2+(reverse?.12:0)+nj+change+sum*4+miss*.002+((!o.p||!p.p) ? .035 : 0)}
+  })));
+ }
+ let risk=vertex[0].slice(),parents=[];
+ for(let i=1;i<n;i++){
+  const back=[],next=links[i-1].map(row=>{let best=Infinity,k=0;for(let j=0;j<row.length;j++){const score=Math.max(risk[j],row[j].gap);if(score<best){best=score;k=j}}back.push(k);return best});
+  risk=next;parents.push(back);
+ }
+ const minRisk=Math.min(...risk),limit=Math.max(.003,minRisk+.00065);
+ const unravel=(history,end)=>{const chosen=Array(n);let k=end;for(let i=n-1;i>=0;i--){chosen[i]=candidates[i][k];k=i?history[i-1][k]:0}return chosen};
+ const fallback=unravel(parents,risk.indexOf(minRisk));
+ let costs=candidates[0].map((o,k)=>vertex[0][k]<=limit?o.cost:Infinity),hist=[];
+ for(let i=1;i<n;i++){
+  const back=[],next=links[i-1].map((row,k)=>{let best=Infinity,j0=0;for(let j=0;j<row.length;j++){if(row[j].gap>limit)continue;const score=costs[j]+row[j].cost+candidates[i][k].cost;if(score<best){best=score;j0=j}}back.push(j0);return best});
+  costs=next;hist.push(back);
+ }
+ const best=Math.min(...costs);
+ return Number.isFinite(best)?unravel(hist,costs.indexOf(best)):fallback;
+}
+
+function v37SeatBaseline(car, items, Q) {
   const panels = items.filter((x) => x.group.children[0].geometry.userData.shoulder);
   car.seats = [];
   if (!panels.length) return;
@@ -7376,7 +7526,7 @@ function seatFenders(car, items, Q) {
       // The tessellation of the concealed collar must follow measured host
       // creases between stations. Refining both skins and the closing wall
       // preserves a closed surface without bending the painted edge.
-      const path=moved?last.map((index,i)=>({index,skin:original(edge[i])})):refineSeat(g,last,edge,surface,lateral,side);
+      const path=moved?last.map((index,i)=>({index,skin:original(edge[i])})):refineSeat(g,last,edge,surface,lateral,side,false);
       const pointAt = (i) => hA().fromBufferAttribute(g.attributes.position, path[i].index);
       item.triangles += g.index.count / 3 - origTriangles;
       g.attributes.position.needsUpdate = true;
@@ -7386,7 +7536,7 @@ function seatFenders(car, items, Q) {
       item.box.copy(g.boundingBox);
       let samples = 0,
         misses = 0,
-        issuePoints=[],
+        issuePoints=[],auditPoints=[],
         worst = 0,
         peak = 0,
         ends = [],
@@ -7402,14 +7552,14 @@ function seatFenders(car, items, Q) {
           const probe = v ? p.clone().lerp(pointAt(i - 1), v) : p;
           const d = surface.bvh.closestPointToPoint(probe).distance;
           if (d > worst) ends = [i, ...p.toArray(), ...pointAt(Math.max(0, i - 1)).toArray()];
-          samples++;
+          samples++;auditPoints.push(probe.toArray());
           if (d > 0.003) {misses++;issuePoints.push({point:probe.toArray(),distanceMm:d*1000})}
           worst = Math.max(worst, d);
         }
       }
       const report = {
         id: item.id,
-        issuePoints,
+        issuePoints,auditPoints,
         samples,
         misses,
         ends,
@@ -7446,6 +7596,275 @@ function seatFenders(car, items, Q) {
   }
 }
 
+
+function v37SeatAdvanced(car, items, Q,marks=car.landmarks) {
+  const panels = items.filter((x) => x.group.children[0].geometry.userData.shoulder);
+  car.seats = [];
+  if (!panels.length) return;
+  const replacements = new Map((car.v6Preview || []).map((x) => [x.obj, x]));
+  const retained = car.bodyRecords
+    .filter((r) => !r.wheel && !replacements.get(r.o)?.hidden)
+    .map((r) => ({ ...r, geom: replacements.get(r.o)?.cut || r.geom }));
+  // A molded bumper replaces the lower corner of the host. Include
+  // only the structural fascia in the mating surface, never trim or wheels.
+  const fascia = items
+    .filter((t) =>
+      /^(?:(Front|Rear)_Bumper_Fascia(?:_Joint_[LR])?|Rocker_(Front|Rear)_Bracket_[LR])$/.test(t.id),
+    )
+    .map((t) => {
+      const o = t.group.children[0];
+      return { o, geom: o.geometry, m: o.matrix, generatedSurface:true, name:o.name };
+    });
+  const stockSurface = replacements.size ? v34SurfaceIndex(retained) : car.body;
+  const surface = fascia.length ? v34SurfaceIndex(retained.concat(fascia)) : stockSurface;
+  if (!surface) return;
+  try {
+    for (const item of panels) {
+      const mesh = item.group.children[0],
+        g = mesh.geometry,
+        pos = g.attributes.position;
+      const { shoulder, outerCount } = g.userData;
+      const original = (j) => hA().fromBufferAttribute(pos, j);
+      const side = Math.sign(item.box.max.x);
+      const custom = Q.tweaks[item.id] || {};
+      const moved = custom.x || custom.y || custom.z || (custom.gain != null && custom.gain !== 100);
+      const edge = shoulder[0],
+        last = shoulder.at(-1);
+      const ray=new Pz,outer=side>0?car.max.x+.5:car.min.x-.5;
+      const lateral=p=>{
+        ray.origin.set(outer,p.y,p.z);ray.direction.set(-side,0,0);
+        const hit=v34TraceRay(car,ray,{index:surface,side:side>0?"R":"L",limit:car.W+2,minNormal:.075,searchBehind:.014});
+        if(!hit||side*hit.point.x<car.bodyW*.24||Math.abs(hit.point.x-p.x)>.16)return null;
+        hit.point.v37Normal=hit.normal;hit.point.v37Owner=hit.record;return hit.point;
+      };
+      const visible=edge.map(original),measured=visible.map(lateral);
+      // A first ray hit at adjacent stations can come from different surfaces
+      // (e.g. a bumper opening and the recessed skin behind it). Solve the
+      // automatic attachment as a continuous measured rail before moving
+      // vertices. Custom authored Y/Z outlines are never relocated.
+      const zoneKey=item.family+(side<0?'L':'R'),authored=!!Q.zoneOutlines?.[zoneKey],front=item.family==="frontFlare";
+      const maxTravel=authored?.006:kA($A(Q[item.family]?.band||130)*.65,.055,.125);
+      const axleY=marks?.[front?"fy":"ry"],axleZ=marks?.[front?"fZ":"rZ"],radius=marks?.[front?"fr":"rr"];
+      const candidates=visible.map((p,i)=>{
+        const direct=measured[i],a=visible[Math.max(0,i-1)],b=visible[Math.min(visible.length-1,i+1)],tangent=b.clone().sub(a);tangent.x=0;tangent.normalize();
+        const out=hA(0,-tangent.z,tangent.y);
+        const options=[];
+        const add=(hit,off)=>{
+          if(!hit||!Number.isFinite(hit.x+hit.y+hit.z)||Math.abs(hit.x-p.x)>.13||Math.abs(hit.y-p.y)>maxTravel||Math.abs(hit.z-p.z)>maxTravel)return;
+          if(Number.isFinite(axleY+axleZ+radius)&&Math.hypot(hit.y-axleY,hit.z-axleZ)<radius+.014)return;
+          if(options.some(o=>o.p.distanceTo(hit)<.001))return;
+          options.push({p:hit.clone(),normal:hit.v37Normal,owner:hit.v37Owner,cost:off*1.3+Math.abs(hit.x-p.x)*.10});
+        };
+        add(direct,0);
+        if(!authored&&!moved){
+          for(const shift of [.006,-.006,.012,-.012,.024,-.024,.042,-.042,.06,-.06]){
+            const sample=p.clone().addScaledVector(out,shift);add(lateral(sample),Math.abs(shift));
+          }
+          const jump=direct&&[measured[i-1],measured[i+1]].some(q=>q&&Math.abs(q.x-direct.x)>.020);
+          if(!direct||jump){
+            for(const r of [.012,.024,.036,.048,.06,.085,.11].filter(r=>r<=maxTravel))for(const dir of [-1,1])for(const skew of [-.8,0,.8]){
+              const sample=p.clone().addScaledVector(tangent,r*dir).addScaledVector(out,r*skew);
+              add(lateral(sample),Math.hypot(r,r*skew));
+            }
+          }
+          // At steep bumper corners a lateral-only ray is grazing or absent.
+          // Accept near exterior hits in the longitudinal and upper planes too.
+          // This is a bounded query on the same subject, never a deep interior hit.
+          if(!direct||jump||Math.abs(direct.x-p.x)>.025){
+            for(const axis of ["F","B","T"]){
+              const a=axis==="T"?p.x:p.x,b=axis==="T"?p.z:p.y;
+              const q=v34ExteriorRay(car,axis,a,b,{index:surface,strict:true,minNormal:.12,searchBehind:.010});
+              if(q&&side*q.point.x>car.bodyW*.24&&q.point.distanceTo(p)<.065){q.point.v37Owner=q.record;q.point.v37Normal=q.normal;add(q.point,Math.hypot(q.point.y-p.y,q.point.z-p.z))}
+            }
+          }
+          const closest=surface.bvh.closestPointToPoint(p);
+          if(closest?.distance<maxTravel){
+            const q=closest.point,rayHit=lateral(q);
+            if(rayHit&&rayHit.distanceTo(q)<.004)add(rayHit,Math.hypot(q.y-p.y,q.z-p.z));
+            else for(const axis of ["F","B","T"]){
+              const h=v34ExteriorRay(car,axis,q.x,axis==="T"?q.z:q.y,{index:surface,strict:true,minNormal:.09,searchBehind:.010});
+              if(h&&h.point.distanceTo(q)<.004){h.point.v37Normal=h.normal;h.point.v37Owner=h.record;add(h.point,Math.hypot(h.point.y-p.y,h.point.z-p.z));break}
+            }
+          }
+        }
+        // Keep the strongest local choices, with diversity across depth
+        // levels so the optimizer can choose a genuinely connected rail.
+        if(options.length>16){
+          options.sort((a,b)=>a.cost-b.cost);
+          const distinct=[],depths=new Set();
+          for(const x of options){const key=Math.round(x.p.x/.012)+":"+Math.round((x.p.y-p.y)/.022)+":"+Math.round((x.p.z-p.z)/.022);if(!depths.has(key)){distinct.push(x);depths.add(key)}if(distinct.length>=16)break}
+          options.splice(0,options.length,...distinct);
+        }
+        // Free-space fallback is deliberately expensive and remains a warning.
+        if(!options.length)options.push({p:null,cost:.08});
+        return options;
+      });
+      if(!authored&&!moved){
+        const chosen=v37ChooseSeatPath(candidates,visible,surface,side);
+        for(let i=0;i<chosen.length;i++)measured[i]=chosen[i].p;
+      }
+
+      // The visible mounting edge must not be buried in stock paint. Adjust
+      // the lateral coordinate only, fading the change across the nearby skin.
+      // No tangential projection, nearest-point walk or detached seat spikes.
+      const skin=g.userData.skinGrid||[],n=visible.length;
+      let correction=visible.map((p,i)=>measured[i]?side*(measured[i].x-p.x)+.0025:0);
+      // On an unsupported span keep the shape; report the real missing seat.
+      const shiftPair=(i,dx,dy=0,dz=0)=>{if(i==null||i<0||(!dx&&!dy&&!dz))return;for(const j of [i,i+outerCount]){const p=original(j);pos.setXYZ(j,p.x+side*dx,p.y+dy,p.z+dz)}};
+      if(!moved){
+        const seen=new Set(),rows=skin.length;
+        const probes=skin.map(row=>row.map(j=>j>=0?original(j):null));
+        const need=probes.map(row=>row.map(p=>{const hit=p&&lateral(p);return hit?Math.max(0,side*(hit.x-p.x)+.0025):0}));
+        // Solve a broad clearance envelope over the actual visible skin, not
+        // individual dents at the ray samples. A Lipschitz max field propagates
+        // intrusion over adjacent stations while leaving the authored edge exact.
+        const envelope=need.map(row=>row.slice());
+        for(let pass=0;pass<5;pass++){
+          const prev=envelope.map(row=>row.slice());
+          for(let r=0;r<rows-1;r++)for(let i=0;i<n;i++){
+            const p=probes[r][i];if(!p)continue;
+            for(const [dr,di] of [[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[-1,1],[1,-1],[1,1]]){
+              const q=probes[r+dr]?.[i+di];if(q)envelope[r][i]=Math.max(envelope[r][i],prev[r+dr][i+di]-.72*Math.hypot(q.y-p.y,q.z-p.z));
+            }
+          }
+        }
+        for(let r=rows-1;r>=0;r--){
+          const v=r/Math.max(1,rows-1),fade=tC((v-.72)/.28);
+          for(let i=0;i<n;i++){const j=skin[r][i];if(j<0||seen.has(j))continue;seen.add(j);
+            let dx=Math.max(correction[i]*fade,envelope[r][i]);
+            if(r===rows-1&&measured[i])dx=correction[i];
+            const hit=measured[i];shiftPair(j,dx,hit?(hit.y-visible[i].y)*fade:0,hit?(hit.z-visible[i].z)*fade:0);
+          }
+        }
+        for(let i=0;i<n;i++){
+          const start=original(edge[i]),hit=measured[i]||lateral(start),target=start.clone();
+          target.x=side*(hit?Math.min(side*start.x-.0015,side*hit.x-.00065):side*start.x-.006);
+          for(let k=1;k<shoulder.length;k++){
+            const j=shoulder[k][i],f=k/(shoulder.length-1),p=start.clone().lerp(target,f),old=original(j),delta=p.clone().sub(old);
+            for(const index of [j,j+outerCount]){const q=original(index).add(delta);pos.setXYZ(index,q.x,q.y,q.z)}
+          }
+        }
+      }
+      const origTriangles=g.index.count/3;
+      // The tessellation of the concealed collar must follow measured host
+      // creases between stations. Refining both skins and the closing wall
+      // preserves a closed surface without bending the painted edge.
+      const path=moved?last.map((index,i)=>({index,skin:original(edge[i])})):refineSeat(g,last,edge,surface,lateral,side);
+      const pointAt = (i) => hA().fromBufferAttribute(g.attributes.position, path[i].index);
+      item.triangles += g.index.count / 3 - origTriangles;
+      g.attributes.position.needsUpdate = true;
+      g.computeVertexNormals();
+      g.computeBoundingBox();
+      g.computeBoundingSphere();
+      item.box.copy(g.boundingBox);
+      let samples = 0,
+        misses = 0,
+        issuePoints=[],auditPoints=[],
+        worst = 0,
+        peak = 0,
+        ends = [],
+        reach = 0,
+        flat = 0;
+      for (let i = 0; i < path.length; i++) {
+        const p = pointAt(i);
+        const dist = surface.bvh.closestPointToPoint(p).distance;
+        reach = Math.max(reach, p.distanceTo(path[i].skin));
+        if (i && p.distanceTo(pointAt(i - 1)) < 0.0001) flat++;
+        peak = Math.max(peak, dist);
+        for (const v of i ? [0, 0.25, 0.5, 0.75] : [0]) {
+          const probe = v ? p.clone().lerp(pointAt(i - 1), v) : p;
+          const d = surface.bvh.closestPointToPoint(probe).distance;
+          if (d > worst) ends = [i, ...p.toArray(), ...pointAt(Math.max(0, i - 1)).toArray()];
+          samples++;auditPoints.push(probe.toArray());
+          if (d > 0.003) {misses++;issuePoints.push({point:probe.toArray(),distanceMm:d*1000})}
+          worst = Math.max(worst, d);
+        }
+      }
+      const report = {
+        id: item.id,
+        issuePoints,auditPoints,
+        samples,
+        misses,
+        ends,
+        flat,
+        reach,
+        vertexMm: +(peak * 1000).toFixed(2),
+        maxMm: +(worst * 1000).toFixed(2),
+      };
+      // Build after the true retained-host seat solver has finished. The
+      // T cap embraces the exposed painted edge; the actual seated collar
+      // remains underneath it rather than hiding the rubber head.
+      // This follows any custom outline, split seam or tweak, and the
+      // trim remains in the owning panel assembly on export.
+      const seal=v17TSeal(item.group,path.map(x=>x.skin),side,surface,true,item.family==="rearFlare"?.0012:0);
+      if(seal){item.triangles+=seal.geometry.index.count/3;item.box.union(seal.geometry.boundingBox);item.group.userData.seal={...seal.userData};}
+      car.seats.push(report);
+      item.group.userData.perimeterContact = report;
+      if (misses)
+        car.generationSkipped.push({
+          id: item.id + "_Seat",
+          issuePoints,
+          name: item.name + " contact",
+          coverage: Math.round(100 * (1 - misses / samples)),
+          reason:
+            misses +
+            " contact samples over 3 mm. Largest gap " +
+            report.maxMm +
+            " mm. Check outline and placement.",
+        });
+    }
+  } finally {
+    if (surface !== stockSurface) bo(surface);
+    if (stockSurface !== car.body) bo(stockSurface);
+  }
+}
+
+// Geometry-driven adaptive fit: optimize each automatic mounting rail
+// against actual measured contact, not a per-vehicle exception. Preserve
+// the baseline shape when the stronger solver makes anything worse.
+function seatFenders(car,items,Q,marks=car.landmarks){
+ const panels=items.filter(x=>x.group.children[0]?.geometry.userData.shoulder);
+ const before=car.generationSkipped.slice(),trials=new Map();
+ for(const item of panels){
+  const side=item.box.getCenter(hA()).x<0?"L":"R",authored=Q.zoneOutlines?.[item.family+side],tweak=Q.tweaks[item.id]||{};
+  if(authored||tweak.x||tweak.y||tweak.z||tweak.gain!=null&&tweak.gain!==100)continue;
+  const group=new sB;group.name=item.group.name;group.userData={...item.group.userData};
+  const mesh=item.group.children[0].clone();mesh.geometry=item.group.children[0].geometry.clone();group.add(mesh);
+  trials.set(item.id,{...item,box:item.box.clone(),group});
+ }
+ v37SeatBaseline(car,items,Q);
+ const originalReports=car.seats.slice(),baselineWarnings=car.generationSkipped.slice(),decisions=[];
+ const eligible=originalReports.filter(r=>r.maxMm>3&&trials.has(r.id)).map(r=>trials.get(r.id));
+ if(!eligible.length){for(const t of trials.values())t.group.children[0].geometry.dispose();car.v37AdaptiveReport=decisions;return}
+ // The same retained stock and structural fascia are used in both
+ // trials. Only the independent painted panel/hidden collar is cloned.
+ const candidateItems=items.filter(x=>!panels.includes(x)).concat(eligible);
+ car.generationSkipped=before.slice();
+ v37SeatAdvanced(car,candidateItems,Q,marks);
+ const alternatives=new Map(car.seats.map(r=>[r.id,r])),alternativeWarnings=car.generationSkipped.slice();
+ car.generationSkipped=baselineWarnings;car.seats=originalReports;
+ const transferred=new Set();
+ for(let j=0;j<originalReports.length;j++){
+  const a=originalReports[j],b=alternatives.get(a.id);if(!b)continue;
+  const trial=trials.get(a.id),item=panels.find(p=>p.id===a.id);
+  const better=b.maxMm<a.maxMm-.20||(b.maxMm<=a.maxMm+.05&&b.misses<b.samples*a.misses/a.samples-.5);
+  decisions.push({id:a.id,baselineMaxMm:a.maxMm,candidateMaxMm:b.maxMm,baselineMisses:a.misses,candidateMisses:b.misses,selected:better?"continuous":"baseline"});
+  if(!better)continue;
+  const mesh=item.group.children[0],other=trial.group.children[0];
+  mesh.geometry.dispose();mesh.geometry=other.geometry;transferred.add(other.geometry);
+  const oldSeal=item.group.children.find(o=>o.name.endsWith("_T_Rubber_Seal"));
+  if(oldSeal){item.group.remove(oldSeal);oldSeal.geometry.dispose();oldSeal.material.dispose()}
+  const seal=trial.group.children.find(o=>o.name.endsWith("_T_Rubber_Seal"));
+  if(seal){item.group.add(seal);transferred.add(seal.geometry)}
+  item.triangles=trial.triangles;item.box.copy(trial.box);item.group.userData.perimeterContact=b;
+  if(trial.group.userData.seal)item.group.userData.seal=trial.group.userData.seal;
+  car.seats[j]=b;
+  car.generationSkipped=car.generationSkipped.filter(x=>x.id!==a.id+"_Seat");
+  const warning=alternativeWarnings.find(x=>x.id===a.id+"_Seat");if(warning)car.generationSkipped.push(warning);
+ }
+ for(const trial of trials.values())for(const [i,m] of trial.group.children.entries())if(!transferred.has(m.geometry)){m.geometry.dispose();if(i>0)m.material.dispose()}
+ car.v37AdaptiveReport=decisions;
+}
 // V19: independent low-profile socket/button fasteners on the molded skin.
 // Do not replace rectangular panel cells with a circular countersink: large
 // skinny triangles in the pocket were distorting the entire panel highlight.
@@ -8247,34 +8666,64 @@ function v27FairRail(data,count=9,upper=false){
 // painted surface is the independent loft; its concealed flanges are built
 // only at actual, reachable exterior anchors. Open ducts are not treated as
 // imaginary metal, and an unsupported span stays visible in the fit report.
-function v37FasciaMountPlan(car,surface,dir,full,zone){
+function v37FasciaMountPlan(car,surface,dir,full,zone,generated=[]){
  const axis=dir>0?"F":"B",rows=[],count=96,reach=Math.min(.22,Math.max(.12,car.L*.042));
+ // The outer corners intentionally mate to the generated fender shell.
+ // Use those actual triangles as additional support, not arbitrary trim.
+ const fenders=generated.filter(p=>p.family===(dir>0?"frontFlare":"rearFlare")&&/Full_Panel|Leading_Return|Shoulder|Trailing_Return/.test(p.id)).map(p=>{const o=p.group.children[0];return {o,geom:o.geometry,m:o.matrix,generatedSurface:true,name:o.name}});
+ const jointSurface=fenders.length?v34SurfaceIndex(fenders):null;
+ const axesCoord=a=>a==="F"||a==="B"?"z":a==="T"?"y":"x";
+ const sign=a=>a==="L"||a==="B"?-1:1;
+ const lookup=(index,a,x,y,z)=>v34ExteriorRay(car,a,a==="L"||a==="R"?y:x,a==="T"||a==="L"||a==="R"?z:y,{index,strict:true,minNormal:.065,searchBehind:.012});
  for(let j=0;j<=count;j++){
-  const u=j/count,p=surface(u,1,false),hits=[];
+  const u=j/count,p=surface(u,1,false),hits=[],side=p.x<0?-1:1,sideAxis=side<0?"L":"R",corner=u<.215||u>.785;
+  const add=(q,a,index)=>{
+   if(!q)return;
+   const coord=axesCoord(a),sg=sign(a),d=sg*(p[coord]-q.point[coord]),length=q.point.distanceTo(p);
+   if(d<-.009||d>reach||length>reach+.019||q.point.y<p.y-.004)return;
+   const anchor=q.point.clone();anchor[coord]-=sg*.00065;
+   if(hits.some(x=>x.anchor.distanceTo(anchor)<.0025))return;
+   const score=Math.abs(anchor.y-p.y)*1.10+length*.63+(1-q.confidence)*.008+(index===jointSurface ? .003 : 0);
+   hits.push({anchor,score,normal:q.normal,record:q.record,axis:a,index});
+  };
   for(const dy of [.006,.015,.027,.04,.058,.079,.102]){
    if(zone&&dy>.04)continue;
-   const q=v34ExteriorRay(car,axis,p.x,p.y+dy,{strict:true,minNormal:.07,searchBehind:.012});
-   if(!q)continue;
-   const d=dir*(p.z-q.point.z);
-   if(d<-.004||d>reach||q.point.distanceTo(p)>reach+.025)continue;
-   // The anchor is deliberately tucked under the host. A lower priority
-   // contact on a tiny grazing portion must not attract the whole rail.
-   const anchor=q.point.clone();anchor.z-=dir*.00065;
-   const score=dy*1.45+d*.42+(1-q.confidence)*.008;
-   hits.push({anchor,score,normal:q.normal,record:q.record});
+   add(lookup(car.body,axis,p.x,p.y+dy,p.z),axis,car.body);
+   if(corner){
+    for(const dz of [0,.022,.048,.075]){
+     if(zone&&dz>.025)continue;
+     add(lookup(car.body,sideAxis,p.x,p.y+dy,p.z-dir*dz),sideAxis,car.body);
+     if(jointSurface)add(lookup(jointSurface,sideAxis,p.x,p.y+dy,p.z-dir*dz),sideAxis,jointSurface);
+    }
+   }
   }
-  // Preserve all stations for exact diagnostics. At an open mouth the
-  // mounting strip terminates rather than spanning empty space.
-  rows.push({u,top:p,hits});
+  hits.sort((a,b)=>a.score-b.score);
+  rows.push({u,top:p,hits:hits.slice(0,18)});
  }
- let prior=null;
- for(let j=0;j<rows.length;j++){
-  const r=rows[j],c=r.hits;
-  if(!c.length){r.contact=null;prior=null;continue}
-  // A continuous sequence favors the same physical surface. No jump to
-  // a different depth unless that change is small relative to spacing.
-  const scored=c.map(h=>{const cost=h.score+(prior?Math.max(0,h.anchor.distanceTo(prior.anchor)-.035)*1.9+(h.record!==prior.record&&h.anchor.distanceTo(prior.anchor)>.04?.012:0):0);return {h,cost}});
-  scored.sort((a,b)=>a.cost-b.cost);r.contact=scored[0].h;prior=r.contact;
+ // Solve all local anchor candidates jointly along each contiguous run.
+ // This avoids switching from a fender to unrelated interior on a
+ // momentarily closer ray. Abrupt disconnected spans are still split.
+ let j=0;
+ while(j<rows.length){
+  if(!rows[j].hits.length){rows[j].contact=null;j++;continue}
+  const first=j;while(j<rows.length&&rows[j].hits.length)j++;
+  const stop=j-1;let costs=rows[first].hits.map(h=>h.score),links=[];
+  for(let k=first+1;k<=stop;k++){
+   const prev=rows[k-1],next=rows[k],back=[];
+   const nc=next.hits.map(o=>{
+    let best=Infinity,idx=0;
+    for(let i=0;i<prev.hits.length;i++){
+     const p=prev.hits[i],length=o.anchor.distanceTo(p.anchor);
+     const mid=p.anchor.clone().lerp(o.anchor,.5),gap=Math.min(car.body.bvh.closestPointToPoint(mid)?.distance??1,jointSurface?.bvh.closestPointToPoint(mid)?.distance??1);
+     const penalty=Math.max(0,length-.036)*2.2+Math.max(0,gap-.00175)*5+(p.record!==o.record&&length>.035?.009:0);
+     const cost=costs[i]+o.score+penalty;if(cost<best){best=cost;idx=i}
+    }
+    back.push(idx);return best;
+   });
+   links.push(back);costs=nc;
+  }
+  let k=costs.indexOf(Math.min(...costs));
+  for(let i=stop;i>=first;i--){rows[i].contact=rows[i].hits[k];k=i>first?links[i-first-1][k]:0}
  }
  function segments(a,b){
   const local=rows.filter(r=>r.u>=a-1e-8&&r.u<=b+1e-8),runs=[];let run=[];
@@ -8287,15 +8736,17 @@ function v37FasciaMountPlan(car,surface,dir,full,zone){
   return runs.map(nodes=>{
    const start=nodes[0].u,end=nodes.at(-1).u;
    const anchor=u=>{
-    const k=kA((u-start)/(end-start),0,1)*(nodes.length-1),j=Math.min(nodes.length-2,Math.floor(k)),p=nodes[j].contact.anchor.clone().lerp(nodes[j+1].contact.anchor,k-j);
-    const hit=v34ExteriorRay(car,axis,p.x,p.y,{strict:true,minNormal:.065,searchBehind:.010});
-    if(hit&&Math.abs(hit.point.z-p.z)<.012){p.z=hit.point.z-dir*.00065;}
+    const k=kA((u-start)/(end-start),0,1)*(nodes.length-1),j=Math.min(nodes.length-2,Math.floor(k)),a=nodes[j].contact,b=nodes[j+1].contact,p=a.anchor.clone().lerp(b.anchor,k-j);
+    if(a.index===b.index&&a.axis===b.axis){
+     const hit=lookup(a.index,a.axis,p.x,p.y,p.z),coord=axesCoord(a.axis);
+     if(hit&&hit.point.distanceTo(p)<.012)p[coord]=hit.point[coord]-sign(a.axis)*.00065;
+    }
     return p;
    };
    return {start,end,nodes,anchor};
   });
  }
- return {rows,count,segments,reach,full,zone};
+ return {rows,count,segments,reach,full,zone,dispose:()=>bo(jointSurface)};
 }
 function v37MountIssue(car,des,span,a,b){
  const {rows,segments,reach,full,zone}=des.mountPlan,valid=segments(a,b),issues=[];
@@ -8321,7 +8772,7 @@ function v37MountIssue(car,des,span,a,b){
 function v37AuditMounts(car,parts){
  const items=parts.filter(p=>p.group.userData.v37MountContacts?.length);
  if(!items.length)return;
- const retained=v34RetainedRecords(car),surface=v34SurfaceIndex(retained);
+ const retained=v34RetainedRecords(car),fenders=parts.filter(p=>/^(Front|Rear)_Fender_[LR]_(Full_Panel|Leading_Return|Shoulder|Trailing_Return)$/.test(p.id)).map(p=>{const o=p.group.children[0];return {o,geom:o.geometry,m:o.matrix,generatedSurface:true,name:o.name}}),surface=v34SurfaceIndex(retained.concat(fenders));
  if(!surface)return;
  try{
   for(const item of items){
@@ -8333,7 +8784,7 @@ function v37AuditMounts(car,parts){
  }finally{bo(surface)}
 }
 
-function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
+function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[]){
  const front=dir===1,family=front?"frontBumper":"rearBumper",E=car.bodyW*.5,axle=front?mark.fZ:mark.rZ,radius=front?mark.fArch:mark.rArch;
  const outer=front?car.max.z:-car.min.z,axis=front?"F":"B";
  const low=front?mark.fB:mark.rB,full=p.construction==="Molded fascia";
@@ -8506,7 +8957,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null){
  // The upper return closes the deliberate seam gap to the actual stock
  // bumper. Only the hidden mounting rail uses localized samples; the outer
  // class-A fascia remains the continuous authored loft.
- const mountPlan=v37FasciaMountPlan(car,surface,dir,full,zone);
+ const mountPlan=v37FasciaMountPlan(car,surface,dir,full,zone,generated);
  car.v32FitIssues??={};car.v32FitIssues[family]={id:family,points:[],samples:0,reported:false};
  const normal=(u,v,warped=true)=>{
   // The actual surface normal is evaluated at the warped point in the
@@ -9099,9 +9550,9 @@ function v32CleanEditor(editor,p){
    for(const [key,[lo,hi]] of Object.entries(limits))if(Array.isArray(src[key]))d[key]=d[key].map((n,j)=>Number.isFinite(src[key][j])?kA(src[key][j],lo,hi):0);
   }
   if(src&&Array.isArray(src.mountRange)&&src.mountRange.length===2&&src.mountRange.every(Number.isFinite)){const a=kA(src.mountRange[0],0,.96),b=kA(src.mountRange[1],a+.02,1);d.mountRange=[a,b]}
-  if(Array.isArray(src?.mountCurve)&&src.mountCurve.length===4&&src.mountCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.mountCurve=src.mountCurve.map(p=>[kA(p[0],0,10),kA(p[1],-2,10),kA(p[2],-20,20)]);
+  if(Array.isArray(src?.mountCurve)&&src.mountCurve.length===4&&src.mountCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.mountCurve=src.mountCurve.map(p=>[kA(p[0],0,5),kA(p[1],-.5,5),kA(p[2],-8,8)]);
   if(Array.isArray(src?.mountRoll)&&src.mountRoll.length===4&&src.mountRoll.every(Number.isFinite))d.mountRoll=src.mountRoll.map(n=>kA(n,-30,105));
-  if(Array.isArray(src?.edgeCurve)&&src.edgeCurve.length===4&&src.edgeCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.edgeCurve=src.edgeCurve.map(p=>[kA(p[0],0,10),kA(p[1],-2,10),kA(p[2],-20,20)]);
+  if(Array.isArray(src?.edgeCurve)&&src.edgeCurve.length===4&&src.edgeCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.edgeCurve=src.edgeCurve.map(p=>[kA(p[0],0,5),kA(p[1],-.5,5),kA(p[2],-8,8)]);
   if(typeof src?.outerSupport==="boolean")d.outerSupport=src.outerSupport;
   d.section[0]=0; // attachment-side cross-section stays welded to the flange
   e[side].push(d);
@@ -9137,9 +9588,64 @@ function v32FinalHandles(parts,car){
  }
 }
 
+// Vehicle-local front-aero workspace, shared by every editing path and
+// the precision worker. The centerline remains fully reachable; valid
+// mounting paths can span the lower lip, bumper and whole front fender.
+// Tangent handles need not touch the host, but cannot leave this region.
+function v38CanardBounds(car,mark,parts=[],role="mount"){
+ if(!car)return {x:2,y0:-.1,y1:2,z0:-3,z1:4,maxSpan:.9};
+ const W=Math.max(.25,car.bodyW||car.W||1.8),H=Math.max(.25,car.H||1.4),L=Math.max(.5,car.L||4.5),half=W*.5;
+ const wheel=Number.isFinite(mark?.fZ)?mark.fZ:car.max.z-L*.22,rad=Math.max(.08,mark?.fArch||mark?.fr||H*.23);
+ let outer=half,lo=wheel-rad*1.65-.10,hi=car.max.z,low=Math.min(.02,car.min.y),high=Math.min(H,Math.max(.50,(mark?.fy||rad)+rad*1.4+.12));
+ for(const part of parts){
+  if(!["frontBumper","frontFlare","splitter"].includes(part.family)||!part.box)continue;
+  const a=part.box.min,b=part.box.max;
+  if(!Number.isFinite(a.x+a.y+a.z+b.x+b.y+b.z)||a.z>wheel+L*.7||b.z<wheel-rad*2.4)continue;
+  outer=Math.max(outer,Math.abs(a.x),Math.abs(b.x));lo=Math.min(lo,a.z-.04);hi=Math.max(hi,b.z);low=Math.min(low,a.y-.025);high=Math.max(high,b.y+.08);
+ }
+ // Reject accessory/bounding outliers while leaving measured widebody
+ // and lip geometry in the editable domain.
+ const x=Math.min(Math.max(car.W*.5+.40,half+.45),outer+.12);
+ const z0=Math.max(car.min.z,Math.max(wheel-rad*2.6-.22,lo-.06));
+ const z1=Math.min(car.max.z+Math.max(.45,L*.12),hi+.16);
+ const y0=Math.max(-.18,low-.045),y1=Math.min(H+.12,high+.10);
+ const reach=kA(Math.max(.55,W*.38),.55,1.05),free=role==="edge";
+ return {x:x+(free?reach*.72:0),y0:y0-(free?.02:0),y1:y1+(free?reach*.55:0),z0:z0-(free?reach*.55:0),z1:z1+(free?reach*.55:0),maxSpan:reach};
+}
+function v38ClampCanardPoint(value,bounds,root=null,axes=[0,1,2]){
+ const limits=[[0,bounds.x],[bounds.y0,bounds.y1],[bounds.z0,bounds.z1]];
+ const p=value.map((v,i)=>kA(Number.isFinite(v)?v:root?.[i]??(limits[i][0]+limits[i][1])*.5,...limits[i]));
+ if(root){
+  const free=axes.filter(i=>i>=0&&i<3),fixed=[0,1,2].filter(i=>!free.includes(i));
+  const d=p.map((v,i)=>v-root[i]),fixedSq=fixed.reduce((a,i)=>a+d[i]**2,0),span=Math.sqrt(Math.max(0,bounds.maxSpan**2-fixedSq)),len=Math.hypot(...free.map(i=>d[i]));
+  if(len>span&&len>1e-8)for(const i of free)p[i]=root[i]+d[i]*span/len;
+  // Invalid persisted fixed coordinates require a full bounded migration.
+  const total=Math.hypot(...p.map((v,i)=>v-root[i]));
+  if(total>bounds.maxSpan+1e-6)for(let i=0;i<3;i++)p[i]=root[i]+(p[i]-root[i])*bounds.maxSpan/total;
+ }
+ return p.map((v,i)=>kA(v,...limits[i]));
+}
+function v38CanardCurves(blade,car,mark,parts){
+ if(!blade?.mountCurve&&!blade?.edgeCurve)return blade;
+ const b={...blade},mount=v38CanardBounds(car,mark,parts,"mount"),edge=v38CanardBounds(car,mark,parts,"edge");
+ if(b.mountCurve)b.mountCurve=b.mountCurve.map(p=>v38ClampCanardPoint(p,mount));
+ if(b.edgeCurve)b.edgeCurve=b.edgeCurve.map((p,i)=>v38ClampCanardPoint(p,edge,b.mountCurve?.[i]));
+ return b;
+}
+function v38BezierSubcurve(points,first,last){
+ const split=(p,t)=>{const a=p[0].clone().lerp(p[1],t),b=p[1].clone().lerp(p[2],t),c=p[2].clone().lerp(p[3],t),d=a.clone().lerp(b,t),e=b.clone().lerp(c,t),f=d.clone().lerp(e,t);return [[p[0].clone(),a,d,f.clone()],[f,e,c,p[3].clone()]]};
+ const hi=kA(last,0,1),lo=kA(first,0,hi);if(hi<1e-8)return points.map(p=>p.clone());
+ return split(split(points,hi)[0],lo/hi)[1];
+}
+function v38LimitVector(p,bounds,side,root=null){
+ const r=root?[side*root.x,root.y,root.z]:null;
+ const a=v38ClampCanardPoint([side*p.x,p.y,p.z],bounds,r);
+ return hA(side*a[0],a[1],a[2]);
+}
+
 function v33Bezier(points,u){const v=1-u;return points[0].clone().multiplyScalar(v*v*v).addScaledVector(points[1],3*v*v*u).addScaledVector(points[2],3*v*u*u).addScaledVector(points[3],u*u*u)}
 function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
- const originalP=p,custom=v32Blade(p,side,slot);
+ const originalP=p,custom=v38CanardCurves(v32Blade(p,side,slot),car,mark,parts);
  if(custom&&!custom.enabled)return railOnly?[]:null;
  if(custom){const list=originalP.editor[originalP.editor.mirror?"L":side<0?"L":"R"];const count=Math.max(1,...list.map((b,i)=>b.enabled?i+1:0));p={...p,reach:custom.reach,length:custom.length,rootFlange:custom.flange,attack:custom.attack,sweep:custom.sweep,cup:custom.cup,tipFence:custom.fence,count};}
  const d=r.design,wheel=mark.fZ,rad=mark.fr,key=side<0?"L":"R";
@@ -9208,7 +9714,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
   // The author sets a true cubic Bézier path. Snap to closest actual
   // bumper/fender/lip triangles with a finite tolerance. A lip station
   // uses its horizontal top rather than a fictional vertical flange.
-  const count=Math.max(56,Math.ceil(points[0].distanceTo(points[1])*100+points[1].distanceTo(points[2])*100+points[2].distanceTo(points[3])*100));
+  const count=kA(Math.ceil((points[0].distanceTo(points[1])+points[1].distanceTo(points[2])+points[2].distanceTo(points[3]))*100),56,480);
   let run=[],runs=[];
   const flush=()=>{if(run.length>=2&&run[0].q.distanceTo(run.at(-1).q)>.009)runs.push(run);run=[];};
   for(let i=0;i<=count;i++){
@@ -9501,19 +10007,32 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  const manualPts=chosen.manual?custom.mountCurve.map(p=>hA(side*p[0],p[1],p[2])):null;
  const firstCurveU=chosen.manual?rail[0].u:0,lastCurveU=chosen.manual?rail.at(-1).u:1;
  const normalizeCurveU=u=>kA((u-firstCurveU)/Math.max(.001,lastCurveU-firstCurveU),0,1);
+ const mountBounds=v38CanardBounds(car,mark,parts,"mount"),edgeBounds=v38CanardBounds(car,mark,parts,"edge");
  const fairPts=manualPts?(()=>{
-  const p0=rail[0].q.clone(),p3=rail.at(-1).q.clone();let aa=0,ab=0,bb=0,ap=hA(0,0,0),bp=hA(0,0,0);
+  const p0=rail[0].q.clone(),p3=rail.at(-1).q.clone(),prior=v38BezierSubcurve(manualPts,firstCurveU,lastCurveU);
+  const delta0=p0.clone().sub(prior[0]),delta3=p3.clone().sub(prior[3]);
+  prior[1].addScaledVector(delta0,2/3).addScaledVector(delta3,1/3);
+  prior[2].addScaledVector(delta0,1/3).addScaledVector(delta3,2/3);
+  let aa=0,ab=0,bb=0,ap=hA(0,0,0),bp=hA(0,0,0);
   for(const r of rail){const u=normalizeCurveU(r.u),v=1-u,a=3*v*v*u,b=3*v*u*u,w=r.kind==="span"?.12:1;
    const target=r.q.clone().addScaledVector(p0,-v*v*v).addScaledVector(p3,-u*u*u);
    aa+=w*a*a;ab+=w*a*b;bb+=w*b*b;ap.addScaledVector(target,w*a);bp.addScaledVector(target,w*b)
   }
-  const det=aa*bb-ab*ab;if(Math.abs(det)<1e-9)return manualPts;
-  return [p0,ap.clone().multiplyScalar(bb).addScaledVector(bp,-ab).multiplyScalar(1/det),bp.clone().multiplyScalar(aa).addScaledVector(ap,-ab).multiplyScalar(1/det),p3]
+  const lambda=Math.max(.001,(aa+bb)*.08);aa+=lambda;bb+=lambda;ap.addScaledVector(prior[1],lambda);bp.addScaledVector(prior[2],lambda);
+  const det=aa*bb-ab*ab;
+  const c1=Math.abs(det)<1e-9?prior[1]:ap.clone().multiplyScalar(bb).addScaledVector(bp,-ab).multiplyScalar(1/det),
+    c2=Math.abs(det)<1e-9?prior[2]:bp.clone().multiplyScalar(aa).addScaledVector(ap,-ab).multiplyScalar(1/det);
+  const arc=rail.reduce((n,r,i)=>n+(i?r.q.distanceTo(rail[i-1].q):0),0),maxTangent=Math.max(.035,Math.min(mountBounds.maxSpan,Math.max(p0.distanceTo(p3)*1.2,arc*.8)));
+  const tangent=(p,end)=>{const v=p.clone().sub(end);if(v.length()>maxTangent)v.setLength(maxTangent);return v38LimitVector(end.clone().add(v),mountBounds,side)};
+  return [p0,tangent(c1,p0),tangent(c2,p3),p3];
  })():null;
  const scalarBezier=(values,u)=>{const v=1-u;return values[0]*v*v*v+3*values[1]*v*v*u+3*values[2]*v*u*u+values[3]*u*u*u};
  const rollAt=u=>Oo(scalarBezier(custom.mountRoll,u));
  const planNormal=u=>{let d=v33Bezier(fairPts,Math.min(1,u+.01)).sub(v33Bezier(fairPts,Math.max(0,u-.01))),n=hA(-side*d.z,0,side*d.x).normalize();if(n.x*side<0)n.negate();if(n.lengthSq()<.1)n.set(side,0,0);return n};
- const tipCurve=manualPts?(custom.edgeCurve?custom.edgeCurve.map(p=>hA(side*p[0],p[1],p[2])):fairPts.map((p,i)=>{const u=i/3,n=planNormal(u),roll=Oo(custom.mountRoll[i]),span=width*[.06,1,1,.08][i];return p.clone().addScaledVector(n,.008+span*Math.cos(roll)).add(hA(0,span*Math.sin(roll),0))})):null;
+ const tipCurve=manualPts?(()=>{
+  const pts=custom.edgeCurve?v38BezierSubcurve(custom.edgeCurve.map(p=>hA(side*p[0],p[1],p[2])),firstCurveU,lastCurveU):fairPts.map((p,i)=>{const u=i/3,n=planNormal(u),roll=Oo(custom.mountRoll[i]),span=width*[.06,1,1,.08][i];return p.clone().addScaledVector(n,.008+span*Math.cos(roll)).add(hA(0,span*Math.sin(roll),0))});
+  return pts.map((p,i)=>v38LimitVector(p,edgeBounds,side,fairPts[i]));
+ })():null;
  const linear=custom&&!chosen.manual?Array.from({length:7},(_,i)=>{
   const u=i/6,root=at(u).q,front=fittedSection(u,1,false),back=fittedSection(u,1,true);
   front.y=Math.max(front.y,back.y+thickness);back.copy(front).y-=thickness;
@@ -9529,6 +10048,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
    const ext=v32StationValue(custom.width,u)*.001;
    end.addScaledVector(n,Math.cos(roll)*ext).y+=Math.sin(roll)*ext+v32StationValue(custom.rise,u)*.001;
    end.z-=v32StationValue(custom.rearward,u)*.001+($A(custom.sweep)-.055)*.23*w;
+   end.copy(v38LimitVector(end,edgeBounds,side,base));
    const a=base.clone().lerp(end,t),tangent=v33Bezier(fairPts,Math.min(1,w+.01)).sub(v33Bezier(fairPts,Math.max(0,w-.01))),span=end.clone().sub(base);
    const thickNormal=tangent.clone().cross(span).normalize();if(thickNormal.y<0)thickNormal.negate();if(thickNormal.lengthSq()<.1)thickNormal.set(0,1,0);
    // Explicit attack and cross-section controls only; no per-vertex host relief.
@@ -10377,11 +10897,11 @@ for(let j=0;j<slots.length;j++){
 }}let v={};for(let[U,l]of wI){let T=Q.skirts,h=c["F"+l],G=c["R"+l],z=G?G.at.z:A.rZ+A.rArch+.02,F=h?h.at.z:A.fZ-A.fArch-.02;const zoneKey="skirts"+l,zone=v13ActiveZone(P,A,Q,zoneKey,g);if(Q.zoneOutlines?.[zoneKey]&&!zone)continue;if(zone){[z,F]=v13Bounds(zone);z+=.001;F-=.001}if(F-z<.035)continue;let K=[],Y=[],H=[];for(let u=0;u<=64;u++){let S=bA(z,F,u/64),V=null;if(zone){let span=v13Band(zone,S),y=span[0],d=e(U,(span[0]+span[1])*.5,S);if(d!==null)V={y,d}}else for(let cA=Math.max(.04,D*.065);cA<Math.min(D*.43,A.skirtY+.2);cA+=.012){let vA=t(U,cA,S);if(vA!==null&&t(U,cA+.028,S)!==null){V={y:cA,d:vA};break}}K.push(V?.y??null),Y.push(V?.d??null),H.push(!!V)}K=OC(K,A.skirtY,9,.4,5),Y=OC(Y,E*.9,11,.76,3);let N=OC(K.map((u,S)=>{let Z=bA(z,F,S/64);return e(U,zone?v13Band(zone,Z)[1]:u+$A(T.height),Z)}),E*.9,11,.7,3),O=n(H);if(v[l]={start:z,end:F,ys:K,xs:Y,upper:N,support:O},!Q.enabled.skirts)continue;v8RockerBuild(o,P,A,Q,U,l,h,G,z,F,K,Y,N,O,i,zone,C);
 }let j={};for(let U of[1,-1]){
  const front=U===1,l=front?"frontBumper":"rearBumper",h=front?"Front":"Rear",T={...v7BumperDefaults,...Q[l]},fit={gap:Math.max(.002,$A(Q.gap)),thickness:Math.max(.0025,M)};
- const zone=v13ActiveZone(P,A,Q,l,g);if(Q.zoneOutlines?.[l]&&!zone)continue;const des=v7BumperDesign(P,A,U,T,c,fit,zone),W=des.support;
+ const zone=v13ActiveZone(P,A,Q,l,g);if(Q.zoneOutlines?.[l]&&!zone)continue;const des=v7BumperDesign(P,A,U,T,c,fit,zone,C),W=des.support;
  const audit=P.v32FitIssues[l];
  // If a heavily stripped car has few supports, measured fender rails still
  // define the ends; report confidence rather than inventing an OEM surface.
- if(W.direct<W.total*.22&&!c[(front?"F":"R")+"R"]){g.push({id:l,coverage:Math.round(100*W.direct/W.total),reason:"Insufficient bumper and fender landmark support"});continue}
+ if(W.direct<W.total*.22&&!c[(front?"F":"R")+"R"]){g.push({id:l,coverage:Math.round(100*W.direct/W.total),reason:"Insufficient bumper and fender landmark support"});des.mountPlan.dispose();continue}
  let spans=T.center&&T.corners?[[0,1,"Fascia"]]:T.center?[[.24,.76,"Center"]]:T.corners?[[0,.24,"Corner_L"],[.76,1,"Corner_R"]]:[];
  if(Q.enabled[l])for(const [a,b,label] of spans){
   const id=h+"_Bumper_"+label;
@@ -10464,6 +10984,7 @@ for(let j=0;j<slots.length;j++){
   }
   if(made&&!front&&des.full&&(!Q.enabled.diffuser||T.profile==="Original"))o(id+"_Lower_Return","Continuous rolled rear fascia edge",l,(u,v)=>{let p=des.surface(bA(a,b,u),0);return p.addScaledVector(des.normal(bA(a,b,u),.015),-.028*v).add(hA(0,.004*v,0))},hA(0,0,U),W,{nu:i*2,nv:8,thickness:Math.max(.002,M),minCoverage:20});
  }
+ des.mountPlan.dispose();
  audit.reported=!!Q.enabled[l]&&audit.points.length>0;
  if(audit.reported)g.push({id:l,name:h+" fascia · mounting layout",coverage:Math.round(100*(audit.samples-audit.points.length)/Math.max(1,audit.samples)),reason:audit.points.length+" unsupported mounting spans; inspect red points.",issuePoints:audit.points});
  if(Q.enabled[l]&&des.full&&T.center&&T.corners&&(front?Q.enabled.splitter:Q.enabled.diffuser))v7LowTrim(P,des,U,front?A.fArch:A.rArch);
@@ -10674,7 +11195,7 @@ function v26WorkerMain(){
   car.bodyRecords=d.body.map(i=>car.records[i]);car.full=tl(car.records);car.body=v34SurfaceIndex(car.bodyRecords);if(!car.body)throw Error("Worker exterior index unavailable");
  }
  function partPack(p){return {id:p.id,name:p.name,family:p.family,box:v26BoxPack(p.box),coverage:p.coverage,stats:p.stats,triangles:p.triangles,visible:p.visible,userData:p.group.userData,meshes:p.group.children.map(o=>({name:o.name,geo:v26GeoPack(o.geometry),mat:v26MatPack(o.material),userData:o.userData,position:o.position.toArray(),quaternion:o.quaternion.toArray(),scale:o.scale.toArray()}))}}
- const fields=['stockRails','v6Cuts','v13AutoZones','v13AutoRays','v32FitIssues','v13Seat','lampStatus','noseStep','ducktailFit','combinedWingFit','canardFit','hoodDumpActive','hoodDumpFit','hoodRearReport','rearTipsReplacement','generationSkipped','seats','shellFit','v6Trimmed'];
+ const fields=['stockRails','v6Cuts','v13AutoZones','v13AutoRays','v32FitIssues','v13Seat','lampStatus','noseStep','ducktailFit','combinedWingFit','canardFit','hoodDumpActive','hoodDumpFit','hoodRearReport','rearTipsReplacement','generationSkipped','seats','shellFit','v6Trimmed','v37AdaptiveReport'];
  function publish(job,phase){
   const result={id:job.id,phase,families:phase==='preview'?job.previewFamilies:null,parts:(phase==='preview'&&job.previewFamilies?aQ.filter(p=>job.previewFamilies.includes(p.family)):aQ).map(partPack),state:Object.fromEntries(fields.map(k=>[k,car[k]??null]))};
   postMessage(result,v26Transfers(result));
@@ -10693,8 +11214,8 @@ function v26WorkerMain(){
     // intersections and edge normals. Final export always waits for those.
     publish(job,'preview');
     car.v6Trimmed=v6ApplyCuts(car,recipe.trimPreview);
-    seatFenders(car,aQ,recipe);await pause();if(current)continue;
-    car.shellFit=fitShells(aQ,solidCache);v37AuditMounts(car,aQ);v37CheckFragments(car);await pause();if(current)continue;
+    seatFenders(car,aQ,recipe,job.landmarks);await pause();if(current)continue;
+    car.shellFit=fitShells(aQ,solidCache);v37FinalSeatAudit(car,aQ);v37AuditMounts(car,aQ);v37CheckFragments(car);await pause();if(current)continue;
     finishKitSurfaces(aQ,normalCache);v32FinalHandles(aQ,car);await pause();if(current)continue;
     publish(job,'complete');postMessage({id:job.id,phase:'timing',elapsed:performance.now()-started});
    }catch(error){postMessage({id:job.id,phase:'error',error:error.stack||String(error)})}
@@ -10835,7 +11356,7 @@ function v26Build(){
  DA('status').textContent='Updating geometry…';DA('status').className='';pP=true;
 }
 
-function iP(){v32InvalidateFitMarks();v26Stop();clearTimeout(v6EditTimer);v6EditTimer=0;if(!(!CA||!ZQ))try{v6RestoreCuts(CA);aeroPaint();aeroShadow();let P=al(CA,ZQ,IQ,Xo);nz(),aQ=P;for(let A of aQ)nE.add(A.group);aQ.some(A=>A.id===eP)||(eP=aQ.find(A=>A.family===OP)?.id||aQ[0]?.id||""),QC(),wfRefresh(),CA.v6Trimmed=v6ApplyCuts(CA,IQ.trimPreview),seatFenders(CA,aQ,IQ),CA.shellFit=fitShells(aQ),v37AuditMounts(CA,aQ),v37CheckFragments(CA),finishKitSurfaces(aQ),v32FinalHandles(aQ,CA),v26ExactRecipe=YD(IQ),v32FitValid=true,v26Warm(),az(),(oP==="parts"||oP==="export")&&uC(),AC==="map"&&FD()}catch(P){console.error(P),qQ("Geometry update failed: "+P.message),DA("status").textContent="\u25B3 Geometry update failed",DA("status").className="warn"}}let v6EditTimer=0;
+function iP(){v32InvalidateFitMarks();v26Stop();clearTimeout(v6EditTimer);v6EditTimer=0;if(!(!CA||!ZQ))try{v6RestoreCuts(CA);aeroPaint();aeroShadow();let P=al(CA,ZQ,IQ,Xo);nz(),aQ=P;for(let A of aQ)nE.add(A.group);aQ.some(A=>A.id===eP)||(eP=aQ.find(A=>A.family===OP)?.id||aQ[0]?.id||""),QC(),wfRefresh(),CA.v6Trimmed=v6ApplyCuts(CA,IQ.trimPreview),seatFenders(CA,aQ,IQ,ZQ),CA.shellFit=fitShells(aQ),v37FinalSeatAudit(CA,aQ),v37AuditMounts(CA,aQ),v37CheckFragments(CA),finishKitSurfaces(aQ),v32FinalHandles(aQ,CA),v26ExactRecipe=YD(IQ),v32FitValid=true,v26Warm(),az(),(oP==="parts"||oP==="export")&&uC(),AC==="map"&&FD()}catch(P){console.error(P),qQ("Geometry update failed: "+P.message),DA("status").textContent="\u25B3 Geometry update failed",DA("status").className="warn"}}let v6EditTimer=0;
 async function v11Flip(){if(Ug||!CA||!sP)return;if(!v13ClearForCalibration())return;ag.flip=!ag.flip;const ok=await V8(true);if(ok){UB();qQ("Front/rear flipped 180° • axles and kit regenerated");}else ag.flip=!ag.flip;return !!ok}
 function Jl(){v32InvalidateFitMarks();clearTimeout(v6EditTimer);v6EditTimer=setTimeout(()=>{v6EditTimer=0;v26Build()},160)}function QC(){v31ClearIssue(false);WF.group.visible=!!IQ.wheels?.enabled&&(tP||EI);Tg.visible=tP,Zs.visible=tP||EI,nE.visible=EI,jE.visible=O8;for(let A of aQ){let Q=A.box.getCenter(hA()),B=hA(Q.x,Math.max(.08,Q.y-(CA?.H||1)*.32),Q.z*.43);B.normalize(),A.group.position.copy(B.multiplyScalar(p8*.006)),A.group.visible=IQ.hidden[A.id]!==!0&&(!Rs||A.id===eP),A.group.traverse(C=>{C.isMesh&&(C.material.wireframe=Os)})}let P=aQ.find(A=>A.id===eP);oE.visible=!!P&&EI&&P.group.visible&&oP==="finish",P&&oE.visible&&(oE.box.copy(P.box).translate(P.group.position).expandByScalar(.007),oE.updateMatrixWorld(!0)),DA("sourceToggle").classList.toggle("active",tP),DA("kitToggle").classList.toggle("active",EI),DA("isol").classList.toggle("active",!tP),pP=!0}function bl(P){ms=P,sP?.traverse(A=>{A.isMesh&&(ms?(eE.has(A)||eE.set(A,A.material),A.material=zl):eE.has(A)&&(A.material=eE.get(A)))}),DA("clay").classList.toggle("active",ms),pP=!0}function aeroFitReadout(){if(!CA)return;v32CanardReadout();let dump=DA("hoodDumpInfo");if(dump)dump.textContent=CA.hoodDumpActive?(CA.hoodDumpFit?.length||0)+" fitted hood exits · "+(CA.hoodRearReport?.identifiedFaces||0)+" identified rear exhaust triangles removed.":"No fitted hood exit at this setting.";let el=DA("duckFitInfo"),d=CA.ducktailFit;if(el)el.textContent=d?"Fitted span "+Math.round((d.span[1]-d.span[0])*1000)+" / "+Math.round((d.right-d.left)*1000)+" mm · rise "+Math.round(d.actualRise*1000)+" mm · "+(d.rods?.length||0)+" support rods"+(CA.combinedWingFit?.riseMm?" · wing raised "+CA.combinedWingFit.riseMm+" mm for clearance":""):(IQ.spoiler.type==="Ducktail"||IQ.spoiler.mount==="Chassis"&&IQ.spoiler.duckbill)?"No fitted lid: check generation and Scan.":"";el=DA("canardFitInfo");let b=CA.canardFit||[];if(el){const wraps=b.filter(q=>q.wrap);el.textContent=b.length?b.length+" fitted blades"+(wraps.length?" · "+wraps.length+" wrap onto front fenders · "+Math.round(Math.min(...wraps.map(q=>q.mountLengths.fender))*1000)+" mm minimum fender mount":"")+" · max reach "+Math.round(Math.max(...b.map(q=>q.width))*1000)+" mm":"No fitted blades at this setting."}}function az(){if(!CA)return;aeroFitReadout();if(DA("lampCheck"))DA("lampCheck").textContent=["L","R"].map(side=>side+" "+(CA.lampStatus[side]||"—")).join("  /  ");document.querySelector(".stageTitle h1").textContent=IQ.preset;let P=aQ.length,A=aQ.reduce((I,D)=>I+D.triangles,0),Q=aQ.length?aQ.reduce((I,D)=>I+D.coverage,0)/P:0,B=aQ.filter(I=>I.coverage<65).length,C=CA.generationSkipped?.length||0;C+=CA.shellFit?.unchecked.length||0;DA("polyCount").textContent=kitAssemblies(aQ).size+" ASSEMBLIES  \u2022  "+Math.round(A).toLocaleString()+" TRI",DA("status").textContent=C?"\u25B3 "+C+" fit warnings · inspect Parts":B?"\u25B3 "+B+" parts need fit review":"\u25CF "+Math.round(Q)+"% sampled perimeter support (not collision proof)",DA("status").className=B||C?"warn":"good",DA("projectName").textContent=uP,DA("stageSub").textContent=CA.L.toFixed(2)+" m \xD7 "+CA.W.toFixed(2)+" m  /  "+kitAssemblies(aQ).size+" ASSEMBLIES",DA("legend").innerHTML=(CA.seats?.length?"<b>FENDER SEAM</b>  "+Math.max(...CA.seats.map(a=>a.maxMm)).toFixed(1)+" mm max<br>":"")+(CA.noseStep?"<b>NOSE STEP</b> "+Math.round(1000*CA.noseStep)+" mm · verify lamps<br>":"")+yB(ZQ.mode).toUpperCase()+(CA.v6Cuts?.length?"<br><b>TRACK CUTS:</b> "+(IQ.trimPreview?(CA.v6Trimmed?CA.v6Trimmed+" source triangles clipped":"no supported skin intersections"):"preview off"):"");let g=ZQ.fZ-ZQ.rZ;DA("measure").innerHTML="<b>WHEELBASE</b> "+Math.round(g*1e3)+" mm<br><b>FRONT +</b>"+IQ.frontFlare.widen+" mm \u2022 <b>REAR +</b>"+IQ.rearFlare.widen+" mm"}function q8(){if(!CA)return;let P=hA(0,CA.H*.49,0),A=Math.max(CA.L,CA.W,CA.H),Q=AC==="front",B=AC==="rear",C=AC==="side",g=AC==="top",D=AC==="tail"?hA(-1.04,.19,-1.21):Q?hA(0,0,1):B?hA(0,0,-1):C?hA(1,0,0):g?hA(0,1,.001):AC==="under"?hA(.7,-.7,1):hA(.99,.225,1.19);D.normalize();if(AC==="3d"||AC==="tail")P.z=AC==="tail"?-.29:.28;let w=A*.59;(Q||B)&&(w=Math.max(CA.W,CA.H)*.64),g&&(w=A*.62);let E=MI.aspect,M=w/Math.tan(MI.fov*Math.PI/360)*Math.max(1,1/Math.max(.45,E));if((AC==="3d"||AC==="tail")&&(M*=Math.max(.68,1.025/Math.max(1,E))),uB.isOrthographicCamera){let s=Q||B?CA.W:CA.L,i=g?CA.W:CA.H,t=Math.max(i*.8,s*.64/Math.max(.3,E));uB.left=-t*E,uB.right=t*E,uB.top=t,uB.bottom=-t,uB.zoom=1,uB.updateProjectionMatrix(),M=10}uB.position.copy(P.clone().addScaledVector(D,M)),pC.target.copy(P),uB.up.set(0,1,0),pC.update(),pP=!0}function $o(P){v31ClearIssue();AC=P,uB=P==="3d"||P==="tail"||P==="map"||P==="under"?MI:ez,pC.object=uB,pC.enableRotate=P==="3d"||P==="tail"||P==="under",DA("viewButtons").querySelectorAll("button").forEach(A=>A.classList.toggle("active",A.dataset.view===P)),DA("blueprint").classList.toggle("open",P==="map"),DA("stageTitle").style.display=P==="map"?"none":"",DA("legend").style.display=P==="map"?"none":"",P==="map"?FD():q8()}var u8=null;BC.domElement.addEventListener("pointerdown",P=>{u8=[P.clientX,P.clientY]});BC.domElement.addEventListener("pointerup",P=>{if(!u8||Math.hypot(P.clientX-u8[0],P.clientY-u8[1])>5||!EI)return;let A=BC.domElement.getBoundingClientRect(),Q=new Kw;Q.setFromCamera(new AA((P.clientX-A.left)/A.width*2-1,-(P.clientY-A.top)/A.height*2+1),uB);let B=Q.intersectObjects(nE.children.filter(C=>C.visible),!0)[0];if(B){let C=B.object;for(;C&&!C.userData.partId;)C=C.parent;C?.userData.partId&&Hl(C.userData.partId)}});var gB=(P,A,Q,B,C=1,g="",I="")=>{let D=us(P);return`<div class="control" title="${yB(I||A)}"><div class="lab"><label>${yB(A)}</label><div class="value"><input data-path="${P}" type="number" min="${Q}" max="${B}" step="${C}" value="${Number(D.toFixed?.(3)??D)}"><span class="unit">${g}</span></div></div><input type="range" data-path="${P}" min="${Q}" max="${B}" step="${C}" value="${D}"></div>`},R8=(P,A,Q)=>`<div class="control"><label>${yB(A)}</label><select data-path="${P}">${Q.map(B=>{let C=Array.isArray(B)?B:[B,B];return`<option value="${yB(C[0])}" ${String(us(P))===String(C[0])?"selected":""}>${yB(C[1])}</option>`}).join("")}</select></div>`,uo=(P,A)=>`<div class="row"><label>${yB(A)}</label><input type="checkbox" data-path="${P}" ${us(P)?"checked":""}></div>`,LD=(P,A="")=>`<div class="head">${P}<span>${A}</span></div>`,VQ=(P,A,Q="")=>`<div class="block">${LD(P,Q)}${A}</div>`;function fl(P){let[A,...Q]=P.split(".");return[A==="p"?IQ:A==="l"?ZQ:A==="a"?ag:null,Q]}function us(P){let[A,Q]=fl(P);for(let B of Q)A=A?.[B];return A??0}function Uz(P,A){let[Q,B]=fl(P);for(let C=0;C<B.length-1;C++)Q[B[C]]??={},Q=Q[B[C]];Q[B.at(-1)]=A}function kz(P){aeroFitReadout();P.querySelectorAll("[data-path]").forEach(A=>{let Q=A.dataset.path;
  if(Q.startsWith("p.rearBumper.")){
@@ -11580,8 +12101,22 @@ function v33InitCurve(){
  else {const x=CA.bodyW/2,y=Math.max(.05,(ZQ?.fy||.25)+.04),z=CA.max.z; b.mountCurve=[[x*.2,y,z-.03],[x*.7,y,z-.03],[x,y,z-.25],[x,y+.12,z-.5]]}
  v32SyncMirror();UB();Jl();
 }
-function v33Bounds(){
- return {x:Math.max(.25,Math.max(Math.abs(CA.min.x),Math.abs(CA.max.x))*1.38),z0:Math.max(CA.min.z,(ZQ?.fZ??CA.max.z-.9)-.3),z1:CA.max.z+.45,y0:Math.max(0,CA.min.y),y1:Math.max(.65,CA.H*.78)};
+let v38BoundNote="";
+function v33Bounds(target=v33Target){return v38CanardBounds(CA,ZQ,aQ,target)}
+function v38SetHandle(blade,target,index,requested,axes=[0,1,2],bounds=v33Bounds(target)){
+ const collection=target==="edge"?blade.edgeCurve:blade.mountCurve;if(!collection?.[index])return;
+ const next=v38ClampCanardPoint(requested,bounds,target==="edge"?blade.mountCurve?.[index]:null,axes);
+ const limited=next.some((v,j)=>Math.abs(v-requested[j])>.0001);
+ collection[index].splice(0,3,...next);
+ v38BoundNote=limited?"Front aero workspace limit reached. The centerline and full lip-to-fender sweep remain available.":"";
+}
+function v38RepairHandles(blade){
+ const clamped=v38CanardCurves(blade,CA,ZQ,aQ);let fixed=0;
+ for(const k of ["mountCurve","edgeCurve"])if(blade[k]&&clamped[k]){
+  for(let i=0;i<4;i++)if(blade[k][i].some((v,j)=>Math.abs(v-clamped[k][i][j])>.0001))fixed++;
+  blade[k]=clamped[k];
+ }
+ if(fixed){v38BoundNote=fixed+" saved handles were outside this vehicle’s front aero workspace and have been brought back into range.";v32SyncMirror();}
 }
 function v33HideCurve(){
  const p=DA("v33CurvePanel");if(p)p.style.display="none";const g=DA("v32Graph");if(g)g.style.display="";
@@ -11594,10 +12129,11 @@ function v33CurveGraph(){
  for(const id of ["v32Station","v32StationNumber","v32StationLabel","v32GraphHint","v32ResetCurve"]){const e=DA(id);if(e)(id==="v32Station"||id==="v32StationNumber"?e.closest(".row"):e).style.display="none"}
  if(!b.mountCurve){panel.innerHTML='<button class="primary" id="v33Activate" style="width:100%">Draw S-curve mount</button>';DA("v33Activate").onclick=()=>{v33InitCurve();mC()};return}
  if(v33Target==="edge"&&!b.edgeCurve)v33InitEdge();
+ v38RepairHandles(b);
  const bounds=v33Bounds(),x=n=>24+252*n/bounds.x,z=n=>18+140*(bounds.z1-n)/(bounds.z1-bounds.z0),y=n=>18+140*(bounds.y1-n)/(bounds.y1-bounds.y0),map=p=>[x(p[0]),v33Projection==="front"?y(p[1]):z(p[2])];
  const xy=v33Points(b).map(map),mountXY=b.mountCurve.map(map),edgeXY=b.edgeCurve?.map(map);
  if(!DA("v33CurveGraph")){
-  panel.innerHTML='<p class="hint">Connect two S-curves to make a sheet: mounting rail and free edge. Drag endpoints and tangent handles in either front or top view.</p><div class="v32buttonrow"><button id="v33MountRail">Mounting rail</button><button id="v33FreeEdge">Free edge</button></div><div class="v32buttonrow"><button id="v33FrontGraph">Front profile</button><button id="v33PlanGraph">Top profile</button></div><svg id="v33CurveGraph" viewBox="0 0 300 185" style="width:100%;background:#11171d;border:1px solid #39434d;border-radius:7px;touch-action:none" aria-label="Four S-curve mounting handles"></svg><div class="row"><label>Selected point</label><select id="v33Point"><option value="0">Nose endpoint</option><option value="1">Nose tangent</option><option value="2">Fender tangent</option><option value="3">Fender endpoint</option></select></div><div class="row"><label>From center (mm)</label><input id="v33X" type="number" min="0" step="5" style="width:86px"></div><div class="row"><label>Height (mm)</label><input id="v33Y" type="number" step="5" style="width:86px"></div><div class="row"><label>Longitudinal Z (mm)</label><input id="v33Z" type="number" step="5" style="width:86px"></div><div class="row"><label>Blade roll (°)</label><input id="v33Roll" type="number" min="-30" max="105" step="5" style="width:86px"></div><p class="hint">0° flat on the lip; 90° vertical at the fender. Each S-curve handle controls its own roll.</p><div class="v32buttonrow"><button id="v33Lip">Snap to lip</button><button id="v33Bumper">Snap to bumper</button><button id="v33Fender">Snap to fender</button></div><div class="v32buttonrow"><button id="v33Top">Top view</button></div><div class="v32buttonrow"><button id="v33Auto">Use automatic mount</button><button id="v33AutoEdge">Auto edge</button></div><div class="row"><label>Outer support plate</label><input id="v33Support" type="checkbox"></div>';
+  panel.innerHTML='<p class="hint">Connect two S-curves to make a sheet: mounting rail and free edge. Drag endpoints and tangent handles in either front or top view.</p><div class="v32buttonrow"><button id="v33MountRail">Mounting rail</button><button id="v33FreeEdge">Free edge</button></div><div class="v32buttonrow"><button id="v33FrontGraph">Front profile</button><button id="v33PlanGraph">Top profile</button></div><svg id="v33CurveGraph" viewBox="0 0 300 185" style="width:100%;background:#11171d;border:1px solid #39434d;border-radius:7px;touch-action:none" aria-label="Four S-curve mounting handles"></svg><div class="row"><label>Selected point</label><select id="v33Point"><option value="0">Nose endpoint</option><option value="1">Nose tangent</option><option value="2">Fender tangent</option><option value="3">Fender endpoint</option></select></div><div class="row"><label>From center (mm)</label><input id="v33X" type="number" min="0" step="5" style="width:86px"></div><div class="row"><label>Height (mm)</label><input id="v33Y" type="number" step="5" style="width:86px"></div><div class="row"><label>Longitudinal Z (mm)</label><input id="v33Z" type="number" step="5" style="width:86px"></div><div class="row"><label>Blade roll (°)</label><input id="v33Roll" type="number" min="-30" max="105" step="5" style="width:86px"></div><p class="hint">0° flat on the lip; 90° vertical at the fender. Each S-curve handle controls its own roll.</p><p class="hint" id="v38BoundNote" style="color:#e7b27d"></p><div class="v32buttonrow"><button id="v33Lip">Snap to lip</button><button id="v33Bumper">Snap to bumper</button><button id="v33Fender">Snap to fender</button></div><div class="v32buttonrow"><button id="v33Top">Top view</button></div><div class="v32buttonrow"><button id="v33Auto">Use automatic mount</button><button id="v33AutoEdge">Auto edge</button></div><div class="row"><label>Outer support plate</label><input id="v33Support" type="checkbox"></div>';
   DA("v33MountRail").onclick=()=>{v33Target="mount";v33CurveGraph();pP=true};
   DA("v33FreeEdge").onclick=()=>{v33InitEdge();v33Target="edge";v33CurveGraph();pP=true};
   DA("v33FrontGraph").onclick=()=>{v33Projection="front";v33CurveGraph();$o("front");pP=true};
@@ -11606,11 +12142,15 @@ function v33CurveGraph(){
   DA("v33AutoEdge").onclick=()=>{v32Selected().edgeCurve=null;v33Target="mount";v32NeedUpdate(true)};
   const svg=DA("v33CurveGraph");
   svg.onpointerdown=e=>{const t=e.target.closest("[data-bezier]");if(!t)return;v33Point=+t.dataset.bezier;v33Drag={source:"graph",i:v33Point};svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault()};
-  svg.onpointermove=e=>{if(v33Drag?.source!=="graph")return;const rect=svg.getBoundingClientRect(),B=v33Bounds(),x=(e.clientX-rect.left)*300/rect.width,z=(e.clientY-rect.top)*185/rect.height,a=v33Points()[v33Drag.i];a[0]=kA((x-24)/252*B.x,0,B.x);if(v33Projection==="front")a[1]=kA(B.y1-(z-18)/140*(B.y1-B.y0),B.y0,B.y1);else a[2]=kA(B.z1-(z-18)/140*(B.z1-B.z0),B.z0,B.z1);v32NeedUpdate()};
+  svg.onpointermove=e=>{if(v33Drag?.source!=="graph")return;const rect=svg.getBoundingClientRect(),B=v33Bounds(),x=(e.clientX-rect.left)*300/rect.width,z=(e.clientY-rect.top)*185/rect.height,blade=v32Selected(),a=v33Points()[v33Drag.i].slice();
+   a[0]=(x-24)/252*B.x;
+   if(v33Projection==="front")a[1]=B.y1-(z-18)/140*(B.y1-B.y0);else a[2]=B.z1-(z-18)/140*(B.z1-B.z0);
+   v38SetHandle(blade,v33Target,v33Drag.i,a,v33Projection==="front"?[0,1]:[0,2],B);v32NeedUpdate()
+  };
   const end=()=>{if(v33Drag?.source==="graph"){v33Drag=null;UB();Jl();v33CurveGraph()}};
   svg.onpointerup=end;svg.onpointercancel=end;
   DA("v33Point").onchange=e=>{v33Point=+e.target.value;v33CurveGraph();pP=true};
-  ["v33X","v33Y","v33Z"].forEach((id,i)=>{const el=DA(id);el.oninput=()=>{if(el.value===""||!Number.isFinite(+el.value))return;const P=v33Points()[v33Point];P[i]=i===0?kA(+el.value*.001,0,Math.max(2,v33Bounds().x)):kA(+el.value*.001,-10,10);v32NeedUpdate()};el.onchange=()=>{UB();Jl();v33CurveGraph()}});
+  ["v33X","v33Y","v33Z"].forEach((id,i)=>{const el=DA(id);el.oninput=()=>{if(el.value===""||!Number.isFinite(+el.value))return;const a=v33Points()[v33Point].slice();a[i]=+el.value*.001;v38SetHandle(v32Selected(),v33Target,v33Point,a,[i]);v32NeedUpdate()};el.onchange=()=>{el.value=Math.round(v33Points()[v33Point][i]*1000);UB();Jl();v33CurveGraph()}});
   DA("v33Auto").onclick=()=>{v32Selected().mountCurve=null;v32Selected().edgeCurve=null;v33Target="mount";v32SyncMirror();UB();Jl();v33CurveGraph();pP=true};
   DA("v33Roll").oninput=e=>{if(e.target.value!==""&&Number.isFinite(+e.target.value)){v32Selected().mountRoll[v33Point]=kA(+e.target.value,-30,105);v32NeedUpdate()}};
   DA("v33Roll").onchange=()=>{UB();Jl();v33CurveGraph()};
@@ -11621,7 +12161,7 @@ function v33CurveGraph(){
     const g=part.group.children[0]?.geometry;if(!g)continue;
     const copy=g.clone(),bvh=new CA.body.bvh.constructor(copy);const hit=bvh.closestPointToPoint(q);if(hit&&hit.point.x*sgn>=-.002&&(!best||hit.distance<best.distance))best={point:hit.point.clone(),distance:hit.distance};copy.dispose()
    }
-   if(!best){qQ("Enable a "+label+" first.");return}a.splice(0,3,Math.abs(best.point.x),best.point.y,best.point.z);v32NeedUpdate(true)
+   if(!best){qQ("Enable a "+label+" first.");return}v38SetHandle(v32Selected(),v33Target,v33Point,[Math.abs(best.point.x),best.point.y,best.point.z]);v32NeedUpdate(true)
   };
   DA("v33Lip").onclick=()=>snap("splitter","front lower lip");
   DA("v33Bumper").onclick=()=>snap("frontBumper","front bumper");
@@ -11637,7 +12177,9 @@ function v33CurveGraph(){
  '<path d="M'+xy[0].join(",")+' C'+xy[1].join(",")+' '+xy[2].join(",")+' '+xy[3].join(",")+'" fill="none" stroke="#ffa971" stroke-width="3"/><path d="M'+xy[0].join(",")+' L'+xy[1].join(",")+' M'+xy[2].join(",")+' L'+xy[3].join(",")+'" stroke="#e5b08a" stroke-dasharray="4 4" fill="none"/>'+
  xy.map((p,i)=>'<circle data-bezier="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(v33Point===i?8:6)+'" stroke="#ffe1cc" fill="'+(i===0||i===3?"#ffae70":"#546a7b")+'" style="cursor:grab"/><text x="'+(p[0]+10)+'" y="'+(p[1]-8)+'" fill="#ffe1cc" font-size="11">'+(i+1)+'</text>').join("");
  DA("v33Point").value=v33Point;if(document.activeElement!==DA("v33Roll"))DA("v33Roll").value=Math.round(b.mountRoll[v33Point]);
- ["v33X","v33Y","v33Z"].forEach((id,i)=>{const e=DA(id);if(document.activeElement!==e)e.value=Math.round(v33Points(b)[v33Point][i]*1000)});
+ const limits=[[0,bounds.x],[bounds.y0,bounds.y1],[bounds.z0,bounds.z1]];
+ ["v33X","v33Y","v33Z"].forEach((id,i)=>{const e=DA(id);e.min=Math.round(limits[i][0]*1000);e.max=Math.round(limits[i][1]*1000);if(document.activeElement!==e)e.value=Math.round(v33Points(b)[v33Point][i]*1000)});
+ if(DA("v38BoundNote"))DA("v38BoundNote").textContent=v38BoundNote;
 }
 function v33CurveOverlay(){
  DA("v32ViewportEditor")?.remove();
@@ -11646,8 +12188,34 @@ function v33CurveOverlay(){
  let svg=DA("v33MountOverlay");
  if(!svg){
   svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="v33MountOverlay";Object.assign(svg.style,{position:"absolute",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"3",touchAction:"none"});vp.append(svg);
-  svg.addEventListener("pointerdown",e=>{const node=e.target.closest("[data-curve3d]");if(!node)return;v33Point=+node.dataset.curve3d;v33Drag={source:"view",i:v33Point};pC.enabled=false;svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault();e.stopPropagation()});
-  svg.addEventListener("pointermove",e=>{if(v33Drag?.source!=="view")return;const rect=svg.getBoundingClientRect(),ray=new Kw();ray.setFromCamera(new AA(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),uB);const a=v33Points()[v33Drag.i],v=ray.ray,front=v33Projection==="front",axis=front?"z":"y";if(Math.abs(v.direction[axis])<.035)return;const t=(a[front?2:1]-v.origin[axis])/v.direction[axis];if(t<0)return;const q=v.origin.clone().addScaledVector(v.direction,t),sgn=v32UI.side==="L"?-1:1,B=v33Bounds();a[0]=kA(q.x*sgn,0,B.x);if(front)a[1]=kA(q.y,B.y0,B.y1);else a[2]=kA(q.z,B.z0,B.z1);v32NeedUpdate()});
+  svg.addEventListener("pointerdown",e=>{
+   const node=e.target.closest("[data-curve3d]");if(!node)return;v33Point=+node.dataset.curve3d;
+   const rect=svg.getBoundingClientRect(),front=v33Projection==="front",axis=front?"z":"y",locked=front?2:1,sgn=v32UI.side==="L"?-1:1,point=v33Points()[v33Point].slice(),ray=new Kw();
+   ray.setFromCamera(new AA(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),uB);
+   const d=ray.ray.direction[axis],t=Math.abs(d)>.08?(point[locked]-ray.ray.origin[axis])/d:-1;
+   const q=t>0?ray.ray.origin.clone().addScaledVector(ray.ray.direction,t):null;
+   const world=hA(point[0]*sgn,point[1],point[2]),screen=v=>{const a=v.clone().project(uB);return [(a.x+1)*rect.width*.5,(1-a.y)*rect.height*.5]},origin=screen(world);
+   const x=screen(world.clone().add(hA(sgn*.1,0,0))),other=screen(world.clone().add(front?hA(0,.1,0):hA(0,0,.1)));
+   const J=[(x[0]-origin[0])*10,(x[1]-origin[1])*10,(other[0]-origin[0])*10,(other[1]-origin[1])*10];
+   v33Drag={source:"view",i:v33Point,front,axis,locked,plane:point[locked],sgn,offset:q?[point[0]-q.x*sgn,point[1]-q.y,point[2]-q.z]:null,bounds:v33Bounds(),target:v33Target,initial:point,cursor:[e.clientX,e.clientY],J};
+   pC.enabled=false;svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault();e.stopPropagation()
+  });
+  svg.addEventListener("pointermove",e=>{
+   const drag=v33Drag;if(drag?.source!=="view")return;
+   const rect=svg.getBoundingClientRect(),ray=new Kw();ray.setFromCamera(new AA(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),uB);
+   const v=ray.ray,t=Math.abs(v.direction[drag.axis])>.08?(drag.plane-v.origin[drag.axis])/v.direction[drag.axis]:-1,a=drag.initial.slice();
+   if(t>0&&drag.offset){
+    const q=v.origin.clone().addScaledVector(v.direction,t);a[0]=q.x*drag.sgn+drag.offset[0];a[drag.front?1:2]=q[drag.front?"y":"z"]+drag.offset[drag.front?1:2];
+   }else{
+    // Edge-on camera fallback: solve a damped screen-space displacement
+    // along the two editable world axes. An invisible axis cannot explode
+    // into an arbitrarily long ray intersection.
+    const [x,y,z,w]=drag.J,dx=e.clientX-drag.cursor[0],dy=e.clientY-drag.cursor[1],reg=25;
+    const aa=x*x+y*y+reg,bb=z*z+w*w+reg,ab=x*z+y*w,rx=x*dx+y*dy,ry=z*dx+w*dy,det=aa*bb-ab*ab;
+    a[0]+=(bb*rx-ab*ry)/det;a[drag.front?1:2]+=(aa*ry-ab*rx)/det;
+   }
+   v38SetHandle(v32Selected(),drag.target,drag.i,a,drag.front?[0,1]:[0,2],drag.bounds);v32NeedUpdate()
+  });
   const end=()=>{if(v33Drag?.source==="view"){v33Drag=null;pC.enabled=true;UB();Jl();pP=true}};svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);svg.addEventListener("lostpointercapture",end)
  }
  const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;svg.setAttribute("viewBox","0 0 "+w+" "+h);
@@ -11782,7 +12350,7 @@ function v32BindHandles(svg){
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish)
 }
 
-window.__bodylab={trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
+window.__bodylab={canardBounds:(role="mount")=>v38CanardBounds(CA,ZQ,aQ,role),trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
 /*! Bundled license information:
 
 three/build/three.core.js:
