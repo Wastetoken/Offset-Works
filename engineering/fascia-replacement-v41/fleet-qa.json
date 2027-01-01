@@ -1,0 +1,2188 @@
+{
+  "summary": {
+    "cars": 32,
+    "preset": "V Wide",
+    "cleanFrontFasciaAndSplitter": 32,
+    "originalExteriorSampleCount": 15544,
+    "originalExteriorExposedAtLeast4mm": 0,
+    "remainingFitWarnings": 115,
+    "pageErrors": 0
+  },
+  "cars": [
+    {
+      "name": "BMW 850i.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 495,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [
+        "BMW8E31_bumper_Lip_F_BMW8E31_Black_0",
+        "BMW8E31_bumper_Lip_F_BMW8E31_Carbon_0",
+        "BMW8E31_bumper_F_V2_BMW8E31_Setka_0",
+        "BMW8E31_bumper_R_BMW8E31_Color_0"
+      ],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_2",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "BMW E30.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 436,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Fascia_Upper_Mount_5",
+        "Front_Bumper_Fascia_Upper_Mount_6",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "rearBumper",
+          "name": "Rear fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Rear_Diffuser_Plane",
+          "name": "Full undertray / upswept diffuser",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_1",
+          "name": "Tapered diffuser channel 1",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_2",
+          "name": "Tapered diffuser channel 2",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_3",
+          "name": "Tapered diffuser channel 3",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_4",
+          "name": "Tapered diffuser channel 4",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Endplate_L",
+          "name": "Swept diffuser side fence L",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Endplate_R",
+          "name": "Swept diffuser side fence R",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Exit_Lip",
+          "name": "Diffuser exit edge",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_6",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "BMW E46.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38464,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 535,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "3 actual final contact samples over 3 mm. Largest measured gap 3.76 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "12 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "12 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Chevrolet Corvette C6.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 569,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 3.92 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 3.92 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Side_Skirt_L_1",
+          "name": "Side_Skirt_L_1 · adjacent-panel clearance",
+          "reason": "Intersection with Front_Fender_L_Full_Panel would split the panel into 2 disconnected shells. Kept the intact panel; inspect seam."
+        },
+        {
+          "id": "Side_Skirt_R_1",
+          "name": "Side_Skirt_R_1 · adjacent-panel clearance",
+          "reason": "Intersection with Front_Fender_R_Full_Panel would split the panel into 2 disconnected shells. Kept the intact panel; inspect seam."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Chevrolet Chevelle 454.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38552,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 575,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [
+        "che_chevelle_70_lod0che_chevelle_70_lod0_bumperFa_matte_colors_300vertices284faces_Ext_Metal_0",
+        "che_chevelle_70_lod0che_chevelle_70_lod0_bumperFa_chrome_3104vertices7143faces_Ext_Metal_0"
+      ],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Terminal_leading",
+          "name": "Front L leading mounting rail",
+          "reason": "73 underside stations have no retained host contact; inspect in Under view or calibrate scan"
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Terminal_leading",
+          "name": "Front R leading mounting rail",
+          "reason": "73 underside stations have no retained host contact; inspect in Under view or calibrate scan"
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Cadillac CT5-V Blackwing.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 37760,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 537,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "5 actual final contact samples over 3 mm. Largest measured gap 4.64 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "5 actual final contact samples over 3 mm. Largest measured gap 4.64 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_2",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia",
+          "name": "Rear_Bumper_Fascia · adjacent-panel clearance",
+          "reason": "Intersection with Rear_Fender_L_Full_Panel would split the panel into 3 disconnected shells. Kept the intact panel; inspect seam."
+        },
+        {
+          "id": "Rear_Bumper_Fascia",
+          "name": "Rear_Bumper_Fascia · adjacent-panel clearance",
+          "reason": "Intersection with Rear_Fender_R_Full_Panel would split the panel into 3 disconnected shells. Kept the intact panel; inspect seam."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Datsun 240Z.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 579,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "rearBumper",
+          "name": "Rear fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Rear_Diffuser_Plane",
+          "name": "Full undertray / upswept diffuser",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_1",
+          "name": "Tapered diffuser channel 1",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_2",
+          "name": "Tapered diffuser channel 2",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_3",
+          "name": "Tapered diffuser channel 3",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Strake_4",
+          "name": "Tapered diffuser channel 4",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Endplate_L",
+          "name": "Swept diffuser side fence L",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Endplate_R",
+          "name": "Swept diffuser side fence R",
+          "reason": "insufficient exterior surface contacts"
+        },
+        {
+          "id": "Rear_Diffuser_Exit_Lip",
+          "name": "Diffuser exit edge",
+          "reason": "insufficient exterior surface contacts"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Dodge Viper GTS.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 541,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "7 actual final contact samples over 3 mm. Largest measured gap 10.16 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "4 actual final contact samples over 3 mm. Largest measured gap 10.16 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "8 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Datsun 620 Widebody Unlock.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38816,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 401,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [
+        "Bumpers_lp_Yellow_0",
+        "Bumpers_lp003_Yellow_0"
+      ],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Fascia_Upper_Mount_5",
+        "Front_Bumper_Fascia_Upper_Mount_6",
+        "Front_Bumper_Fascia_Upper_Mount_7",
+        "Front_Bumper_Fascia_Upper_Mount_8",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "rearBumper",
+          "name": "Rear fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "5 actual final contact samples over 3 mm. Largest measured gap 15.73 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "5 actual final contact samples over 3 mm. Largest measured gap 17.16 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "6 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_7",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Ford Mustang GT '18.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38112,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 513,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Fascia_Upper_Mount_5",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "6 actual final contact samples over 3 mm. Largest measured gap 13.04 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "8 actual final contact samples over 3 mm. Largest measured gap 12.99 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "19 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_2",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_4",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_5",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "12 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Ford Mustang GT.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38112,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 393,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [],
+      "pageErrors": []
+    },
+    {
+      "name": "Ford Mustang Shelby GT 500.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38816,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 495,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "8 actual final contact samples over 3 mm. Largest measured gap 9.63 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "14 actual final contact samples over 3 mm. Largest measured gap 9.67 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Infiniti G35.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 320,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "4 actual final contact samples over 3 mm. Largest measured gap 43.38 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "4 actual final contact samples over 3 mm. Largest measured gap 43.35 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Mazda RX-7 FB Widebody Unlock.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38112,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 444,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "rearBumper",
+          "name": "Rear fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Mazda RX-7 FC3S.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38464,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 210,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Fascia_Upper_Mount_5",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "3 actual final contact samples over 3 mm. Largest measured gap 4.76 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "3 actual final contact samples over 3 mm. Largest measured gap 4.76 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_2",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_4",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Mazda RX-7 FD.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 523,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [
+        "Object_306"
+      ],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "6 actual final contact samples over 3 mm. Largest measured gap 8.55 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "18 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan 350Z.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 566,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "hoodL",
+          "name": "Hood extractor L",
+          "reason": "Trace an area with a continuous hood surface"
+        },
+        {
+          "id": "hoodR",
+          "name": "Hood extractor R",
+          "reason": "Trace an area with a continuous hood surface"
+        },
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3 mm."
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel_Seat",
+          "name": "Rear L · Full Panel contact",
+          "reason": "4 actual final contact samples over 3 mm. Largest measured gap 8.62 mm."
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel_Seat",
+          "name": "Rear R · Full Panel contact",
+          "reason": "4 actual final contact samples over 3 mm. Largest measured gap 8.64 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "9 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan 180sx Type X RPS13.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 409,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "3 actual final contact samples over 3 mm. Largest measured gap 3.51 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "3 actual final contact samples over 3 mm. Largest measured gap 3.54 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_2",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "3 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan 370Z.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38816,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 615,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 4 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 4 mm."
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel_Seat",
+          "name": "Rear L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.27 mm."
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel_Seat",
+          "name": "Rear R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.29 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan Onevia Unlock.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 43568,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 267,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan S15 Spec-R.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38112,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 442,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 4.18 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 4.52 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan Sileighty Unlock.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 440,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.08 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.21 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan Silvia S14.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 37760,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 484,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Fascia_Upper_Mount_5",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "hoodL",
+          "name": "Hood extractor L",
+          "reason": "Trace an area with a continuous hood surface"
+        },
+        {
+          "id": "hoodR",
+          "name": "Hood extractor R",
+          "reason": "Trace an area with a continuous hood surface"
+        },
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 5.14 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 5.59 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "6 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_5",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "5 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan Strawberry Unlock.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38376,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 551,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "10 actual final contact samples over 3 mm. Largest measured gap 56.4 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "4 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_2",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Nissan Silvia S13.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 466,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [
+        "Object_110",
+        "Object_146",
+        "Object_222"
+      ],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [],
+      "pageErrors": []
+    },
+    {
+      "name": "Porsche 911 964 Carrera 4.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 442,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [
+        "PorscheSM_Bumper_F_101_SM_Bumper_F_101_dummy_material_0_012_Exh_0",
+        "PorscheSM_Bumper_F_101_SM_Bumper_F_101_dummy_material_0_013_CarPaint_0",
+        "PorscheSM_Bumper_B_101_SM_Bumper_B_101_dummy_material_0_012_CarPaint_0",
+        "PorscheSM_Bumper_B_101_SM_Bumper_B_101_dummy_material_0_013_Exh_0"
+      ],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "10 actual final contact samples over 3 mm. Largest measured gap 32.12 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "22 actual final contact samples over 3 mm. Largest measured gap 30.97 mm."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "6 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Toyota Chaser.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 567,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "19 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Toyota Corolla AE86.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38024,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 430,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Fascia_Upper_Mount_5",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "3 actual final contact samples over 3 mm. Largest measured gap 7.65 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 3.43 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "4 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_5",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "4 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Toyota Supra GR.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38024,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 533,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Fascia_Upper_Mount_5",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "21 actual final contact samples over 3 mm. Largest measured gap 9.1 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "19 actual final contact samples over 3 mm. Largest measured gap 7.25 mm."
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel_Seat",
+          "name": "Rear L · Full Panel contact",
+          "reason": "5 actual final contact samples over 3 mm. Largest measured gap 7.48 mm."
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel_Seat",
+          "name": "Rear R · Full Panel contact",
+          "reason": "5 actual final contact samples over 3 mm. Largest measured gap 7.47 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "3 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Toyota GR86.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38024,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 517,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [
+        "TSM_Bumper_B_101_SM_Bumper_B_101_dummy_material_0_095_Pastic_Ext_0"
+      ],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 5.31 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "5 actual final contact samples over 3 mm. Largest measured gap 5.83 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "Toyota Supra MKIV.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 448,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [],
+      "pageErrors": []
+    },
+    {
+      "name": "Toyoto Crown.glb",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 39184,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "sourceExposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 801,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "detachedReplacementCandidates": [],
+      "frontParts": [
+        "Front_Bumper_Fascia",
+        "Front_Bumper_Fascia_Joint_L",
+        "Front_Bumper_Fascia_Joint_R",
+        "Wide_Intake_Surround",
+        "Front_Bumper_Fascia_Upper_Mount_1",
+        "Front_Bumper_Fascia_Upper_Mount_2",
+        "Front_Bumper_Fascia_Upper_Mount_3",
+        "Front_Bumper_Fascia_Upper_Mount_4",
+        "Front_Bumper_Center_Intake_Liner",
+        "Front_Bumper_Center_Intake_Shadow",
+        "Front_Bumper_Center_Intake_Intercooler",
+        "Front_Bumper_L_Corner_Intake_Liner",
+        "Front_Bumper_L_Corner_Intake_Shadow",
+        "Front_Bumper_R_Corner_Intake_Liner",
+        "Front_Bumper_R_Corner_Intake_Shadow",
+        "Front_Lip_Planform"
+      ],
+      "fitWarnings": [
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_2",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "4 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_4",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "1 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "restoreTest": {
+    "original": {
+      "enabled": true,
+      "mode": "Molded fascia",
+      "object110": {
+        "name": "Object_110",
+        "visible": false,
+        "original": true
+      },
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ]
+    },
+    "off": {
+      "enabled": false,
+      "mode": "Molded fascia",
+      "object110": {
+        "name": "Object_110",
+        "visible": true,
+        "original": true
+      },
+      "topology": [
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ]
+    },
+    "addon": {
+      "enabled": true,
+      "mode": "Add-on lip",
+      "object110": {
+        "name": "Object_110",
+        "visible": true,
+        "original": true
+      },
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 23212,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ]
+    },
+    "on": {
+      "enabled": true,
+      "mode": "Molded fascia",
+      "object110": {
+        "name": "Object_110",
+        "visible": false,
+        "original": true
+      },
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38200,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ]
+    },
+    "pageErrors": []
+  }
+}

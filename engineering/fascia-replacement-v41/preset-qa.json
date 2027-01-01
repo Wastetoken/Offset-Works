@@ -1,0 +1,1062 @@
+{
+  "presets": [
+    {
+      "preset": "S Touring",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 46360,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 991,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Duckbill_Stays",
+          "name": "Duckbill support rods",
+          "reason": "No matching clear trunk-face mounts; inspect rear lid outline."
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel_Seat",
+          "name": "Rear L · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 3.3 mm."
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel_Seat",
+          "name": "Rear R · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 3.3 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "7 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "D Spec",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 35832,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 651,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.83 mm."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3 mm."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "5 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Evo Club",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 37856,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 546,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel_Seat",
+          "name": "Rear L · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 4.16 mm."
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel_Seat",
+          "name": "Rear R · Full Panel contact",
+          "reason": "3 actual final contact samples over 3 mm. Largest measured gap 4.16 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Evo Sprint",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 40648,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 815,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Front_Fender_L_Full_Panel_Seat",
+          "name": "Front L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.05 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Evo Rally",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 36264,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 575,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel_Seat",
+          "name": "Rear L · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 3.91 mm."
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel_Seat",
+          "name": "Rear R · Full Panel contact",
+          "reason": "2 actual final contact samples over 3 mm. Largest measured gap 3.91 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Evo Track",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 37344,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 540,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Front_Fender_R_Full_Panel_Seat",
+          "name": "Front R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.19 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "V Wide",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 38904,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 591,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "D Pro",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 35656,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 549,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        },
+        {
+          "id": "Rear_Fender_L_Full_Panel_Seat",
+          "name": "Rear L · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.22 mm."
+        },
+        {
+          "id": "Rear_Fender_R_Full_Panel_Seat",
+          "name": "Rear R · Full Panel contact",
+          "reason": "1 actual final contact samples over 3 mm. Largest measured gap 3.22 mm."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "R Time Attack",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 33888,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 530,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Rivet Circuit",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 10536,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 610,
+          "exposed": 18,
+          "maxMm": 35.363276618305406,
+          "points": [
+            {
+              "point": [
+                -0.91915363073349,
+                0.1741146221756935,
+                2.1515787279964105
+              ],
+              "kitPoint": [
+                -0.91915363073349,
+                0.1741146221756935,
+                2.143432645010036
+              ],
+              "distanceMm": 8.146082986374648,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.91915363073349,
+                0.17733579874038696,
+                2.1568578773980107
+              ],
+              "kitPoint": [
+                -0.91915363073349,
+                0.17733579874038696,
+                2.141108447907696
+              ],
+              "distanceMm": 15.749429490314881,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.8874591588973999,
+                0.1741146221756935,
+                2.200212704880989
+              ],
+              "kitPoint": [
+                -0.8874591588973999,
+                0.1741146221756935,
+                2.172831689290379
+              ],
+              "distanceMm": 27.381015590610236,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "name": "Front_Bumper_Fascia · adjacent-panel clearance",
+          "reason": "Intersection with Front_Fender_L_Full_Panel would split the panel into 2 disconnected shells. Kept the intact panel; inspect seam."
+        },
+        {
+          "id": "Front_Bumper_Fascia",
+          "name": "Front_Bumper_Fascia · adjacent-panel clearance",
+          "reason": "Intersection with Front_Fender_R_Full_Panel would split the panel into 2 disconnected shells. Kept the intact panel; inspect seam."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Flush Street",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 9846,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 610,
+          "exposed": 46,
+          "maxMm": 54.5804030321606,
+          "points": [
+            {
+              "point": [
+                -0.9256633725017309,
+                0.17375735441843668,
+                2.141645916891295
+              ],
+              "kitPoint": [
+                -0.9256633725017309,
+                0.17375735441843668,
+                2.129402516245565
+              ],
+              "distanceMm": 12.243400645729707,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.9256633725017309,
+                0.17692402377724648,
+                2.1469797873294505
+              ],
+              "kitPoint": [
+                -0.9256633725017309,
+                0.17692402377724648,
+                2.124377070054817
+              ],
+              "distanceMm": 22.602717274633477,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.9256633725017309,
+                0.18009069313605627,
+                2.147994693880047
+              ],
+              "kitPoint": [
+                -0.9256633725017309,
+                0.18009069313605627,
+                2.1191244681511785
+              ],
+              "distanceMm": 28.870225728868437,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Box Touring",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 11140,
+          "deg": 0,
+          "badEdges": 3
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 608,
+          "exposed": 2,
+          "maxMm": 14.396027541784928,
+          "points": [
+            {
+              "point": [
+                -0.8753018546849489,
+                0.17418474704027176,
+                2.215295965690645
+              ],
+              "kitPoint": [
+                -0.8753018546849489,
+                0.17418474704027176,
+                2.2009299591588727
+              ],
+              "distanceMm": 14.366006531772335,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                0.8752654958516359,
+                0.17418474704027176,
+                2.215316162636921
+              ],
+              "kitPoint": [
+                0.8752654958516359,
+                0.17418474704027176,
+                2.200920135095136
+              ],
+              "distanceMm": 14.396027541784928,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "pageErrors": []
+    },
+    {
+      "preset": "Retro Club",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 10316,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 608,
+          "exposed": 50,
+          "maxMm": 54.5885538146349,
+          "points": [
+            {
+              "point": [
+                -0.933339511975646,
+                0.17728437607487044,
+                2.135529886000655
+              ],
+              "kitPoint": [
+                -0.933339511975646,
+                0.17728437607487044,
+                2.1294744181792415
+              ],
+              "distanceMm": 6.055467821413529,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.933339511975646,
+                0.18046442667643228,
+                2.1367396463901116
+              ],
+              "kitPoint": [
+                -0.933339511975646,
+                0.18046442667643228,
+                2.1254335705034615
+              ],
+              "distanceMm": 11.306075886650113,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.933339511975646,
+                0.18364447727799416,
+                2.137480484237784
+              ],
+              "kitPoint": [
+                -0.933339511975646,
+                0.18364447727799416,
+                2.120107745509894
+              ],
+              "distanceMm": 17.372738727890358,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Lip mounting flange · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_1",
+          "name": "Lip mounting flange · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_3",
+          "name": "Lip mounting flange · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Attack Aero",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 15964,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 5156,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 658,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "legacyComparisonV40": [
+    {
+      "preset": "Rivet Circuit",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 10536,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 3396,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 610,
+          "exposed": 18,
+          "maxMm": 35.34993356934102,
+          "points": [
+            {
+              "point": [
+                -0.9191642235964537,
+                0.1741146557033062,
+                2.151563727387172
+              ],
+              "kitPoint": [
+                -0.9191642235964537,
+                0.1741146557033062,
+                2.143428497034007
+              ],
+              "distanceMm": 8.135230353165213,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.9191642235964537,
+                0.17733583599328995,
+                2.156841961731373
+              ],
+              "kitPoint": [
+                -0.9191642235964537,
+                0.17733583599328995,
+                2.141106499169189
+              ],
+              "distanceMm": 15.735462562184388,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.8874693885445595,
+                0.1741146557033062,
+                2.2001967551802792
+              ],
+              "kitPoint": [
+                -0.8874693885445595,
+                0.1741146557033062,
+                2.1728265896633623
+              ],
+              "distanceMm": 27.370165516916956,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "name": "Front_Bumper_Fascia · adjacent-panel clearance",
+          "reason": "Intersection with Front_Fender_L_Full_Panel would split the panel into 2 disconnected shells. Kept the intact panel; inspect seam."
+        },
+        {
+          "id": "Front_Bumper_Fascia",
+          "name": "Front_Bumper_Fascia · adjacent-panel clearance",
+          "reason": "Intersection with Front_Fender_R_Full_Panel would split the panel into 2 disconnected shells. Kept the intact panel; inspect seam."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Flush Street",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 9846,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 3396,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 610,
+          "exposed": 46,
+          "maxMm": 54.63466484452262,
+          "points": [
+            {
+              "point": [
+                -0.9256277624517679,
+                0.17375735441843668,
+                2.141696557538719
+              ],
+              "kitPoint": [
+                -0.9256277624517679,
+                0.17375735441843668,
+                2.129403183485304
+              ],
+              "distanceMm": 12.293374053414574,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.9256277624517679,
+                0.17692402377724648,
+                2.1470333190846844
+              ],
+              "kitPoint": [
+                -0.9256277624517679,
+                0.17692402377724648,
+                2.124377748278869
+              ],
+              "distanceMm": 22.655570805815373,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.9256277624517679,
+                0.18009069313605627,
+                2.1480473889313396
+              ],
+              "kitPoint": [
+                -0.9256277624517679,
+                0.18009069313605627,
+                2.1191251267836386
+              ],
+              "distanceMm": 28.922262147700994,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia · mounting layout",
+          "reason": "2 unsupported mounting spans; inspect red points."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Box Touring",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 11170,
+          "deg": 0,
+          "badEdges": 3
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 3396,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 608,
+          "exposed": 2,
+          "maxMm": 14.403805681800996,
+          "points": [
+            {
+              "point": [
+                -0.875291695818305,
+                0.17418477187554043,
+                2.215303759267062
+              ],
+              "kitPoint": [
+                -0.875291695818305,
+                0.17418477187554043,
+                2.2009299747214754
+              ],
+              "distanceMm": 14.373784545586687,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                0.875255336984992,
+                0.17418477187554043,
+                2.2153239562133384
+              ],
+              "kitPoint": [
+                0.875255336984992,
+                0.17418477187554043,
+                2.2009201505315374
+              ],
+              "distanceMm": 14.403805681800996,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "pageErrors": []
+    },
+    {
+      "preset": "Retro Club",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 10300,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 3396,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 608,
+          "exposed": 50,
+          "maxMm": 54.58859389184711,
+          "points": [
+            {
+              "point": [
+                -0.933339623734355,
+                0.17728437607487044,
+                2.1355297206223165
+              ],
+              "kitPoint": [
+                -0.933339623734355,
+                0.17728437607487044,
+                2.129474425660731
+              ],
+              "distanceMm": 6.0552949615853,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.933339623734355,
+                0.18046442667643228,
+                2.1367394804455997
+              ],
+              "kitPoint": [
+                -0.933339623734355,
+                0.18046442667643228,
+                2.1254335383149336
+              ],
+              "distanceMm": 11.305942130666047,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            },
+            {
+              "point": [
+                -0.933339623734355,
+                0.18364447727799416,
+                2.1374803182932727
+              ],
+              "kitPoint": [
+                -0.933339623734355,
+                0.18364447727799416,
+                2.1201077520662333
+              ],
+              "distanceMm": 17.37256622703942,
+              "source": "polymsh66_SUB1_LIVREA_0 / LIVREA / polymsh66_SUB1 / polymsh66 / FRONT_BUMPER / FBX__BMW_1M_2011_test_fbx / RootNode / 6c74ab7139bf4bce8cc8312b4b11fc77fbx / Sketchfab_model / Sketchfab_Scene"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Lip mounting flange · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_1",
+          "name": "Lip mounting flange · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Rear_Bumper_Fascia_Upper_Mount_3",
+          "name": "Lip mounting flange · retained contact",
+          "reason": "2 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "preset": "Attack Aero",
+      "topology": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "triangles": 18636,
+          "deg": 0,
+          "badEdges": 0
+        },
+        {
+          "id": "Front_Lip_Planform",
+          "triangles": 3396,
+          "deg": 0,
+          "badEdges": 0
+        }
+      ],
+      "exposure": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "samples": 593,
+          "exposed": 0,
+          "maxMm": 0,
+          "points": []
+        }
+      ],
+      "warnings": [
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_1",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "4 measured mounting contacts over 3 mm after precision fitting."
+        },
+        {
+          "id": "Front_Bumper_Fascia_Upper_Mount_3",
+          "name": "Molded upper mounting return · retained contact",
+          "reason": "4 measured mounting contacts over 3 mm after precision fitting."
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "AttackAeroRepair": [
+    {
+      "id": "Front_Bumper_Fascia",
+      "before": 23768,
+      "after": 15964,
+      "toleranceMm": 0.035
+    }
+  ]
+}

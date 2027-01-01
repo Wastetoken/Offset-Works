@@ -1,0 +1,12 @@
+# Body Lab V41 – complete front molded fascia replacement
+
+- Full-span molded front fascia fits the dominant primary light attachment line, rather than a bumper-mounted fog/indicator's lower edge. A bounded detached stock bumper skin is suppressed only once the replacement exists; source meshes spanning multiple panels are clipped to the replacement footprint. Exact projected surface clearance removes visible stock paint even when a flattened model labels the front triangles as a bonnet or door. Wheel, primary lamp, glass, chassis, reinforcement and cooling geometry are not blindly deleted. Add-on lips intentionally retain the factory bumper.
+- The lower rail follows measured front body depth, replaces the inward-biased corner arc, and keeps the visible sidewall outside its straight attachment envelope. The front splitter uses a continuous measured normal offset; the automatic full front perimeter uses an upper concave envelope to remove inward scallops. Wide's extra overlapping corner lips are suppressed while the continuous splitter is on. Explicit V40 custom contour/cutout editing remains available.
+- Molded full front fascia is the primary shell for precision adjacent-panel fitting. Mount planning excludes the detached OEM shell and selects the exposed generated corner surface when present. Original source visibility and replacement record IDs transfer across the background CAD worker; disabling the fascia or switching to Add-on lip restores the original bumper.
+ 
+## Verified tests
+
+- 32 SIDEWAYS vehicle GLBs, V Wide: 64/64 front fascia / splitter meshes passed welded edge orientation, boundary, and degenerate triangle checks; 0 page errors. An independent retained-exterior ray audit found zero original exterior protrusions of 4 mm or more across 15,544 interior fascia samples. This is a sampled check, not an exhaustive collision or fabrication certificate.
+- S13 verified visually at front, low, quarter and overhead angles. Original detachable lower bumper `Object_110` hidden for molded replacement, restored with front bumper disabled and with Add-on lip, hidden again when molded selected via background worker.
+- Existing fender, rear and other mounting concerns remain visible: 115 fit warnings across the 32-car V Wide sweep; this release does not claim every panel, kit and car is fit-perfect.
+- Geometry fleet run used the same synchronous generator; worker state change independently exercised with on/off/add-on/on.
