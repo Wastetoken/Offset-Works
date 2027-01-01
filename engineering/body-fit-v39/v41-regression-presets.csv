@@ -1,0 +1,15 @@
+vehicle,preset,fenders,contact_samples_over_3mm,max_fender_gap_mm,warnings,unchecked,default_canards,browser_errors,upper_depth_recession_mm,upper_stations_over25mm,unanchored,stock_wing_pieces,visible_stock_wing_pieces,status
+BMW benchmark,S Touring,4,4,3.3,3,0,0,0,0,0,16,0,0,△ 3 fit warnings · inspect Parts
+BMW benchmark,D Spec,4,0,2.91,0,0,0,0,3,0,16,0,0,● 93% sampled perimeter support (not collision proof)
+BMW benchmark,Evo Club,4,5,4.16,2,0,0,0,18,0,18,0,0,△ 2 fit warnings · inspect Parts
+BMW benchmark,Evo Sprint,4,0,2.92,0,0,0,0,0,0,16,0,0,● 92% sampled perimeter support (not collision proof)
+BMW benchmark,Evo Rally,4,4,3.91,2,0,0,0,0,0,16,0,0,△ 2 fit warnings · inspect Parts
+BMW benchmark,Evo Track,4,0,2.71,0,0,0,0,2,0,16,0,0,● 93% sampled perimeter support (not collision proof)
+BMW benchmark,V Wide,4,0,2.79,0,0,0,0,7,0,18,0,0,● 92% sampled perimeter support (not collision proof)
+BMW benchmark,D Pro,4,2,3.22,2,0,0,0,2,0,16,0,0,△ 2 fit warnings · inspect Parts
+BMW benchmark,R Time Attack,4,0,2.38,0,0,0,0,8,0,16,0,0,● 94% sampled perimeter support (not collision proof)
+BMW benchmark,Rivet Circuit,4,0,2.3,2,0,0,0,43,6,10,0,0,△ 2 fit warnings · inspect Parts
+BMW benchmark,Flush Street,4,0,1.72,1,0,0,0,63,18,20,0,0,△ 1 fit warnings · inspect Parts
+BMW benchmark,Box Touring,4,0,2.98,0,0,0,0,21,0,4,0,0,△ 5 parts need fit review
+BMW benchmark,Retro Club,4,0,2,3,0,0,0,70,18,18,0,0,△ 3 fit warnings · inspect Parts
+BMW benchmark,Attack Aero,4,0,2.25,2,0,0,0,30,2,18,0,0,△ 2 fit warnings · inspect Parts

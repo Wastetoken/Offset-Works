@@ -1,0 +1,63 @@
+{
+  "mesh_count": 94,
+  "triangles": 462306,
+  "primitive_count": 94,
+  "missing_attributes": [],
+  "nonfinite": 0,
+  "shells": [
+    {
+      "name": "Front_Fender_L_Full_Panel_shell",
+      "triangles": 40848,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "degenerate_after_1um_weld": 0,
+      "components": 1
+    },
+    {
+      "name": "Front_Fender_R_Full_Panel_shell",
+      "triangles": 40840,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "degenerate_after_1um_weld": 0,
+      "components": 1
+    },
+    {
+      "name": "Rear_Fender_L_Full_Panel_shell",
+      "triangles": 40812,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "degenerate_after_1um_weld": 0,
+      "components": 1
+    },
+    {
+      "name": "Rear_Fender_R_Full_Panel_shell",
+      "triangles": 40820,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "degenerate_after_1um_weld": 0,
+      "components": 1
+    },
+    {
+      "name": "Front_Bumper_Fascia_shell",
+      "triangles": 29120,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "degenerate_after_1um_weld": 0,
+      "components": 1
+    },
+    {
+      "name": "Rear_Bumper_Fascia_shell",
+      "triangles": 33412,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "degenerate_after_1um_weld": 0,
+      "components": 1
+    }
+  ]
+}

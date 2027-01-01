@@ -1,0 +1,653 @@
+{
+  "wing-cycle-Mazda RX-7 FC3S.glb.json": {
+    "name": "Mazda RX-7 FC3S.glb",
+    "on": {
+      "aero": [
+        {
+          "name": "FCSM_Rearwing_0000_001_SM_Rearwing_0000_001_MAT_Mazda_RX_7_Carpaint_131_FCMAT_Mazda_RX_7_Carpaint_075_0",
+          "visible": false,
+          "box": [
+            -0.7253417428289809,
+            0.8944089965465063,
+            -2.1538856305945577,
+            0.7252837232714747,
+            0.9770210617508287,
+            -1.5778147814942838
+          ]
+        }
+      ],
+      "generated": [
+        "Rear_GT_Wing_Blade",
+        "Wing_Foot_L",
+        "Wing_Pedestal_L",
+        "Wing_Endplate_L",
+        "Wing_Foot_R",
+        "Wing_Pedestal_R",
+        "Wing_Endplate_R"
+      ],
+      "protected": []
+    },
+    "off": {
+      "aero": [
+        {
+          "name": "FCSM_Rearwing_0000_001_SM_Rearwing_0000_001_MAT_Mazda_RX_7_Carpaint_131_FCMAT_Mazda_RX_7_Carpaint_075_0",
+          "visible": true,
+          "box": [
+            -0.7253417428289809,
+            0.8944089965465063,
+            -2.1538856305945577,
+            0.7252837232714747,
+            0.9770210617508287,
+            -1.5778147814942838
+          ]
+        }
+      ],
+      "generated": [],
+      "protected": []
+    },
+    "again": {
+      "aero": [
+        {
+          "name": "FCSM_Rearwing_0000_001_SM_Rearwing_0000_001_MAT_Mazda_RX_7_Carpaint_131_FCMAT_Mazda_RX_7_Carpaint_075_0",
+          "visible": false,
+          "box": [
+            -0.7253417428289809,
+            0.8944089965465063,
+            -2.1538856305945577,
+            0.7252837232714747,
+            0.9770210617508287,
+            -1.5778147814942838
+          ]
+        }
+      ],
+      "generated": [
+        "Rear_GT_Wing_Blade",
+        "Wing_Pedestal_L",
+        "Wing_Endplate_L",
+        "Wing_Pedestal_R",
+        "Wing_Endplate_R"
+      ],
+      "protected": []
+    },
+    "errors": []
+  },
+  "wing-cycle-Nissan S15 Spec-R.glb.json": {
+    "name": "Nissan S15 Spec-R.glb",
+    "on": {
+      "aero": [
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_003_NM_LightBucket_Max1_0",
+          "visible": false,
+          "box": [
+            -0.08336975442331607,
+            0.9974216046592514,
+            -2.142533455896305,
+            0.08338260957292815,
+            1.0608837777940214,
+            -2.1140237360686873
+          ]
+        },
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_004_NM_LightGlassNormal_Red_Low1_0",
+          "visible": false,
+          "box": [
+            -0.08336975442331607,
+            0.9973128783302787,
+            -2.1440295872509174,
+            0.08338260957292815,
+            1.0608870473118417,
+            -2.1140237360686873
+          ]
+        },
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_005_NM_CarPaint_Max1_0",
+          "visible": false,
+          "box": [
+            -0.668324508067396,
+            0.8901283350700424,
+            -2.15440382674081,
+            0.6683364120845512,
+            1.0789236098740551,
+            -1.7007729717140614
+          ]
+        }
+      ],
+      "generated": [
+        "Rear_GT_Wing_Blade",
+        "Wing_Foot_L",
+        "Wing_Pedestal_L",
+        "Wing_Endplate_L",
+        "Wing_Foot_R",
+        "Wing_Pedestal_R",
+        "Wing_Endplate_R"
+      ],
+      "protected": [
+        [
+          "NDoorL_Glass4_Mesh_002_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NDoorR_Glass4_Mesh_004_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max2_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max3_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max4_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max5_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max6_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max7_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max8_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NBumperF6_Mesh_011_M_Chassis_Max_008_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NBumperR6_Mesh_012_M_Opaque_PlasticRoughBlack_Max_004_NM_Glass_WindowFront_Low1_0",
+          true
+        ]
+      ]
+    },
+    "off": {
+      "aero": [
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_003_NM_LightBucket_Max1_0",
+          "visible": true,
+          "box": [
+            -0.08336975442331607,
+            0.9974216046592514,
+            -2.142533455896305,
+            0.08338260957292815,
+            1.0608837777940214,
+            -2.1140237360686873
+          ]
+        },
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_004_NM_LightGlassNormal_Red_Low1_0",
+          "visible": true,
+          "box": [
+            -0.08336975442331607,
+            0.9973128783302787,
+            -2.1440295872509174,
+            0.08338260957292815,
+            1.0608870473118417,
+            -2.1140237360686873
+          ]
+        },
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_005_NM_CarPaint_Max1_0",
+          "visible": true,
+          "box": [
+            -0.668324508067396,
+            0.8901283350700424,
+            -2.15440382674081,
+            0.6683364120845512,
+            1.0789236098740551,
+            -1.7007729717140614
+          ]
+        }
+      ],
+      "generated": [],
+      "protected": [
+        [
+          "NDoorL_Glass4_Mesh_002_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NDoorR_Glass4_Mesh_004_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max2_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max3_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max4_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max5_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max6_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max7_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max8_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NBumperF6_Mesh_011_M_Chassis_Max_008_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NBumperR6_Mesh_012_M_Opaque_PlasticRoughBlack_Max_004_NM_Glass_WindowFront_Low1_0",
+          true
+        ]
+      ]
+    },
+    "again": {
+      "aero": [
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_003_NM_LightBucket_Max1_0",
+          "visible": false,
+          "box": [
+            -0.08336975442331607,
+            0.9974216046592514,
+            -2.142533455896305,
+            0.08338260957292815,
+            1.0608837777940214,
+            -2.1140237360686873
+          ]
+        },
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_004_NM_LightGlassNormal_Red_Low1_0",
+          "visible": false,
+          "box": [
+            -0.08336975442331607,
+            0.9973128783302787,
+            -2.1440295872509174,
+            0.08338260957292815,
+            1.0608870473118417,
+            -2.1140237360686873
+          ]
+        },
+        {
+          "name": "NSpoiler6_Mesh_027_M_Light_Max_005_NM_CarPaint_Max1_0",
+          "visible": false,
+          "box": [
+            -0.668324508067396,
+            0.8901283350700424,
+            -2.15440382674081,
+            0.6683364120845512,
+            1.0789236098740551,
+            -1.7007729717140614
+          ]
+        }
+      ],
+      "generated": [
+        "Rear_GT_Wing_Blade",
+        "Wing_Pedestal_L",
+        "Wing_Endplate_L",
+        "Wing_Pedestal_R",
+        "Wing_Endplate_R"
+      ],
+      "protected": [
+        [
+          "NDoorL_Glass4_Mesh_002_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NDoorR_Glass4_Mesh_004_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max1_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max2_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max3_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max4_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max5_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max6_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max7_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NGlass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max8_NM_Glass_WindowSurroundFront_Low1_0",
+          true
+        ],
+        [
+          "NBumperF6_Mesh_011_M_Chassis_Max_008_NM_Glass_WindowFront_Low1_0",
+          true
+        ],
+        [
+          "NBumperR6_Mesh_012_M_Opaque_PlasticRoughBlack_Max_004_NM_Glass_WindowFront_Low1_0",
+          true
+        ]
+      ]
+    },
+    "errors": []
+  },
+  "wing-cycle-Nissan Silvia S13.glb.json": {
+    "name": "Nissan Silvia S13.glb",
+    "on": {
+      "aero": [
+        {
+          "name": "Object_204",
+          "visible": false,
+          "box": [
+            -0.6598790354424824,
+            0.8865089907900865,
+            -2.1176397056303418,
+            0.6598790221518169,
+            0.9942936478911243,
+            -1.7535239635505273
+          ]
+        },
+        {
+          "name": "Object_164",
+          "visible": false,
+          "box": [
+            -0.013096006713222419,
+            0.9428568828273813,
+            -2.0582148193667074,
+            0.013095993422556962,
+            0.9677666771579769,
+            -2.032022869522349
+          ]
+        },
+        {
+          "name": "Object_190",
+          "visible": false,
+          "box": [
+            -0.6192399925881733,
+            0.9113063124382967,
+            -2.0006930008759,
+            0.6192399792975078,
+            0.9603676699661527,
+            -1.8045228933418107
+          ]
+        },
+        {
+          "name": "Object_208",
+          "visible": false,
+          "box": [
+            -0.1188280052834858,
+            0.9599168177070094,
+            -2.0937501598695722,
+            0.11882799199282035,
+            0.9700276437512708,
+            -1.9980379716865047
+          ]
+        },
+        {
+          "name": "Object_212",
+          "visible": false,
+          "box": [
+            -0.0850470058018078,
+            0.9357732157804765,
+            -2.086136739441605,
+            0.08504699251114234,
+            0.9718726711314558,
+            -2.015484959606116
+          ]
+        },
+        {
+          "name": "Object_224",
+          "visible": false,
+          "box": [
+            -0.6204089588815083,
+            0.9181392067603364,
+            -2.0027610427227147,
+            0.6204100184744488,
+            0.957901705727233,
+            -1.8248518962297644
+          ]
+        },
+        {
+          "name": "Object_400",
+          "visible": false,
+          "box": [
+            -0.0851790077382435,
+            0.9354385953051094,
+            -2.0903317143407563,
+            0.08517899444757804,
+            0.9702006785760613,
+            -2.082616000562973
+          ]
+        }
+      ],
+      "generated": [
+        "Rear_GT_Wing_Blade",
+        "Wing_Foot_L",
+        "Wing_Pedestal_L",
+        "Wing_Endplate_L",
+        "Wing_Foot_R",
+        "Wing_Pedestal_R",
+        "Wing_Endplate_R"
+      ],
+      "protected": []
+    },
+    "off": {
+      "aero": [
+        {
+          "name": "Object_204",
+          "visible": true,
+          "box": [
+            -0.6598790354424824,
+            0.8865089907900865,
+            -2.1176397056303418,
+            0.6598790221518169,
+            0.9942936478911243,
+            -1.7535239635505273
+          ]
+        },
+        {
+          "name": "Object_164",
+          "visible": true,
+          "box": [
+            -0.013096006713222419,
+            0.9428568828273813,
+            -2.0582148193667074,
+            0.013095993422556962,
+            0.9677666771579769,
+            -2.032022869522349
+          ]
+        },
+        {
+          "name": "Object_190",
+          "visible": true,
+          "box": [
+            -0.6192399925881733,
+            0.9113063124382967,
+            -2.0006930008759,
+            0.6192399792975078,
+            0.9603676699661527,
+            -1.8045228933418107
+          ]
+        },
+        {
+          "name": "Object_208",
+          "visible": true,
+          "box": [
+            -0.1188280052834858,
+            0.9599168177070094,
+            -2.0937501598695722,
+            0.11882799199282035,
+            0.9700276437512708,
+            -1.9980379716865047
+          ]
+        },
+        {
+          "name": "Object_212",
+          "visible": true,
+          "box": [
+            -0.0850470058018078,
+            0.9357732157804765,
+            -2.086136739441605,
+            0.08504699251114234,
+            0.9718726711314558,
+            -2.015484959606116
+          ]
+        },
+        {
+          "name": "Object_224",
+          "visible": true,
+          "box": [
+            -0.6204089588815083,
+            0.9181392067603364,
+            -2.0027610427227147,
+            0.6204100184744488,
+            0.957901705727233,
+            -1.8248518962297644
+          ]
+        },
+        {
+          "name": "Object_400",
+          "visible": true,
+          "box": [
+            -0.0851790077382435,
+            0.9354385953051094,
+            -2.0903317143407563,
+            0.08517899444757804,
+            0.9702006785760613,
+            -2.082616000562973
+          ]
+        }
+      ],
+      "generated": [],
+      "protected": []
+    },
+    "again": {
+      "aero": [
+        {
+          "name": "Object_204",
+          "visible": false,
+          "box": [
+            -0.6598790354424824,
+            0.8865089907900865,
+            -2.1176397056303418,
+            0.6598790221518169,
+            0.9942936478911243,
+            -1.7535239635505273
+          ]
+        },
+        {
+          "name": "Object_164",
+          "visible": false,
+          "box": [
+            -0.013096006713222419,
+            0.9428568828273813,
+            -2.0582148193667074,
+            0.013095993422556962,
+            0.9677666771579769,
+            -2.032022869522349
+          ]
+        },
+        {
+          "name": "Object_190",
+          "visible": false,
+          "box": [
+            -0.6192399925881733,
+            0.9113063124382967,
+            -2.0006930008759,
+            0.6192399792975078,
+            0.9603676699661527,
+            -1.8045228933418107
+          ]
+        },
+        {
+          "name": "Object_208",
+          "visible": false,
+          "box": [
+            -0.1188280052834858,
+            0.9599168177070094,
+            -2.0937501598695722,
+            0.11882799199282035,
+            0.9700276437512708,
+            -1.9980379716865047
+          ]
+        },
+        {
+          "name": "Object_212",
+          "visible": false,
+          "box": [
+            -0.0850470058018078,
+            0.9357732157804765,
+            -2.086136739441605,
+            0.08504699251114234,
+            0.9718726711314558,
+            -2.015484959606116
+          ]
+        },
+        {
+          "name": "Object_224",
+          "visible": false,
+          "box": [
+            -0.6204089588815083,
+            0.9181392067603364,
+            -2.0027610427227147,
+            0.6204100184744488,
+            0.957901705727233,
+            -1.8248518962297644
+          ]
+        },
+        {
+          "name": "Object_400",
+          "visible": false,
+          "box": [
+            -0.0851790077382435,
+            0.9354385953051094,
+            -2.0903317143407563,
+            0.08517899444757804,
+            0.9702006785760613,
+            -2.082616000562973
+          ]
+        }
+      ],
+      "generated": [
+        "Rear_GT_Wing_Blade",
+        "Wing_Pedestal_L",
+        "Wing_Endplate_L",
+        "Wing_Pedestal_R",
+        "Wing_Endplate_R"
+      ],
+      "protected": []
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,33 @@
+vehicle,preset,fenders,contact_samples_over_3mm,max_fender_gap_mm,warnings,unchecked,default_canards,browser_errors,upper_depth_recession_mm,upper_stations_over25mm,unanchored,stock_wing_pieces,visible_stock_wing_pieces,status
+BMW 850i.glb,V Wide,4,0,2.24,2,0,0,0,198,6,0,2,0,△ 2 fit warnings · inspect Parts
+BMW E46.glb,V Wide,4,1,3.06,1,0,0,0,0,0,4,0,0,△ 1 fit warnings · inspect Parts
+BMW E30.glb,V Wide,4,0,2.93,10,0,0,0,0,0,1,0,0,△ 10 fit warnings · inspect Parts
+Cadillac CT5-V Blackwing.glb,V Wide,4,10,7.64,5,0,0,0,0,0,0,0,0,△ 5 fit warnings · inspect Parts
+Chevrolet Corvette C6.glb,V Wide,4,2,3.92,4,0,0,0,19,0,0,0,0,△ 4 fit warnings · inspect Parts
+Chevrolet Chevelle 454.glb,V Wide,4,8,9.93,6,0,0,0,7,0,0,0,0,△ 6 fit warnings · inspect Parts
+Datsun 240Z.glb,V Wide,4,0,2.5,9,0,0,0,2,0,0,0,0,△ 9 fit warnings · inspect Parts
+Datsun 620 Widebody Unlock.glb,V Wide,4,6,29.07,4,0,0,0,81,3,35,0,0,△ 4 fit warnings · inspect Parts
+Dodge Viper GTS.glb,V Wide,4,16,10.16,2,0,0,0,0,0,0,0,0,△ 2 fit warnings · inspect Parts
+Ford Mustang GT '18.glb,V Wide,4,16,15.83,4,0,0,0,0,0,0,1,0,△ 4 fit warnings · inspect Parts
+Ford Mustang GT.glb,V Wide,4,0,2.96,0,0,0,0,80,4,2,0,0,● 98% sampled perimeter support (not collision proof)
+Ford Mustang Shelby GT 500.glb,V Wide,4,24,9.67,2,0,0,0,2,0,0,0,0,△ 2 fit warnings · inspect Parts
+Infiniti G35.glb,V Wide,4,12,43.38,3,0,0,0,23,0,0,0,0,△ 3 fit warnings · inspect Parts
+Mazda RX-7 FB Widebody Unlock.glb,V Wide,4,0,2.58,1,0,0,0,1,0,0,0,0,△ 1 fit warnings · inspect Parts
+Mazda RX-7 FC3S.glb,V Wide,4,6,4.76,3,0,0,0,0,0,0,1,0,△ 3 fit warnings · inspect Parts
+Mazda RX-7 FD.glb,V Wide,4,5,8.55,1,0,0,0,15,0,0,0,0,△ 1 fit warnings · inspect Parts
+Nissan 180sx Type X RPS13.glb,V Wide,4,4,3.54,2,0,0,0,28,3,0,0,0,△ 2 fit warnings · inspect Parts
+Nissan 350Z.glb,V Wide,4,8,8.64,4,0,0,0,0,0,0,0,0,△ 4 fit warnings · inspect Parts
+Nissan 370Z.glb,V Wide,4,4,4,5,0,0,0,11,0,0,0,0,△ 5 fit warnings · inspect Parts
+Nissan Onevia Unlock.glb,V Wide,4,0,2.48,0,0,0,0,10,0,0,0,0,● 95% sampled perimeter support (not collision proof)
+Nissan S15 Spec-R.glb,V Wide,4,2,4.52,4,0,0,0,147,6,0,3,0,△ 4 fit warnings · inspect Parts
+Nissan Sileighty Unlock.glb,V Wide,4,0,2.17,2,0,0,0,184,6,2,0,0,△ 2 fit warnings · inspect Parts
+Nissan Silvia S13.glb,V Wide,4,0,2.18,0,0,0,0,18,0,2,7,0,● 99% sampled perimeter support (not collision proof)
+Nissan Silvia S14.glb,V Wide,4,2,5.59,6,0,0,0,23,0,0,0,0,△ 6 fit warnings · inspect Parts
+Nissan Strawberry Unlock.glb,V Wide,4,0,2.91,3,0,0,0,226,6,0,0,0,△ 3 fit warnings · inspect Parts
+Porsche 911 964 Carrera 4.glb,V Wide,4,2,6.83,3,0,0,0,73,4,2,2,0,△ 3 fit warnings · inspect Parts
+Toyota Chaser.glb,V Wide,4,0,2.16,3,0,0,0,27,1,0,0,0,△ 3 fit warnings · inspect Parts
+Toyota Corolla AE86.glb,V Wide,4,5,7.65,4,0,0,0,155,6,0,0,0,△ 4 fit warnings · inspect Parts
+Toyota GR86.glb,V Wide,4,2,3.75,3,0,0,0,76,6,0,0,0,△ 3 fit warnings · inspect Parts
+Toyota Supra GR.glb,V Wide,4,45,16.34,4,0,0,0,16,0,18,3,0,△ 4 fit warnings · inspect Parts
+Toyota Supra MKIV.glb,V Wide,4,0,2.88,1,0,0,0,91,6,0,0,0,△ 1 fit warnings · inspect Parts
+Toyoto Crown.glb,V Wide,4,0,2.99,2,0,0,0,58,4,1,0,0,△ 2 fit warnings · inspect Parts
