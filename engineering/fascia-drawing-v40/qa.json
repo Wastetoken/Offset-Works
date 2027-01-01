@@ -1,0 +1,297 @@
+{
+  "s13UI": {
+    "geometry": {
+      "Front_Bumper_Fascia": {
+        "tri": 63232,
+        "degenerate": 0,
+        "badEdges": 0,
+        "holes": 2,
+        "centerHits": [
+          0,
+          0
+        ],
+        "box": [
+          -0.7854999899864197,
+          0.1362999975681305,
+          1.684768557548523,
+          0.7870000004768372,
+          0.39879998564720154,
+          2.3148066997528076
+        ]
+      },
+      "Rear_Bumper_Fascia": {
+        "tri": 73792,
+        "degenerate": 0,
+        "badEdges": 0,
+        "holes": 2,
+        "centerHits": [
+          0,
+          0
+        ],
+        "box": [
+          -0.795799970626831,
+          0.14560000598430634,
+          -2.2569074630737305,
+          0.7975999712944031,
+          0.5767999887466431,
+          -1.647810935974121
+        ]
+      }
+    },
+    "sourceTrianglesClipped": 18560,
+    "savedCutouts": {
+      "frontBumper": 2,
+      "rearBumper": 2
+    },
+    "fitWarnings": [
+      {
+        "id": "frontBumper",
+        "name": "Front fascia \u00b7 mounting layout",
+        "coverage": 98,
+        "reason": "2 unsupported mounting spans; inspect red points.",
+        "issuePoints": [
+          {
+            "u": 0.11458333333333333,
+            "point": [
+              -0.6053177083333333,
+              0.37319526331018515,
+              1.8497971069596917
+            ],
+            "reason": "no continuous reachable exterior anchor",
+            "distanceMm": null,
+            "spanMm": 549
+          },
+          {
+            "u": 0.8958333333333334,
+            "point": [
+              0.6231979166666667,
+              0.3738146616909575,
+              1.8268485015724119
+            ],
+            "reason": "no continuous reachable exterior anchor",
+            "distanceMm": null,
+            "spanMm": 549
+          }
+        ]
+      },
+      {
+        "id": "rearBumper",
+        "name": "Rear fascia \u00b7 mounting layout",
+        "coverage": 98,
+        "reason": "2 unsupported mounting spans; inspect red points.",
+        "issuePoints": [
+          {
+            "u": 0.0625,
+            "point": [
+              -0.6962124999999999,
+              0.5498339477211796,
+              -2.031757495826333
+            ],
+            "reason": "no continuous reachable exterior anchor",
+            "distanceMm": null,
+            "spanMm": 510
+          },
+          {
+            "u": 0.9375,
+            "point": [
+              0.6980125,
+              0.5501377402253148,
+              -2.0315233001518855
+            ],
+            "reason": "no continuous reachable exterior anchor",
+            "distanceMm": null,
+            "spanMm": 510
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "s13GLBAudit": {
+    "mesh_count": 2,
+    "triangles": 137024,
+    "primitive_count": 2,
+    "missing_attributes": [],
+    "nonfinite": 0,
+    "shells": [
+      {
+        "name": "Front_Bumper_Fascia_shell",
+        "triangles": 63232,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "degenerate_after_1um_weld": 0,
+        "components": 1
+      },
+      {
+        "name": "Rear_Bumper_Fascia_shell",
+        "triangles": 73792,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "degenerate_after_1um_weld": 0,
+        "components": 1
+      }
+    ]
+  },
+  "finalBMWAndSynthetic": {
+    "report": {
+      "parts": [
+        {
+          "id": "Front_Bumper_Fascia",
+          "tri": 63232,
+          "normals": true
+        },
+        {
+          "id": "Rear_Bumper_Fascia",
+          "tri": 73792,
+          "normals": true
+        }
+      ],
+      "fit": [
+        {
+          "id": "frontBumper",
+          "name": "Front fascia \u00b7 mounting layout",
+          "coverage": 98,
+          "reason": "2 unsupported mounting spans; inspect red points.",
+          "issuePoints": [
+            {
+              "u": 0.11458333333333333,
+              "point": [
+                -0.7522314479974985,
+                0.5745769962723707,
+                2.223619176748613
+              ],
+              "reason": "no continuous reachable exterior anchor",
+              "distanceMm": null,
+              "spanMm": 312
+            },
+            {
+              "u": 0.8958333333333334,
+              "point": [
+                0.7745948496826307,
+                0.5756661558611135,
+                2.2068209509902643
+              ],
+              "reason": "no continuous reachable exterior anchor",
+              "distanceMm": null,
+              "spanMm": 281
+            }
+          ]
+        },
+        {
+          "id": "rearBumper",
+          "name": "Rear fascia \u00b7 mounting layout",
+          "coverage": 98,
+          "reason": "2 unsupported mounting spans; inspect red points.",
+          "issuePoints": [
+            {
+              "u": 0.08333333333333333,
+              "point": [
+                -0.7392717030275799,
+                0.6521401399726863,
+                -2.29963468728225
+              ],
+              "reason": "no continuous reachable exterior anchor",
+              "distanceMm": null,
+              "spanMm": 480
+            },
+            {
+              "u": 0.9270833333333334,
+              "point": [
+                0.759615072419829,
+                0.6571773046361478,
+                -2.266711043626841
+              ],
+              "reason": "no continuous reachable exterior anchor",
+              "distanceMm": null,
+              "spanMm": 480
+            }
+          ]
+        }
+      ],
+      "unchecked": []
+    },
+    "checks": {
+      "tests": [
+        {
+          "label": "two openings",
+          "dir": 1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0017166119743725027
+        },
+        {
+          "label": "two openings",
+          "dir": -1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0017166119743724935
+        },
+        {
+          "label": "reentrant bay",
+          "dir": 1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0018684130374310526
+        },
+        {
+          "label": "reentrant bay",
+          "dir": -1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0018684130374310387
+        },
+        {
+          "label": "reverse winding",
+          "dir": 1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0017166119743725027
+        },
+        {
+          "label": "reverse winding",
+          "dir": -1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0017166119743724935
+        },
+        {
+          "label": "12 vents",
+          "dir": 1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0017046119090906755
+        },
+        {
+          "label": "12 vents",
+          "dir": -1,
+          "deg": 0,
+          "bad": 0,
+          "volume": 0.0017046119090906881
+        }
+      ],
+      "invalid": {
+        "overlap": "Cutouts 1 and 2 overlap. Separate their edges.",
+        "outside": "Cutout 1 must sit inside the fascia without touching its perimeter.",
+        "cross": "Cutout 1: draw a closed, non-crossing outline with at least three distinct points."
+      },
+      "meshes": [
+        {
+          "name": "Front_Bumper_Fascia_shell",
+          "tri": 63232,
+          "normal": true,
+          "uv": true
+        },
+        {
+          "name": "Rear_Bumper_Fascia_shell",
+          "tri": 73792,
+          "normal": true,
+          "uv": true
+        }
+      ],
+      "exportBytes": 3270572
+    },
+    "errors": []
+  }
+}
