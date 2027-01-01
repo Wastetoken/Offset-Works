@@ -8571,9 +8571,9 @@ function v32CleanEditor(editor,p){
    for(const [key,[lo,hi]] of Object.entries(limits))if(Array.isArray(src[key]))d[key]=d[key].map((n,j)=>Number.isFinite(src[key][j])?kA(src[key][j],lo,hi):0);
   }
   if(src&&Array.isArray(src.mountRange)&&src.mountRange.length===2&&src.mountRange.every(Number.isFinite)){const a=kA(src.mountRange[0],0,.96),b=kA(src.mountRange[1],a+.02,1);d.mountRange=[a,b]}
-  if(Array.isArray(src?.mountCurve)&&src.mountCurve.length===4&&src.mountCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.mountCurve=src.mountCurve.map(p=>[kA(p[0],0,10),kA(p[1],-2,10),kA(p[2],-20,20)]);
+  if(Array.isArray(src?.mountCurve)&&src.mountCurve.length===4&&src.mountCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.mountCurve=src.mountCurve.map(p=>[kA(p[0],0,5),kA(p[1],-.5,5),kA(p[2],-8,8)]);
   if(Array.isArray(src?.mountRoll)&&src.mountRoll.length===4&&src.mountRoll.every(Number.isFinite))d.mountRoll=src.mountRoll.map(n=>kA(n,-30,105));
-  if(Array.isArray(src?.edgeCurve)&&src.edgeCurve.length===4&&src.edgeCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.edgeCurve=src.edgeCurve.map(p=>[kA(p[0],0,10),kA(p[1],-2,10),kA(p[2],-20,20)]);
+  if(Array.isArray(src?.edgeCurve)&&src.edgeCurve.length===4&&src.edgeCurve.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)))d.edgeCurve=src.edgeCurve.map(p=>[kA(p[0],0,5),kA(p[1],-.5,5),kA(p[2],-8,8)]);
   if(typeof src?.outerSupport==="boolean")d.outerSupport=src.outerSupport;
   d.section[0]=0; // attachment-side cross-section stays welded to the flange
   e[side].push(d);
@@ -8609,9 +8609,64 @@ function v32FinalHandles(parts,car){
  }
 }
 
+// Vehicle-local front-aero workspace, shared by every editing path and
+// the precision worker. The centerline remains fully reachable; valid
+// mounting paths can span the lower lip, bumper and whole front fender.
+// Tangent handles need not touch the host, but cannot leave this region.
+function v38CanardBounds(car,mark,parts=[],role="mount"){
+ if(!car)return {x:2,y0:-.1,y1:2,z0:-3,z1:4,maxSpan:.9};
+ const W=Math.max(.25,car.bodyW||car.W||1.8),H=Math.max(.25,car.H||1.4),L=Math.max(.5,car.L||4.5),half=W*.5;
+ const wheel=Number.isFinite(mark?.fZ)?mark.fZ:car.max.z-L*.22,rad=Math.max(.08,mark?.fArch||mark?.fr||H*.23);
+ let outer=half,lo=wheel-rad*1.65-.10,hi=car.max.z,low=Math.min(.02,car.min.y),high=Math.min(H,Math.max(.50,(mark?.fy||rad)+rad*1.4+.12));
+ for(const part of parts){
+  if(!["frontBumper","frontFlare","splitter"].includes(part.family)||!part.box)continue;
+  const a=part.box.min,b=part.box.max;
+  if(!Number.isFinite(a.x+a.y+a.z+b.x+b.y+b.z)||a.z>wheel+L*.7||b.z<wheel-rad*2.4)continue;
+  outer=Math.max(outer,Math.abs(a.x),Math.abs(b.x));lo=Math.min(lo,a.z-.04);hi=Math.max(hi,b.z);low=Math.min(low,a.y-.025);high=Math.max(high,b.y+.08);
+ }
+ // Reject accessory/bounding outliers while leaving measured widebody
+ // and lip geometry in the editable domain.
+ const x=Math.min(Math.max(car.W*.5+.40,half+.45),outer+.12);
+ const z0=Math.max(car.min.z,Math.max(wheel-rad*2.6-.22,lo-.06));
+ const z1=Math.min(car.max.z+Math.max(.45,L*.12),hi+.16);
+ const y0=Math.max(-.18,low-.045),y1=Math.min(H+.12,high+.10);
+ const reach=kA(Math.max(.55,W*.38),.55,1.05),free=role==="edge";
+ return {x:x+(free?reach*.72:0),y0:y0-(free?.02:0),y1:y1+(free?reach*.55:0),z0:z0-(free?reach*.55:0),z1:z1+(free?reach*.55:0),maxSpan:reach};
+}
+function v38ClampCanardPoint(value,bounds,root=null,axes=[0,1,2]){
+ const limits=[[0,bounds.x],[bounds.y0,bounds.y1],[bounds.z0,bounds.z1]];
+ const p=value.map((v,i)=>kA(Number.isFinite(v)?v:root?.[i]??(limits[i][0]+limits[i][1])*.5,...limits[i]));
+ if(root){
+  const free=axes.filter(i=>i>=0&&i<3),fixed=[0,1,2].filter(i=>!free.includes(i));
+  const d=p.map((v,i)=>v-root[i]),fixedSq=fixed.reduce((a,i)=>a+d[i]**2,0),span=Math.sqrt(Math.max(0,bounds.maxSpan**2-fixedSq)),len=Math.hypot(...free.map(i=>d[i]));
+  if(len>span&&len>1e-8)for(const i of free)p[i]=root[i]+d[i]*span/len;
+  // Invalid persisted fixed coordinates require a full bounded migration.
+  const total=Math.hypot(...p.map((v,i)=>v-root[i]));
+  if(total>bounds.maxSpan+1e-6)for(let i=0;i<3;i++)p[i]=root[i]+(p[i]-root[i])*bounds.maxSpan/total;
+ }
+ return p.map((v,i)=>kA(v,...limits[i]));
+}
+function v38CanardCurves(blade,car,mark,parts){
+ if(!blade?.mountCurve&&!blade?.edgeCurve)return blade;
+ const b={...blade},mount=v38CanardBounds(car,mark,parts,"mount"),edge=v38CanardBounds(car,mark,parts,"edge");
+ if(b.mountCurve)b.mountCurve=b.mountCurve.map(p=>v38ClampCanardPoint(p,mount));
+ if(b.edgeCurve)b.edgeCurve=b.edgeCurve.map((p,i)=>v38ClampCanardPoint(p,edge,b.mountCurve?.[i]));
+ return b;
+}
+function v38BezierSubcurve(points,first,last){
+ const split=(p,t)=>{const a=p[0].clone().lerp(p[1],t),b=p[1].clone().lerp(p[2],t),c=p[2].clone().lerp(p[3],t),d=a.clone().lerp(b,t),e=b.clone().lerp(c,t),f=d.clone().lerp(e,t);return [[p[0].clone(),a,d,f.clone()],[f,e,c,p[3].clone()]]};
+ const hi=kA(last,0,1),lo=kA(first,0,hi);if(hi<1e-8)return points.map(p=>p.clone());
+ return split(split(points,hi)[0],lo/hi)[1];
+}
+function v38LimitVector(p,bounds,side,root=null){
+ const r=root?[side*root.x,root.y,root.z]:null;
+ const a=v38ClampCanardPoint([side*p.x,p.y,p.z],bounds,r);
+ return hA(side*a[0],a[1],a[2]);
+}
+
 function v33Bezier(points,u){const v=1-u;return points[0].clone().multiplyScalar(v*v*v).addScaledVector(points[1],3*v*v*u).addScaledVector(points[2],3*v*u*u).addScaledVector(points[3],u*u*u)}
 function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
- const originalP=p,custom=v32Blade(p,side,slot);
+ const originalP=p,custom=v38CanardCurves(v32Blade(p,side,slot),car,mark,parts);
  if(custom&&!custom.enabled)return railOnly?[]:null;
  if(custom){const list=originalP.editor[originalP.editor.mirror?"L":side<0?"L":"R"];const count=Math.max(1,...list.map((b,i)=>b.enabled?i+1:0));p={...p,reach:custom.reach,length:custom.length,rootFlange:custom.flange,attack:custom.attack,sweep:custom.sweep,cup:custom.cup,tipFence:custom.fence,count};}
  const d=r.design,wheel=mark.fZ,rad=mark.fr,key=side<0?"L":"R";
@@ -8680,7 +8735,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
   // The author sets a true cubic Bézier path. Snap to closest actual
   // bumper/fender/lip triangles with a finite tolerance. A lip station
   // uses its horizontal top rather than a fictional vertical flange.
-  const count=Math.max(56,Math.ceil(points[0].distanceTo(points[1])*100+points[1].distanceTo(points[2])*100+points[2].distanceTo(points[3])*100));
+  const count=kA(Math.ceil((points[0].distanceTo(points[1])+points[1].distanceTo(points[2])+points[2].distanceTo(points[3]))*100),56,480);
   let run=[],runs=[];
   const flush=()=>{if(run.length>=2&&run[0].q.distanceTo(run.at(-1).q)>.009)runs.push(run);run=[];};
   for(let i=0;i<=count;i++){
@@ -8973,19 +9028,32 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
  const manualPts=chosen.manual?custom.mountCurve.map(p=>hA(side*p[0],p[1],p[2])):null;
  const firstCurveU=chosen.manual?rail[0].u:0,lastCurveU=chosen.manual?rail.at(-1).u:1;
  const normalizeCurveU=u=>kA((u-firstCurveU)/Math.max(.001,lastCurveU-firstCurveU),0,1);
+ const mountBounds=v38CanardBounds(car,mark,parts,"mount"),edgeBounds=v38CanardBounds(car,mark,parts,"edge");
  const fairPts=manualPts?(()=>{
-  const p0=rail[0].q.clone(),p3=rail.at(-1).q.clone();let aa=0,ab=0,bb=0,ap=hA(0,0,0),bp=hA(0,0,0);
+  const p0=rail[0].q.clone(),p3=rail.at(-1).q.clone(),prior=v38BezierSubcurve(manualPts,firstCurveU,lastCurveU);
+  const delta0=p0.clone().sub(prior[0]),delta3=p3.clone().sub(prior[3]);
+  prior[1].addScaledVector(delta0,2/3).addScaledVector(delta3,1/3);
+  prior[2].addScaledVector(delta0,1/3).addScaledVector(delta3,2/3);
+  let aa=0,ab=0,bb=0,ap=hA(0,0,0),bp=hA(0,0,0);
   for(const r of rail){const u=normalizeCurveU(r.u),v=1-u,a=3*v*v*u,b=3*v*u*u,w=r.kind==="span"?.12:1;
    const target=r.q.clone().addScaledVector(p0,-v*v*v).addScaledVector(p3,-u*u*u);
    aa+=w*a*a;ab+=w*a*b;bb+=w*b*b;ap.addScaledVector(target,w*a);bp.addScaledVector(target,w*b)
   }
-  const det=aa*bb-ab*ab;if(Math.abs(det)<1e-9)return manualPts;
-  return [p0,ap.clone().multiplyScalar(bb).addScaledVector(bp,-ab).multiplyScalar(1/det),bp.clone().multiplyScalar(aa).addScaledVector(ap,-ab).multiplyScalar(1/det),p3]
+  const lambda=Math.max(.001,(aa+bb)*.08);aa+=lambda;bb+=lambda;ap.addScaledVector(prior[1],lambda);bp.addScaledVector(prior[2],lambda);
+  const det=aa*bb-ab*ab;
+  const c1=Math.abs(det)<1e-9?prior[1]:ap.clone().multiplyScalar(bb).addScaledVector(bp,-ab).multiplyScalar(1/det),
+    c2=Math.abs(det)<1e-9?prior[2]:bp.clone().multiplyScalar(aa).addScaledVector(ap,-ab).multiplyScalar(1/det);
+  const arc=rail.reduce((n,r,i)=>n+(i?r.q.distanceTo(rail[i-1].q):0),0),maxTangent=Math.max(.035,Math.min(mountBounds.maxSpan,Math.max(p0.distanceTo(p3)*1.2,arc*.8)));
+  const tangent=(p,end)=>{const v=p.clone().sub(end);if(v.length()>maxTangent)v.setLength(maxTangent);return v38LimitVector(end.clone().add(v),mountBounds,side)};
+  return [p0,tangent(c1,p0),tangent(c2,p3),p3];
  })():null;
  const scalarBezier=(values,u)=>{const v=1-u;return values[0]*v*v*v+3*values[1]*v*v*u+3*values[2]*v*u*u+values[3]*u*u*u};
  const rollAt=u=>Oo(scalarBezier(custom.mountRoll,u));
  const planNormal=u=>{let d=v33Bezier(fairPts,Math.min(1,u+.01)).sub(v33Bezier(fairPts,Math.max(0,u-.01))),n=hA(-side*d.z,0,side*d.x).normalize();if(n.x*side<0)n.negate();if(n.lengthSq()<.1)n.set(side,0,0);return n};
- const tipCurve=manualPts?(custom.edgeCurve?custom.edgeCurve.map(p=>hA(side*p[0],p[1],p[2])):fairPts.map((p,i)=>{const u=i/3,n=planNormal(u),roll=Oo(custom.mountRoll[i]),span=width*[.06,1,1,.08][i];return p.clone().addScaledVector(n,.008+span*Math.cos(roll)).add(hA(0,span*Math.sin(roll),0))})):null;
+ const tipCurve=manualPts?(()=>{
+  const pts=custom.edgeCurve?v38BezierSubcurve(custom.edgeCurve.map(p=>hA(side*p[0],p[1],p[2])),firstCurveU,lastCurveU):fairPts.map((p,i)=>{const u=i/3,n=planNormal(u),roll=Oo(custom.mountRoll[i]),span=width*[.06,1,1,.08][i];return p.clone().addScaledVector(n,.008+span*Math.cos(roll)).add(hA(0,span*Math.sin(roll),0))});
+  return pts.map((p,i)=>v38LimitVector(p,edgeBounds,side,fairPts[i]));
+ })():null;
  const linear=custom&&!chosen.manual?Array.from({length:7},(_,i)=>{
   const u=i/6,root=at(u).q,front=fittedSection(u,1,false),back=fittedSection(u,1,true);
   front.y=Math.max(front.y,back.y+thickness);back.copy(front).y-=thickness;
@@ -9001,6 +9069,7 @@ function fittedFrontCanard(car,mark,parts,r,side,slot,p,Q,railOnly=false){
    const ext=v32StationValue(custom.width,u)*.001;
    end.addScaledVector(n,Math.cos(roll)*ext).y+=Math.sin(roll)*ext+v32StationValue(custom.rise,u)*.001;
    end.z-=v32StationValue(custom.rearward,u)*.001+($A(custom.sweep)-.055)*.23*w;
+   end.copy(v38LimitVector(end,edgeBounds,side,base));
    const a=base.clone().lerp(end,t),tangent=v33Bezier(fairPts,Math.min(1,w+.01)).sub(v33Bezier(fairPts,Math.max(0,w-.01))),span=end.clone().sub(base);
    const thickNormal=tangent.clone().cross(span).normalize();if(thickNormal.y<0)thickNormal.negate();if(thickNormal.lengthSq()<.1)thickNormal.set(0,1,0);
    // Explicit attack and cross-section controls only; no per-vertex host relief.
@@ -10966,8 +11035,22 @@ function v33InitCurve(){
  else {const x=CA.bodyW/2,y=Math.max(.05,(ZQ?.fy||.25)+.04),z=CA.max.z; b.mountCurve=[[x*.2,y,z-.03],[x*.7,y,z-.03],[x,y,z-.25],[x,y+.12,z-.5]]}
  v32SyncMirror();UB();Jl();
 }
-function v33Bounds(){
- return {x:Math.max(.25,Math.max(Math.abs(CA.min.x),Math.abs(CA.max.x))*1.38),z0:Math.max(CA.min.z,(ZQ?.fZ??CA.max.z-.9)-.3),z1:CA.max.z+.45,y0:Math.max(0,CA.min.y),y1:Math.max(.65,CA.H*.78)};
+let v38BoundNote="";
+function v33Bounds(target=v33Target){return v38CanardBounds(CA,ZQ,aQ,target)}
+function v38SetHandle(blade,target,index,requested,axes=[0,1,2],bounds=v33Bounds(target)){
+ const collection=target==="edge"?blade.edgeCurve:blade.mountCurve;if(!collection?.[index])return;
+ const next=v38ClampCanardPoint(requested,bounds,target==="edge"?blade.mountCurve?.[index]:null,axes);
+ const limited=next.some((v,j)=>Math.abs(v-requested[j])>.0001);
+ collection[index].splice(0,3,...next);
+ v38BoundNote=limited?"Front aero workspace limit reached. The centerline and full lip-to-fender sweep remain available.":"";
+}
+function v38RepairHandles(blade){
+ const clamped=v38CanardCurves(blade,CA,ZQ,aQ);let fixed=0;
+ for(const k of ["mountCurve","edgeCurve"])if(blade[k]&&clamped[k]){
+  for(let i=0;i<4;i++)if(blade[k][i].some((v,j)=>Math.abs(v-clamped[k][i][j])>.0001))fixed++;
+  blade[k]=clamped[k];
+ }
+ if(fixed){v38BoundNote=fixed+" saved handles were outside this vehicle’s front aero workspace and have been brought back into range.";v32SyncMirror();}
 }
 function v33HideCurve(){
  const p=DA("v33CurvePanel");if(p)p.style.display="none";const g=DA("v32Graph");if(g)g.style.display="";
@@ -10980,10 +11063,11 @@ function v33CurveGraph(){
  for(const id of ["v32Station","v32StationNumber","v32StationLabel","v32GraphHint","v32ResetCurve"]){const e=DA(id);if(e)(id==="v32Station"||id==="v32StationNumber"?e.closest(".row"):e).style.display="none"}
  if(!b.mountCurve){panel.innerHTML='<button class="primary" id="v33Activate" style="width:100%">Draw S-curve mount</button>';DA("v33Activate").onclick=()=>{v33InitCurve();mC()};return}
  if(v33Target==="edge"&&!b.edgeCurve)v33InitEdge();
+ v38RepairHandles(b);
  const bounds=v33Bounds(),x=n=>24+252*n/bounds.x,z=n=>18+140*(bounds.z1-n)/(bounds.z1-bounds.z0),y=n=>18+140*(bounds.y1-n)/(bounds.y1-bounds.y0),map=p=>[x(p[0]),v33Projection==="front"?y(p[1]):z(p[2])];
  const xy=v33Points(b).map(map),mountXY=b.mountCurve.map(map),edgeXY=b.edgeCurve?.map(map);
  if(!DA("v33CurveGraph")){
-  panel.innerHTML='<p class="hint">Connect two S-curves to make a sheet: mounting rail and free edge. Drag endpoints and tangent handles in either front or top view.</p><div class="v32buttonrow"><button id="v33MountRail">Mounting rail</button><button id="v33FreeEdge">Free edge</button></div><div class="v32buttonrow"><button id="v33FrontGraph">Front profile</button><button id="v33PlanGraph">Top profile</button></div><svg id="v33CurveGraph" viewBox="0 0 300 185" style="width:100%;background:#11171d;border:1px solid #39434d;border-radius:7px;touch-action:none" aria-label="Four S-curve mounting handles"></svg><div class="row"><label>Selected point</label><select id="v33Point"><option value="0">Nose endpoint</option><option value="1">Nose tangent</option><option value="2">Fender tangent</option><option value="3">Fender endpoint</option></select></div><div class="row"><label>From center (mm)</label><input id="v33X" type="number" min="0" step="5" style="width:86px"></div><div class="row"><label>Height (mm)</label><input id="v33Y" type="number" step="5" style="width:86px"></div><div class="row"><label>Longitudinal Z (mm)</label><input id="v33Z" type="number" step="5" style="width:86px"></div><div class="row"><label>Blade roll (°)</label><input id="v33Roll" type="number" min="-30" max="105" step="5" style="width:86px"></div><p class="hint">0° flat on the lip; 90° vertical at the fender. Each S-curve handle controls its own roll.</p><div class="v32buttonrow"><button id="v33Lip">Snap to lip</button><button id="v33Bumper">Snap to bumper</button><button id="v33Fender">Snap to fender</button></div><div class="v32buttonrow"><button id="v33Top">Top view</button></div><div class="v32buttonrow"><button id="v33Auto">Use automatic mount</button><button id="v33AutoEdge">Auto edge</button></div><div class="row"><label>Outer support plate</label><input id="v33Support" type="checkbox"></div>';
+  panel.innerHTML='<p class="hint">Connect two S-curves to make a sheet: mounting rail and free edge. Drag endpoints and tangent handles in either front or top view.</p><div class="v32buttonrow"><button id="v33MountRail">Mounting rail</button><button id="v33FreeEdge">Free edge</button></div><div class="v32buttonrow"><button id="v33FrontGraph">Front profile</button><button id="v33PlanGraph">Top profile</button></div><svg id="v33CurveGraph" viewBox="0 0 300 185" style="width:100%;background:#11171d;border:1px solid #39434d;border-radius:7px;touch-action:none" aria-label="Four S-curve mounting handles"></svg><div class="row"><label>Selected point</label><select id="v33Point"><option value="0">Nose endpoint</option><option value="1">Nose tangent</option><option value="2">Fender tangent</option><option value="3">Fender endpoint</option></select></div><div class="row"><label>From center (mm)</label><input id="v33X" type="number" min="0" step="5" style="width:86px"></div><div class="row"><label>Height (mm)</label><input id="v33Y" type="number" step="5" style="width:86px"></div><div class="row"><label>Longitudinal Z (mm)</label><input id="v33Z" type="number" step="5" style="width:86px"></div><div class="row"><label>Blade roll (°)</label><input id="v33Roll" type="number" min="-30" max="105" step="5" style="width:86px"></div><p class="hint">0° flat on the lip; 90° vertical at the fender. Each S-curve handle controls its own roll.</p><p class="hint" id="v38BoundNote" style="color:#e7b27d"></p><div class="v32buttonrow"><button id="v33Lip">Snap to lip</button><button id="v33Bumper">Snap to bumper</button><button id="v33Fender">Snap to fender</button></div><div class="v32buttonrow"><button id="v33Top">Top view</button></div><div class="v32buttonrow"><button id="v33Auto">Use automatic mount</button><button id="v33AutoEdge">Auto edge</button></div><div class="row"><label>Outer support plate</label><input id="v33Support" type="checkbox"></div>';
   DA("v33MountRail").onclick=()=>{v33Target="mount";v33CurveGraph();pP=true};
   DA("v33FreeEdge").onclick=()=>{v33InitEdge();v33Target="edge";v33CurveGraph();pP=true};
   DA("v33FrontGraph").onclick=()=>{v33Projection="front";v33CurveGraph();$o("front");pP=true};
@@ -10992,11 +11076,15 @@ function v33CurveGraph(){
   DA("v33AutoEdge").onclick=()=>{v32Selected().edgeCurve=null;v33Target="mount";v32NeedUpdate(true)};
   const svg=DA("v33CurveGraph");
   svg.onpointerdown=e=>{const t=e.target.closest("[data-bezier]");if(!t)return;v33Point=+t.dataset.bezier;v33Drag={source:"graph",i:v33Point};svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault()};
-  svg.onpointermove=e=>{if(v33Drag?.source!=="graph")return;const rect=svg.getBoundingClientRect(),B=v33Bounds(),x=(e.clientX-rect.left)*300/rect.width,z=(e.clientY-rect.top)*185/rect.height,a=v33Points()[v33Drag.i];a[0]=kA((x-24)/252*B.x,0,B.x);if(v33Projection==="front")a[1]=kA(B.y1-(z-18)/140*(B.y1-B.y0),B.y0,B.y1);else a[2]=kA(B.z1-(z-18)/140*(B.z1-B.z0),B.z0,B.z1);v32NeedUpdate()};
+  svg.onpointermove=e=>{if(v33Drag?.source!=="graph")return;const rect=svg.getBoundingClientRect(),B=v33Bounds(),x=(e.clientX-rect.left)*300/rect.width,z=(e.clientY-rect.top)*185/rect.height,blade=v32Selected(),a=v33Points()[v33Drag.i].slice();
+   a[0]=(x-24)/252*B.x;
+   if(v33Projection==="front")a[1]=B.y1-(z-18)/140*(B.y1-B.y0);else a[2]=B.z1-(z-18)/140*(B.z1-B.z0);
+   v38SetHandle(blade,v33Target,v33Drag.i,a,v33Projection==="front"?[0,1]:[0,2],B);v32NeedUpdate()
+  };
   const end=()=>{if(v33Drag?.source==="graph"){v33Drag=null;UB();Jl();v33CurveGraph()}};
   svg.onpointerup=end;svg.onpointercancel=end;
   DA("v33Point").onchange=e=>{v33Point=+e.target.value;v33CurveGraph();pP=true};
-  ["v33X","v33Y","v33Z"].forEach((id,i)=>{const el=DA(id);el.oninput=()=>{if(el.value===""||!Number.isFinite(+el.value))return;const P=v33Points()[v33Point];P[i]=i===0?kA(+el.value*.001,0,Math.max(2,v33Bounds().x)):kA(+el.value*.001,-10,10);v32NeedUpdate()};el.onchange=()=>{UB();Jl();v33CurveGraph()}});
+  ["v33X","v33Y","v33Z"].forEach((id,i)=>{const el=DA(id);el.oninput=()=>{if(el.value===""||!Number.isFinite(+el.value))return;const a=v33Points()[v33Point].slice();a[i]=+el.value*.001;v38SetHandle(v32Selected(),v33Target,v33Point,a,[i]);v32NeedUpdate()};el.onchange=()=>{el.value=Math.round(v33Points()[v33Point][i]*1000);UB();Jl();v33CurveGraph()}});
   DA("v33Auto").onclick=()=>{v32Selected().mountCurve=null;v32Selected().edgeCurve=null;v33Target="mount";v32SyncMirror();UB();Jl();v33CurveGraph();pP=true};
   DA("v33Roll").oninput=e=>{if(e.target.value!==""&&Number.isFinite(+e.target.value)){v32Selected().mountRoll[v33Point]=kA(+e.target.value,-30,105);v32NeedUpdate()}};
   DA("v33Roll").onchange=()=>{UB();Jl();v33CurveGraph()};
@@ -11007,7 +11095,7 @@ function v33CurveGraph(){
     const g=part.group.children[0]?.geometry;if(!g)continue;
     const copy=g.clone(),bvh=new CA.body.bvh.constructor(copy);const hit=bvh.closestPointToPoint(q);if(hit&&hit.point.x*sgn>=-.002&&(!best||hit.distance<best.distance))best={point:hit.point.clone(),distance:hit.distance};copy.dispose()
    }
-   if(!best){qQ("Enable a "+label+" first.");return}a.splice(0,3,Math.abs(best.point.x),best.point.y,best.point.z);v32NeedUpdate(true)
+   if(!best){qQ("Enable a "+label+" first.");return}v38SetHandle(v32Selected(),v33Target,v33Point,[Math.abs(best.point.x),best.point.y,best.point.z]);v32NeedUpdate(true)
   };
   DA("v33Lip").onclick=()=>snap("splitter","front lower lip");
   DA("v33Bumper").onclick=()=>snap("frontBumper","front bumper");
@@ -11023,7 +11111,9 @@ function v33CurveGraph(){
  '<path d="M'+xy[0].join(",")+' C'+xy[1].join(",")+' '+xy[2].join(",")+' '+xy[3].join(",")+'" fill="none" stroke="#ffa971" stroke-width="3"/><path d="M'+xy[0].join(",")+' L'+xy[1].join(",")+' M'+xy[2].join(",")+' L'+xy[3].join(",")+'" stroke="#e5b08a" stroke-dasharray="4 4" fill="none"/>'+
  xy.map((p,i)=>'<circle data-bezier="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(v33Point===i?8:6)+'" stroke="#ffe1cc" fill="'+(i===0||i===3?"#ffae70":"#546a7b")+'" style="cursor:grab"/><text x="'+(p[0]+10)+'" y="'+(p[1]-8)+'" fill="#ffe1cc" font-size="11">'+(i+1)+'</text>').join("");
  DA("v33Point").value=v33Point;if(document.activeElement!==DA("v33Roll"))DA("v33Roll").value=Math.round(b.mountRoll[v33Point]);
- ["v33X","v33Y","v33Z"].forEach((id,i)=>{const e=DA(id);if(document.activeElement!==e)e.value=Math.round(v33Points(b)[v33Point][i]*1000)});
+ const limits=[[0,bounds.x],[bounds.y0,bounds.y1],[bounds.z0,bounds.z1]];
+ ["v33X","v33Y","v33Z"].forEach((id,i)=>{const e=DA(id);e.min=Math.round(limits[i][0]*1000);e.max=Math.round(limits[i][1]*1000);if(document.activeElement!==e)e.value=Math.round(v33Points(b)[v33Point][i]*1000)});
+ if(DA("v38BoundNote"))DA("v38BoundNote").textContent=v38BoundNote;
 }
 function v33CurveOverlay(){
  DA("v32ViewportEditor")?.remove();
@@ -11032,8 +11122,34 @@ function v33CurveOverlay(){
  let svg=DA("v33MountOverlay");
  if(!svg){
   svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="v33MountOverlay";Object.assign(svg.style,{position:"absolute",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"3",touchAction:"none"});vp.append(svg);
-  svg.addEventListener("pointerdown",e=>{const node=e.target.closest("[data-curve3d]");if(!node)return;v33Point=+node.dataset.curve3d;v33Drag={source:"view",i:v33Point};pC.enabled=false;svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault();e.stopPropagation()});
-  svg.addEventListener("pointermove",e=>{if(v33Drag?.source!=="view")return;const rect=svg.getBoundingClientRect(),ray=new Kw();ray.setFromCamera(new AA(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),uB);const a=v33Points()[v33Drag.i],v=ray.ray,front=v33Projection==="front",axis=front?"z":"y";if(Math.abs(v.direction[axis])<.035)return;const t=(a[front?2:1]-v.origin[axis])/v.direction[axis];if(t<0)return;const q=v.origin.clone().addScaledVector(v.direction,t),sgn=v32UI.side==="L"?-1:1,B=v33Bounds();a[0]=kA(q.x*sgn,0,B.x);if(front)a[1]=kA(q.y,B.y0,B.y1);else a[2]=kA(q.z,B.z0,B.z1);v32NeedUpdate()});
+  svg.addEventListener("pointerdown",e=>{
+   const node=e.target.closest("[data-curve3d]");if(!node)return;v33Point=+node.dataset.curve3d;
+   const rect=svg.getBoundingClientRect(),front=v33Projection==="front",axis=front?"z":"y",locked=front?2:1,sgn=v32UI.side==="L"?-1:1,point=v33Points()[v33Point].slice(),ray=new Kw();
+   ray.setFromCamera(new AA(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),uB);
+   const d=ray.ray.direction[axis],t=Math.abs(d)>.08?(point[locked]-ray.ray.origin[axis])/d:-1;
+   const q=t>0?ray.ray.origin.clone().addScaledVector(ray.ray.direction,t):null;
+   const world=hA(point[0]*sgn,point[1],point[2]),screen=v=>{const a=v.clone().project(uB);return [(a.x+1)*rect.width*.5,(1-a.y)*rect.height*.5]},origin=screen(world);
+   const x=screen(world.clone().add(hA(sgn*.1,0,0))),other=screen(world.clone().add(front?hA(0,.1,0):hA(0,0,.1)));
+   const J=[(x[0]-origin[0])*10,(x[1]-origin[1])*10,(other[0]-origin[0])*10,(other[1]-origin[1])*10];
+   v33Drag={source:"view",i:v33Point,front,axis,locked,plane:point[locked],sgn,offset:q?[point[0]-q.x*sgn,point[1]-q.y,point[2]-q.z]:null,bounds:v33Bounds(),target:v33Target,initial:point,cursor:[e.clientX,e.clientY],J};
+   pC.enabled=false;svg.setPointerCapture(e.pointerId);v33CurveGraph();pP=true;e.preventDefault();e.stopPropagation()
+  });
+  svg.addEventListener("pointermove",e=>{
+   const drag=v33Drag;if(drag?.source!=="view")return;
+   const rect=svg.getBoundingClientRect(),ray=new Kw();ray.setFromCamera(new AA(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),uB);
+   const v=ray.ray,t=Math.abs(v.direction[drag.axis])>.08?(drag.plane-v.origin[drag.axis])/v.direction[drag.axis]:-1,a=drag.initial.slice();
+   if(t>0&&drag.offset){
+    const q=v.origin.clone().addScaledVector(v.direction,t);a[0]=q.x*drag.sgn+drag.offset[0];a[drag.front?1:2]=q[drag.front?"y":"z"]+drag.offset[drag.front?1:2];
+   }else{
+    // Edge-on camera fallback: solve a damped screen-space displacement
+    // along the two editable world axes. An invisible axis cannot explode
+    // into an arbitrarily long ray intersection.
+    const [x,y,z,w]=drag.J,dx=e.clientX-drag.cursor[0],dy=e.clientY-drag.cursor[1],reg=25;
+    const aa=x*x+y*y+reg,bb=z*z+w*w+reg,ab=x*z+y*w,rx=x*dx+y*dy,ry=z*dx+w*dy,det=aa*bb-ab*ab;
+    a[0]+=(bb*rx-ab*ry)/det;a[drag.front?1:2]+=(aa*ry-ab*rx)/det;
+   }
+   v38SetHandle(v32Selected(),drag.target,drag.i,a,drag.front?[0,1]:[0,2],drag.bounds);v32NeedUpdate()
+  });
   const end=()=>{if(v33Drag?.source==="view"){v33Drag=null;pC.enabled=true;UB();Jl();pP=true}};svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);svg.addEventListener("lostpointercapture",end)
  }
  const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;svg.setAttribute("viewBox","0 0 "+w+" "+h);
@@ -11168,7 +11284,7 @@ function v32BindHandles(svg){
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish)
 }
 
-window.__bodylab={trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
+window.__bodylab={canardBounds:(role="mount")=>v38CanardBounds(CA,ZQ,aQ,role),trace:{model:(key,p)=>v36TraceModel(key,p,ZQ,IQ),guide:key=>v36OpenPath(key,CA.v13AutoZones?.[key],ZQ),pending:()=>v26Pending(),validate:(key,p)=>v13Validate(key,p,CA,ZQ,IQ)},canardEditor:{pending:v26Pending},diagnosticFocus:v31FocusIssue,inspectClear:v31ClearIssue,inspectArea:v31Region,get state(){return{p:YD(IQ),landmarks:YD(ZQ),metrics:CA?{L:CA.L,W:CA.W,H:CA.H,parts:aQ.map(P=>({id:P.id,family:P.family,coverage:P.coverage,triangles:P.triangles,box:P.box.min.toArray().concat(P.box.max.toArray())}))}:null,frame:hD}},renderer:BC,scan:()=>CA,parts:()=>aQ,glb:_8,exportAll:Qc,exportDemo:Ol,loadModel:_o,importFile:Bc,build:iP,scene:vP,source:()=>sP,alignment:{get state(){return YD(ag)},flip:v11Flip},wheelFitment:{settings:wfSettings,refresh:wfRefresh,stock:wfScanStock,slots:()=>WF.slots,import: wfImport,manifest:wfManifest,exportOne:wfExportOne,exportZip:wfExportZip}};
 /*! Bundled license information:
 
 three/build/three.core.js:

@@ -1,0 +1,5 @@
+# Vehicle-relative canard work area
+
+The existing editor accepted mounting and edge coordinates tens of meters from the vehicle. The fitted S-curve also used an unregularized least-squares fit and unstable grazing-angle ray-plane dragging. Bounds now come from calibrated front aero surfaces, with centerline X=0 allowed and free-edge extension tied to each root station. Numeric, graph, 3D, snap, persisted and solver paths share the same bounds. Existing canards remain opt-in. Fitted tangent lengths and near-singular fitting are bounded; the 3D drag plane is frozen and grazing directions use a damped screen-space fallback.
+
+Browser test on built-in BMW: fresh spawn zero canards, 50,000 mm and ±80,000–90,000 mm entries bounded, X=0 accepted, graph and 3D extreme drag bounded, two mirrored blades generated, zero console errors or warnings. This is a placement correction, not a guarantee of collision-free or structurally safe geometry. Existing Body Lab fit-engine changes are kept separate on their review branch.
