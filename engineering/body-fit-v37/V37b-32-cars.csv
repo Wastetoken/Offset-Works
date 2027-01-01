@@ -1,0 +1,33 @@
+vehicle,baseline_fenders,v37b_fenders,baseline_failing_contact_samples,v37b_failing_contact_samples,baseline_max_gap_mm,v37b_max_gap_mm,baseline_fit_warnings,v37b_fit_warnings_including_new_checks,v37b_unchecked_shells,v37b_blocked_cuts,v37b_measured_tires,v37b_canards
+BMW 850i.glb,4,4,222,10,37.51,6.1,5,6,0,0,True,0
+BMW E30.glb,4,4,48,16,19.46,7.39,5,15,0,0,True,0
+BMW E46.glb,4,4,83,8,30.74,8.85,6,8,0,2,True,0
+Cadillac CT5-V Blackwing.glb,4,4,44,16,28.41,28.34,5,7,0,2,True,0
+Chevrolet Chevelle 454.glb,4,4,20,10,29.26,6.92,7,12,0,0,True,0
+Chevrolet Corvette C6.glb,4,4,226,12,50.1,11.76,4,8,0,2,True,0
+Datsun 240Z.glb,4,4,52,8,29.28,22.46,7,12,0,0,True,0
+Datsun 620 Widebody Unlock.glb,2,4,70,10,57.9,18.34,6,6,0,0,True,0
+Dodge Viper GTS.glb,4,4,193,34,88.51,78.28,5,2,0,0,True,0
+Ford Mustang GT '18.glb,4,4,108,22,48.1,35.57,6,5,0,0,True,0
+Ford Mustang GT.glb,4,4,72,8,33.85,7.24,5,4,0,0,True,0
+Ford Mustang Shelby GT 500.glb,4,4,97,26,51.25,65.43,5,3,0,0,True,0
+Infiniti G35.glb,4,4,102,7,112.4,43.38,4,3,0,0,True,0
+Mazda RX-7 FB Widebody Unlock.glb,4,4,13,0,9.34,2.58,3,4,0,0,True,0
+Mazda RX-7 FC3S.glb,4,4,196,14,32.43,8.36,4,8,0,0,True,0
+Mazda RX-7 FD.glb,4,4,168,13,28.71,8.67,4,6,0,2,True,0
+Nissan 180sx Type X RPS13.glb,2,4,246,5,124.52,5.01,4,5,0,0,True,0
+Nissan 350Z.glb,4,4,227,24,70.71,24.61,6,7,0,0,True,0
+Nissan 370Z.glb,4,4,46,37,19.87,73.12,4,4,0,0,True,0
+Nissan Onevia Unlock.glb,2,4,4,1,8.99,3.26,6,2,0,0,True,0
+Nissan S15 Spec-R.glb,4,4,52,3,24.93,9.52,4,2,0,0,True,0
+Nissan Sileighty Unlock.glb,4,4,6,2,7.47,3.65,7,3,0,0,True,0
+Nissan Silvia S13.glb,4,4,12,12,8.13,8.34,5,4,0,0,True,0
+Nissan Silvia S14.glb,4,4,34,5,11.06,3.69,8,9,0,0,True,0
+Nissan Strawberry Unlock.glb,2,4,216,4,125.65,3.1,5,3,0,0,True,0
+Porsche 911 964 Carrera 4.glb,4,4,110,8,57.89,9.49,5,4,0,0,True,0
+Toyota Chaser.glb,4,4,16,0,19.56,2.16,6,3,0,2,False,0
+Toyota Corolla AE86.glb,4,4,72,41,31.97,38.82,5,5,0,0,True,0
+Toyota GR86.glb,4,4,214,8,53.87,4.36,5,5,0,0,True,0
+Toyota Supra GR.glb,4,4,144,35,71.44,66.89,6,7,0,2,True,0
+Toyota Supra MKIV.glb,4,4,38,0,5.59,2.88,4,1,0,0,True,0
+Toyoto Crown.glb,4,4,12,21,6.87,12.86,6,6,0,0,True,0

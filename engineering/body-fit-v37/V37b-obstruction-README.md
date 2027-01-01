@@ -1,0 +1,11 @@
+# V37b review: obstruction-only fascia clearance
+Parent V37 review has the merged wheel detector and shared fitting fixes. This exact second revision adds a separate obstruction-only pass for opaque geometry that is not a mounting surface. It clips triangles only in the actual replacement fascia's projected triangular footprint and forward of its local depth plane; no broad chassis deletion. Original data remains reversible. The exact clip broad phase indexes all possible candidate regions in 3D cells and preserves operation order. Named glass/lenses/wheels/brakes/exhaust excluded. A light-bucket plastic material was also clipped inside the fascia volume on Strawberry; inspect light housing protection before any production release.
+
+Actual camera ray diagnosis on Strawberry: black patch primarily from original NM_Chassis and NM_Opaque_PlasticRoughBlack materials, not the new fascia. The V37b screenshot shows the large black protrusion removed without changing the fitted fender gap (3.1 mm), but smaller surface artifacts and 3 fit warnings remain. Still not production ready.
+
+Exact browser tests:
+- 32 actual cars, V Wide: 128/128 fenders, 420 failed >3 mm contact samples (same as V37, versus 3163 V36), 179 warnings including new checks, 0 unchecked shell booleans, 12 blocked seam cuts, no automatic canards, no page errors.
+- 14 factory presets on embedded BMW: 56/56 fenders, 85 failed contact samples, 53 fit warnings, 1 preset zero warnings, 0 unchecked shell booleans.
+- Standalone actual slider edit from 70 to 80 mm; worker completion; rear open trace edited to 30 markers and applied. No browser errors or console warnings; imported Strawberry and exported actual 13,305,376-byte GLB. Independent reimport: 92 primitives with positions/normals/UVs, 434,422 triangles, no nonfinite vertices, six main fender/fascia shells watertight with consistent winding after merging position duplicates.
+- Not the complete 448-combination test; no claim that arbitrary imports or manufacturing safety are proven.
+Baseline stable V36; no main production publication. Outliers include front Viper, Shelby, GR Supra and rear 370Z where visible/hidden mount station still lacks a continuous host contact. Continue surface-section path and seam fitting.

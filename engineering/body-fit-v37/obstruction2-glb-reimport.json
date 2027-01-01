@@ -1,0 +1,58 @@
+{
+  "valid_header": true,
+  "geometries": 92,
+  "nodes": 92,
+  "triangles": 434422,
+  "nonfinite": 0,
+  "primitives_with_positions_normals_uvs": 92,
+  "source_frame_bounds": [
+    [
+      -3.9617998825359693,
+      0.2584880923878451,
+      -9.426089634515495
+    ],
+    [
+      3.9054715451842705,
+      5.301192887520629,
+      9.166885480071608
+    ]
+  ],
+  "primary": [
+    {
+      "name": "Rear_Bumper_Fascia_shell",
+      "watertight": true,
+      "winding": true,
+      "triangles": 34376
+    },
+    {
+      "name": "Front_Bumper_Fascia_shell",
+      "watertight": true,
+      "winding": true,
+      "triangles": 30686
+    },
+    {
+      "name": "Rear_Fender_R_Full_Panel_shell",
+      "watertight": true,
+      "winding": true,
+      "triangles": 40848
+    },
+    {
+      "name": "Rear_Fender_L_Full_Panel_shell",
+      "watertight": true,
+      "winding": true,
+      "triangles": 40840
+    },
+    {
+      "name": "Front_Fender_R_Full_Panel_shell",
+      "watertight": true,
+      "winding": true,
+      "triangles": 29728
+    },
+    {
+      "name": "Front_Fender_L_Full_Panel_shell",
+      "watertight": true,
+      "winding": true,
+      "triangles": 29426
+    }
+  ]
+}

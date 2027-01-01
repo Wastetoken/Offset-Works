@@ -1,0 +1,72 @@
+{
+  "slider": {
+    "before": "70",
+    "after": "80",
+    "recipe": 80,
+    "status": "△ 4 fit warnings · inspect Parts"
+  },
+  "traceGuide": {
+    "length": 31,
+    "first": [
+      -0.7550090822052969,
+      0.3556522560915588
+    ],
+    "last": [
+      -2.0008840506271817,
+      0.4503906523653476
+    ],
+    "validate": ""
+  },
+  "traceApplied": {
+    "points": 30,
+    "status": "△ 4 fit warnings · inspect Parts",
+    "parts": 88
+  },
+  "str": {
+    "state": {
+      "fZ": 1.5931293309673538,
+      "rZ": -1.4517968830040964,
+      "fy": 0.3772208139534176,
+      "ry": 0.3772217364025201,
+      "fr": 0.37803325350788286,
+      "rr": 0.37803327281090837,
+      "fArch": 0.39003325350788287,
+      "rArch": 0.3900332728109084,
+      "doorF": 1.222597740134865,
+      "doorR": -1.0812652738337334,
+      "hoodZ": 2.505329279911816,
+      "trunkZ": -2.3716109598560404,
+      "fB": 0.1845282764222404,
+      "rB": 0.32852827642224053,
+      "skirtY": 0.1601886594395203,
+      "mode": "Bilateral tire outlines",
+      "confidence": 0.96,
+      "doors": 0,
+      "hood": 1,
+      "trunk": 0
+    },
+    "tire": [
+      {
+        "z": 1.5931293309673538,
+        "y": 0.3772208139534176,
+        "radius": 0.37803325350788286
+      },
+      {
+        "z": -1.4517968830040964,
+        "y": 0.3772217364025201,
+        "radius": 0.37803327281090837
+      }
+    ],
+    "warnings": [
+      "2 unsupported mounting spans; inspect red points.",
+      "2 contact samples over 3 mm. Largest gap 3.1 mm. Check outline and placement.",
+      "2 contact samples over 3 mm. Largest gap 3.1 mm. Check outline and placement."
+    ],
+    "parts": 86,
+    "solid": [],
+    "car": "Nissan Strawberry Unlock"
+  },
+  "exportBytes": 13305376,
+  "errors": [],
+  "consoleWarnings": []
+}

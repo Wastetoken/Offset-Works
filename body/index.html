@@ -8108,11 +8108,34 @@ function v37ClipDebris(indices,groups,world,extras,rec,originalCount){
  for(const [start,count,material] of groups){const base=out.length;for(let j=start;j<start+count;j+=3)if(!drop.has(root(j/3)))out.push(indices[j],indices[j+1],indices[j+2]);if(out.length>base)outGroups.push([base,out.length-base,material])}
  return {indices:out,groups:outGroups,removed:drop.size};
 }
+// Broad phase for exact triangle/prism clipping. Every possible region
+// remains in original order; a large triangle/region falls back to the
+// existing complete scan. This reduces the cost of detailed fascia cuts.
+function v37CutRegionIndex(regions,box){
+ if(regions.length<18)return ()=>regions;
+ const size=.14,bins=new Map(),wide=[];
+ const grid=(x,y,z)=>x+":"+y+":"+z;
+ const limits=(lo,hi)=>[Math.floor(lo/size),Math.floor(hi/size)];
+ const count=(x,y,z)=>(x[1]-x[0]+1)*(y[1]-y[0]+1)*(z[1]-z[0]+1);
+ for(let i=0;i<regions.length;i++){
+  const r=regions[i],x=limits(Math.max(box.min.x,r.x0??box.min.x),Math.min(box.max.x,r.x1??box.max.x)),y=limits(Math.max(box.min.y,r.y0),Math.min(box.max.y,r.y1)),z=limits(Math.max(box.min.z,r.z0),Math.min(box.max.z,r.z1));
+  if(count(x,y,z)>256){wide.push(i);continue}
+  for(let a=x[0];a<=x[1];a++)for(let b=y[0];b<=y[1];b++)for(let c=z[0];c<=z[1];c++){const k=grid(a,b,c),list=bins.get(k);if(list)list.push(i);else bins.set(k,[i])}
+ }
+ return (x0,x1,y0,y1,z0,z1)=>{
+  const x=limits(x0,x1),y=limits(y0,y1),z=limits(z0,z1);
+  if(count(x,y,z)>80)return regions;
+  const result=new Set(wide);
+  for(let a=x[0];a<=x[1];a++)for(let b=y[0];b<=y[1];b++)for(let c=z[0];c<=z[1];c++)for(const i of bins.get(grid(a,b,c))||[])result.add(i);
+  return [...result].sort((a,b)=>a-b).map(i=>regions[i]);
+ };
+}
 function v6TrimGeometry(rec,regions,removed=null){
  const src=rec.geom,attr=src.attributes,keys=Object.keys(attr).filter(k=>attr[k].itemSize>=1&&attr[k].itemSize<=4),p=attr.position,ix=src.index,n=ix?.count||p.count;
  if(rec.o.isSkinnedMesh||rec.o.isInstancedMesh||Object.values(src.morphAttributes||{}).some(a=>a.length))return null;
- const isPipe=/exhaust|muffler|tailpipe|scarico|auspuff|metal|chrome|chassis/i.test(rec.name+" "+rec.o.material?.name);const relevant=regions.filter(r=>rec.box.max.y>=r.y0&&rec.box.min.y<=r.y1&&rec.box.max.z>=r.z0&&rec.box.min.z<=r.z1&&(r.x0===undefined||rec.box.max.x>=r.x0&&rec.box.min.x<=r.x1)&&(r.kind==="chassisSlot"?true:r.kind==="oldTips"?isPipe:r.axis==="y"?["hood","body"].includes(rec.kind):rec.kind==="hood"?false:r.axis==="z"?((["body","fender","bumper"].includes(rec.kind)||v7BumperSkinDetail(rec)||(r.replaceIntake&&stockIntakeDetail(rec)))&&(r.side>0?rec.box.max.z:-rec.box.min.z)>=r.threshold):(r.side>0?rec.box.max.x:-rec.box.min.x)>=r.threshold));
+ const isPipe=/exhaust|muffler|tailpipe|scarico|auspuff|metal|chrome|chassis/i.test(rec.name+" "+rec.o.material?.name);const relevant=regions.filter(r=>rec.box.max.y>=r.y0&&rec.box.min.y<=r.y1&&rec.box.max.z>=r.z0&&rec.box.min.z<=r.z1&&(r.x0===undefined||rec.box.max.x>=r.x0&&rec.box.min.x<=r.x1)&&(r.kind==="chassisSlot"?true:r.kind==="fascia-obstruction"?(Array.isArray(rec.o.material)?rec.o.material:[rec.o.material]).some(m=>v37ObstructionMaterial(rec,m)):r.kind==="oldTips"?isPipe:r.axis==="y"?["hood","body"].includes(rec.kind):rec.kind==="hood"?false:r.axis==="z"?((["body","fender","bumper"].includes(rec.kind)||v7BumperSkinDetail(rec)||(r.replaceIntake&&stockIntakeDetail(rec)))&&(r.side>0?rec.box.max.z:-rec.box.min.z)>=r.threshold):(r.side>0?rec.box.max.x:-rec.box.min.x)>=r.threshold));
  if(!relevant.length&&!removed?.size)return null;
+ const nearby=v37CutRegionIndex(relevant,rec.box);
  // Transform once. Untouched faces keep their original indices, attributes,
  // normals and material groups. New vertices exist only at clipped boundaries.
  const world=new Float32Array(p.count*3),temp=hA();
@@ -8136,7 +8159,7 @@ function v6TrimGeometry(rec,regions,removed=null){
   const ly=Math.min(ay,by,cy),hy=Math.max(ay,by,cy),lz=Math.min(az,bz,cz),hz=Math.max(az,bz,cz);
   if(rec.wheelRegions&&[[ax,ay,az],[bx,by,bz],[cx,cy,cz]].every(p=>v37InWheel(p,rec.wheelRegions,.004))){indices.push(a,b,c);continue}
   if(hy<ymin||ly>ymax||hz<zmin||lz>zmax){indices.push(a,b,c);continue}
-  const candidates=relevant.filter(r=>hy>=r.y0&&ly<=r.y1&&hz>=r.z0&&lz<=r.z1&&(r.axis==="y"?Math.max(ax,bx,cx)>=r.x0&&Math.min(ax,bx,cx)<=r.x1:r.axis==="z"?(Math.max(ax,bx,cx)>=r.x0&&Math.min(ax,bx,cx)<=r.x1&&Math.max(az*r.side,bz*r.side,cz*r.side)>=r.threshold):Math.max(ax*r.side,bx*r.side,cx*r.side)>=r.threshold));
+  const candidates=nearby(Math.min(ax,bx,cx),Math.max(ax,bx,cx),ly,hy,lz,hz).filter(r=>(r.kind!=="fascia-obstruction"||v37ObstructionMaterial(rec,(Array.isArray(rec.o.material)?rec.o.material:[rec.o.material])[mat]||rec.o.material))&&hy>=r.y0&&ly<=r.y1&&hz>=r.z0&&lz<=r.z1&&(r.axis==="y"?Math.max(ax,bx,cx)>=r.x0&&Math.min(ax,bx,cx)<=r.x1:r.axis==="z"?(Math.max(ax,bx,cx)>=r.x0&&Math.min(ax,bx,cx)<=r.x1&&Math.max(az*r.side,bz*r.side,cz*r.side)>=r.threshold):Math.max(ax*r.side,bx*r.side,cx*r.side)>=r.threshold));
   if(!candidates.length){indices.push(a,b,c);continue}
   let pieces=[[read(a),read(b),read(c)]],altered=false;
   for(const r of candidates){let next=[];for(const pp of pieces){if(r.planes.some(plane=>pp.every(v=>plane[0]*v.p.x+plane[1]*v.p.y+plane[2]*v.p.z+plane[3]<-1e-8))){next.push(pp);continue}let result=v6Subtract(pp,r.planes,mix);if(result.cut){
@@ -8192,7 +8215,7 @@ function v6ApplyCuts(car,enabled){
     changed+=(rec.geom.index?.count||rec.geom.attributes.position.count)/3;
     continue;
   }
-  const eligible=v6CutEligible(rec),intake=stockIntakeDetail(rec)&&regions.some(r=>r.replaceIntake);if(!eligible&&!intake&&!exhaustPart&&!regions.some(r=>r.kind==="oldTips"&&rec.box.min.z<=r.z1&&rec.box.min.y<=r.y1))continue;done.add(rec.o);if(eligible&&regions.some(r=>v7OldAero(rec,r,car))){car.v6Preview.push({obj:rec.o,hidden:true,originalVisible:rec.o.visible});rec.o.visible=false;changed+=(rec.geom.index?.count||rec.geom.attributes.position.count)/3;continue}let cut=v6TrimGeometry(rec,eligible?regions:regions.filter(r=>r.kind==="oldTips"||(intake&&r.replaceIntake)),exhaustPart?.removed);if(cut){car.v6Preview.push({obj:rec.o,original:rec.geom,cut});rec.o.geometry=cut;changed+=cut.userData.v6Clipped}}
+  const eligible=v6CutEligible(rec),intake=stockIntakeDetail(rec)&&regions.some(r=>r.replaceIntake),obstruction=regions.some(r=>r.kind==="fascia-obstruction")&&(Array.isArray(rec.o.material)?rec.o.material:[rec.o.material]).some(m=>v37ObstructionMaterial(rec,m));if(!eligible&&!intake&&!obstruction&&!exhaustPart&&!regions.some(r=>r.kind==="oldTips"&&rec.box.min.z<=r.z1&&rec.box.min.y<=r.y1))continue;done.add(rec.o);if(eligible&&regions.some(r=>v7OldAero(rec,r,car))){car.v6Preview.push({obj:rec.o,hidden:true,originalVisible:rec.o.visible});rec.o.visible=false;changed+=(rec.geom.index?.count||rec.geom.attributes.position.count)/3;continue}let cut=v6TrimGeometry(rec,eligible?regions:regions.filter(r=>r.kind==="oldTips"||(intake&&r.replaceIntake)||(obstruction&&r.kind==="fascia-obstruction")),exhaustPart?.removed);if(cut){car.v6Preview.push({obj:rec.o,original:rec.geom,cut});rec.o.geometry=cut;changed+=cut.userData.v6Clipped}}
  return changed;
 }
 
@@ -8517,11 +8540,46 @@ function v7Grille(add,d,h,dir,p,fit){
  const geo=qn(pieces);for(const g of pieces)g.dispose();
  if(geo)add(name,isCenter?"Recessed radiator and grille":"Recessed corner grille",d.family,(u,v)=>loc(u,v),hA(0,0,dir),d.support,{makeGeometry:N=>{const pos=geo.attributes.position;for(let k=0;k<pos.count;k++){let x=N(hA().fromBufferAttribute(pos,k));pos.setXYZ(k,x.x,x.y,x.z)}geo.computeVertexNormals();return geo},minCoverage:20})
 }
+// Fitting support and visible obstructions are different queries. Black
+// plastic/chassis is not a seat, but may still pass through a replacement
+// fascia. The following clips only the portion forward of the actual
+// replacement surface. Protected glass, lamps, tires, brakes and exhaust
+// are never included.
+function v37ObstructionMaterial(rec,mat){
+ if(rec.wheel||rec.lensCandidate||!mat||mat.opacity<.95||mat.transmission>.06||v34SurfaceMaterial(rec,mat))return false;
+ const label=String(mat.name||"")+" "+String(rec.o?.name||"");
+ return !/glass|window|windshield|windscreen|lamp|head.?light|tail.?light|optic|projector|reflector|mirror|fanali|faro|fari|brake|caliper|rotor|exhaust|tire|tyre|wheel|rim|cockpit|interior|seat|dashboard/i.test(label);
+}
+function v37FasciaObstructionCuts(car,d,dir,u0,u1){
+ // The actual change is a set of small convex projected triangles with a
+ // shallow oblique depth boundary, not a generic box around the corner.
+ const add=points=>{
+  let tri=points.map(p=>p.clone());
+  let area=(tri[1].x-tri[0].x)*(tri[2].y-tri[0].y)-(tri[1].y-tri[0].y)*(tri[2].x-tri[0].x);
+  if(Math.abs(area)<1e-7)return;
+  if(area<0)[tri[1],tri[2]]=[tri[2],tri[1]];
+  const A=tri[0],normal=tri[1].clone().sub(A).cross(tri[2].clone().sub(A)).normalize();
+  if(normal.z*dir<0)normal.negate();
+  if(Math.abs(normal.z)<.09)return;
+  const threshold=Math.min(...tri.map(p=>dir*p.z))-.005;
+  const planes=[[normal.x,normal.y,normal.z,-normal.dot(A)+.004]];
+  for(let j=0;j<3;j++){const a=tri[j],b=tri[(j+1)%3],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1e-6)return;planes.push([-dy/len,dx/len,0,(dy*a.x-dx*a.y)/len])}
+  car.v6Cuts.push({kind:"fascia-obstruction",axis:"z",side:dir,threshold,planes,poly:tri.map(p=>[p.x,p.y]),x0:Math.min(...tri.map(p=>p.x)),x1:Math.max(...tri.map(p=>p.x)),y0:Math.min(...tri.map(p=>p.y)),y1:Math.max(...tri.map(p=>p.y)),z0:dir>0?threshold:car.min.z-.2,z1:dir>0?car.max.z+.2:-threshold});
+ };
+ const nu=Math.max(6,Math.round(20*(u1-u0))),nv=6;
+ for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+  const a=bA(u0+.001,u1-.001,i/nu),b=bA(u0+.001,u1-.001,(i+1)/nu),c=bA(.008,.985,j/nv),e=bA(.008,.985,(j+1)/nv);
+  const p=d.surface(a,c),q=d.surface(b,c),r=d.surface(b,e),s=d.surface(a,e);
+  add([p,q,r]);add([p,r,s]);
+ }
+}
+
 function v7BumperCut(car,d,dir,u0,u1,replaceIntake=false){
  // Source trim is a projected X/Y prism in the bumper zone only. It removes the
  // original lower skin behind the new fascia while retaining lamps, grilles,
  // exhaust, wheels and original source data. Cut stops below the new top seam.
  const target=car.v6Cuts??(car.v6Cuts=[]);
+ v37FasciaObstructionCuts(car,d,dir,u0,u1);
  for(let j=0;j<18;j++){
   const a=bA(u0,u1,j/18),b=bA(u0,u1,(j+1)/18),ta=d.surface(a,1,false),tb=d.surface(b,1,false),ba=d.surface(a,0,false),bb=d.surface(b,0,false);
   const xa=Math.min(ta.x,ba.x),xb=Math.max(tb.x,bb.x);if(xb-xa<.0002)continue;
