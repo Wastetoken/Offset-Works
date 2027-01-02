@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V37 review</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OFFSET WORKS / BodyLab V42</title>
 <style>
 :root{color-scheme:dark;--bg:#111418;--panel:#181c21;--sub:#12161a;--line:#303a44;--line2:#46505a;--type:#e6ebef;--muted:#97a5ae;--accent:#f0a36c;--green:#8dd7bc;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--cyan:#83d4e1}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);font:13px Arial,Helvetica,sans-serif;color:var(--type);overflow:hidden}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:#222931;border:1px solid #39434d;border-radius:4px;padding:8px 10px;transition:.15s;white-space:nowrap}button:hover{background:#313b46;border-color:#657481}button.active{background:#3c2c24;border-color:#c78153;color:#ffc49e}button.primary{background:#e7a174;border:1px solid #f6b48c;color:#181615;font-weight:800}button.primary:hover{background:#ffbf95}button:disabled{opacity:.4;cursor:default}input[type=range]{width:100%;height:16px;accent-color:var(--accent);margin:2px 0}input[type=checkbox]{accent-color:var(--accent)}input[type=number],input[type=text],select{background:#11161a;border:1px solid #3b4650;border-radius:4px;padding:6px;outline:none;min-width:0}input:focus,select:focus{border-color:var(--accent)}input[type=color]{width:48px;height:28px;padding:2px;background:#101418;border:1px solid #43515e;border-radius:4px;cursor:pointer}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#414b56;border-radius:6px}
 #app{display:grid;height:100dvh;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:64px minmax(0,1fr) 30px}header{display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;background:#171c21;border-bottom:1px solid var(--line);z-index:4}.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.mark{width:33px;height:33px;border:2px solid var(--accent);transform:rotate(-18deg);border-radius:7px;position:relative}.mark:before,.mark:after{content:"";height:3px;position:absolute;left:5px;right:5px;top:9px;background:var(--accent);transform:skewY(-18deg)}.mark:after{top:19px;transform:skewY(18deg)}.brand b{font-size:16px;letter-spacing:1.8px;font-weight:900}.brand small{display:block;color:#a7b5be;font-size:10px;letter-spacing:2px;margin-top:3px}.project{display:flex;flex-direction:column;flex:1;min-width:0;padding-left:16px;border-left:1px solid var(--line);line-height:1.3}.project span{font:10px var(--mono);color:var(--muted)}.project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px}.actions{display:flex;gap:6px;align-items:center;flex-shrink:0}.workbench{min-height:0;min-width:0;display:grid;grid-template-columns:304px minmax(0,1fr) 310px;overflow:hidden}.side{min-width:0;min-height:0;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.tabs{display:flex;min-height:43px;border-bottom:1px solid var(--line);background:#151a1e}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;flex:1;color:var(--muted);padding:9px 4px;font-size:11px;letter-spacing:.25px;font-weight:bold}.tabs button.active{background:#242b32;color:var(--type);border-color:var(--accent)}.scroll{overflow:auto;min-height:0;flex:1;padding:14px 14px 25px}.head{font-size:11px;letter-spacing:1.25px;font-weight:bold;color:#bfc8ce;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.head span{color:var(--muted);font:10px var(--mono);letter-spacing:0;text-transform:none}.block{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.control{margin:0 0 12px}.control label{font-size:12px}.lab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.value{display:flex;align-items:center;gap:4px}.value input{font:11px var(--mono);width:63px;text-align:right;padding:4px 5px}.unit{font:10px var(--mono);color:var(--muted);min-width:16px}.control select{width:100%;margin-top:5px}.hint{font-size:11px;line-height:1.48;color:var(--muted);margin:6px 0 12px}.muted{color:var(--muted)}.small{font:10px var(--mono);color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.row label{font-size:12px}.row select{max-width:155px}.pill{font:10px var(--mono);color:var(--muted);border:1px solid #414d59;border-radius:4px;padding:4px 6px}.badge{font:10px var(--mono);color:var(--green);border:1px solid #325d50;background:#132a25;padding:4px 6px;border-radius:4px}.warn{color:#ffc18b}.good{color:var(--green)}.presetGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.preset{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:65px;padding:9px 8px;font-size:11px;background:#14191e}.preset svg{width:65px;height:22px;stroke:currentColor;fill:none;stroke-width:2}.preset small{color:var(--muted);font-size:9px}.family{display:flex;gap:8px;align-items:center;background:#14191e;border:1px solid #313b45;padding:9px 8px;margin:5px 0;border-radius:4px;cursor:pointer}.family.active{border-color:#d18c5b;background:#302620}.family b{font-size:11px;font-weight:600;flex:1}.family small{font:10px var(--mono);color:var(--muted)}.family input{margin-left:2px}.family:hover{border-color:#73808d}.part{padding:7px 8px;border:1px solid #313b45;border-radius:4px;margin-bottom:5px;display:flex;align-items:center;gap:7px;background:#13181c;cursor:pointer}.part.active{border-color:#e5a271;background:#352a24}.part b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.part .parttext{flex:1;min-width:0}.dot{width:8px;height:8px;border-radius:50%;background:#83c4a6;flex-shrink:0}.dot.warn{background:#dba46f}.part small{display:block;color:var(--muted);font:9px var(--mono);margin-top:3px}.tools{display:flex;gap:5px;flex-wrap:wrap}.tools button{font-size:11px;padding:6px 8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#11171c;border:1px solid #303a44;border-radius:4px;padding:9px}.stat small{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}.stat b{font:600 14px var(--mono);color:var(--type)}.stage{min-width:0;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#424c56,#242b32 48%,#11171c 87%)}#viewport,#blueprint{position:absolute;inset:0;touch-action:none}#viewport canvas,#blueprint canvas{width:100%;height:100%;display:block;touch-action:none}#blueprint{display:none;background:#121a20;z-index:1}#blueprint.open{display:block}.viewbar{position:absolute;left:12px;right:12px;top:12px;z-index:2;display:flex;justify-content:space-between;gap:7px}.viewbar .tools{gap:3px}.viewbar button{font-size:11px;background:#151b20e8;padding:7px 9px;white-space:nowrap}.stageTitle{position:absolute;left:18px;top:64px;pointer-events:none;z-index:2}.stageTitle h1{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.5px;text-shadow:0 2px 8px #0006}.stageTitle p{font:11px var(--mono);color:#b0bec8;margin:0}.legend{position:absolute;right:16px;top:64px;text-align:right;line-height:1.55;font:10px var(--mono);color:#b9c3c9;pointer-events:none;z-index:2}.overlay{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:end;justify-content:space-between;gap:8px;pointer-events:none;z-index:2}.toolbar{background:#171d23eb;border:1px solid #45515a;border-radius:5px;padding:7px 8px;display:flex;align-items:center;gap:7px;pointer-events:auto}.toolbar label{font:10px var(--mono);color:#b3c0c9}.toolbar input{width:78px}.toolbar button{padding:5px 8px;font-size:10px}.measure{text-align:right;line-height:1.5;font:10px var(--mono);color:#a7b6c1}.measure b{color:#e4ebef}.bluehelp{position:absolute;bottom:75px;left:14px;right:14px;font:10px var(--mono);text-align:center;color:#c2d2dc;pointer-events:none}.toast{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);max-width:85%;background:#222e37;border:1px solid #657a89;box-shadow:0 8px 32px #0007;padding:12px 16px;border-radius:6px;z-index:8;text-align:center;display:none}.toast.show{display:block}.busy{position:absolute;inset:0;background:#0a1017bb;z-index:10;display:none;place-items:center;backdrop-filter:blur(4px)}.busy.show{display:grid}.busy .dialog{padding:24px;background:#182128;border:1px solid #4d606e;border-radius:8px;max-width:85%;text-align:center;min-width:230px}.busy .progress{height:4px;background:#36434d;margin-top:15px;border-radius:5px;overflow:hidden}.busy .progress span{height:100%;display:block;background:var(--accent);transition:.2s}.statusbar{background:#15191f;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden;font:10px var(--mono);color:#a2b2bd;padding:0 12px}.materialGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.materialGrid button{display:flex;align-items:center;gap:6px;padding:7px 5px;font-size:10px;white-space:normal;text-align:left}.swatch{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 -6px 6px #0007;border:1px solid #f7f9fb24;flex-shrink:0}.record{display:flex;align-items:center;gap:6px;font-size:10px;padding:6px;border-bottom:1px solid #2d3943;min-width:0}.record b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-weight:500}.record span{font:9px var(--mono);color:var(--muted)}.mobile{display:none}.empty{padding:16px 8px;color:var(--muted);line-height:1.5}.groupSelect{width:100%;margin-bottom:8px}.divider{height:1px;background:var(--line);margin:14px 0}.search{width:100%;margin-bottom:8px}.srcUpload{width:100%;padding:11px;background:#222b32;border:1px dashed #62717d;text-align:center;color:#dbe5ed;border-radius:5px}.srcUpload:hover{border-color:var(--accent)}.swatchline{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}.chip{font:10px var(--mono);padding:5px 7px;border-radius:3px;background:#141a20;border:1px solid #34424c;color:#aabbc6}.del{color:#ffc9a7}.v11Align{margin:10px 0 12px;padding:10px;border:1px solid #a46f45;background:#25241f;border-radius:6px}.v11Align>b{font-size:11px;color:var(--accent);letter-spacing:.7px}.v11Align button.primary{width:100%;font-size:13px;padding:10px 6px;min-height:42px;margin:3px 0 7px}.v11Align .tools button{flex:1;min-height:34px}.v11Align p.hint{margin:6px 0}.kbd{font:10px var(--mono);padding:2px 4px;border:1px solid #425361;border-radius:3px;color:#b0bec7}
@@ -27,7 +27,7 @@
 @media(min-width:801px) and (max-width:1120px){.stageTitle{top:91px}.stageTitle p{display:none}.project{display:none}.workbench{grid-template-columns:234px minmax(0,1fr) 238px}.actions button{font-size:11px}.brand small{font-size:8px}.aeroCard small{font-size:9px}.viewbar button{padding:5px 3px}}
 @media(max-width:930px){.actions .offset-photo-open{display:none}}
 @media(max-width:800px){.aeroList{grid-template-columns:repeat(3,1fr)}.aeroCard svg{max-width:72px}}
-#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script><style>#zoneCutoutTools:not([hidden]){display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}#zoneCutoutTools[hidden]{display:none!important}#zoneLoop{max-width:140px;background:#192630;color:#d2e2ee;border:1px solid #486174;border-radius:4px;padding:6px}</style></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V41 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
+#vehicleDrop.dragging,#stage.dragging{outline:2px dashed #42dccc;outline-offset:-3px;background-color:#42dccc22}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="../shared/mobile.css"><script defer src="../shared/mobile.js"></script><style>#zoneCutoutTools:not([hidden]){display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}#zoneCutoutTools[hidden]{display:none!important}#zoneLoop{max-width:140px;background:#192630;color:#d2e2ee;border:1px solid #486174;border-radius:4px;padding:6px}</style></head><body><div id="app"><header><div class="brand"><div class="mark"></div><div><b>OFFSET / BODYLAB</b><small>V42 · AERO SERIES</small></div></div><div class="project"><span>ACTIVE VEHICLE /</span><b id="projectName">BMW 1M • Reference car</b></div><div class="actions"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="demo" class="desktop">BMW benchmark</button><button id="upload" title="Choose one stock vehicle GLB">Import GLB</button><button id="loadRecipe" class="desktop">Load setup</button><button id="saveRecipe" class="desktop">Save setup</button><button class="primary" id="exportAll">Export kit ZIP ↓</button><input id="file" type="file" accept=".glb,model/gltf-binary" hidden><input id="recipeFile" type="file" accept=".json" hidden></div></header>
 <main class="workbench" id="workbench"><aside class="side left"><div id="leftTabs" class="tabs"><button data-tab="scan" class="active">SCAN</button><button data-tab="kit">KIT</button><button data-tab="shape">SCULPT</button><button data-tab="wheels">WHEELS</button><button class="mobile" id="mobileRight">PARTS →</button></div><div class="scroll" id="leftContent"></div></aside>
 <section class="stage" id="stage"><div id="viewport"></div><div id="blueprint"><canvas id="draft" aria-label="Orthographic scan outline drawing surface"></canvas><div id="bluehelp" class="bluehelp"></div><div id="zoneEditor" class="zone-editor">
  <div class="zone-primary"><label for="zoneSelect">TRACE REGION</label><select id="zoneSelect" aria-label="Select region to outline"></select><button type="button" id="zoneAxles">Axle landmarks</button><button type="button" id="zoneFit" title="Fit to selected outline">Fit region</button><button type="button" id="zoneWhole">Fit vehicle</button></div>
@@ -114,14 +114,17 @@ function fitShells(parts,cache=null){
     const slotKey=JSON.stringify(apertures.map(r=>r.planes));
     if(prev&&slotKey===prev.slotKey&&same(g,prev.input)&&prev.deps.length===deps.length&&prev.deps.every((d,i)=>d===deps[i])){
      if(prev.result){const result=prev.result.clone();shell.geometry=result;g.dispose();part.box=result.boundingBox.clone();part.triangles+=(result.index.count-g.index.count)/3;report.trimmed.push(part.id)}
-     if(prev.chassisCuts?.length)report.chassisCuts.push(...prev.chassisCuts);if(prev.cleanup)report.precisionCleanup.push(prev.cleanup);if(prev.fragments)report.fragmentWarnings.push(prev.fragments);if(prev.blockedCuts?.length)report.blockedCuts.push(...prev.blockedCuts);
+     if(prev.primaryFaults)(report.primaryDefects??=[]).push({id:part.id,defects:prev.primaryFaults});if(prev.chassisCuts?.length)report.chassisCuts.push(...prev.chassisCuts);if(prev.cleanup)report.precisionCleanup.push(prev.cleanup);if(prev.fragments)report.fragmentWarnings.push(prev.fragments);if(prev.blockedCuts?.length)report.blockedCuts.push(...prev.blockedCuts);
      placed.push({body:prev.body,box:part.box,id:part.id});next.set(part.id,prev);continue;
     }
     const raw=cache?input(g):null;
     body=solid(g);
     const before=body.volume();
     if(!(before>0))throw Error('Invalid volume');
-    const repairPrimary=!!part.group.userData.v41MoldedFascia&&v41PrimaryDefects(g)>0;
+    // Topology is a shared solid invariant, not a special case for the
+    // default front fascia. Round apertures, fender collars, rear shells,
+    // and rockers can have the same near-coincident station defects.
+    const repairPrimary=singlePrimary(part)&&v41PrimaryDefects(g)>0;
     let changed=repairPrimary;
     const chassisCuts=[],blockedCuts=[];
     let initiallySingle=false;
@@ -168,7 +171,7 @@ function fitShells(parts,cache=null){
       }
      }finally{if(body!==cut)cut.delete()}
     }
-    let cleanup=null,fragments=null;
+    let cleanup=null,fragments=null,primaryFaults=0;
     if(changed&&typeof body.simplify==="function"){
      // Collapse only microscopic Boolean slivers, not design bevels.
      // Verify kernel status and preserve volume before replacing the solid.
@@ -205,25 +208,25 @@ function fitShells(parts,cache=null){
     }
     if(changed){
      let result=geometry(body);
-     if(part.group.userData.v41MoldedFascia&&typeof body.simplify==="function"){
+     if(singlePrimary(part)&&typeof body.simplify==="function"){
       let faults=v41PrimaryDefects(result);
       // Round duct station grids can contain near-coincident rows. Repair
       // the actual solid, not its normals, with a sub-millimetre tolerance;
       // only adopt a manifold result that preserves volume and reduces defects.
-      for(const tol of [.000035,.00008,.00016,.00030]){
+      for(const tol of [.000035,.00008,.00016,.00030,.00045,.00060]){
        if(!faults)break;let simple=null,test=null;
        try{simple=body.simplify(tol);
         if(simple.status()!=="NoError"||!(simple.volume()>0)||Math.abs(simple.volume()-body.volume())>Math.max(1e-10,body.volume()*.0015))continue;
         test=geometry(simple);const n=v41PrimaryDefects(test);
-        if(n<faults){result.dispose();result=test;test=null;body.delete();body=simple;simple=null;faults=n;report.precisionCleanup.push({id:part.id,reason:"near-coincident fascia aperture stations",toleranceMm:tol*1000,remainingDefects:n});}
+        if(n<faults){result.dispose();result=test;test=null;body.delete();body=simple;simple=null;faults=n;report.precisionCleanup.push({id:part.id,reason:"near-coincident primary shell stations",toleranceMm:tol*1000,remainingDefects:n});}
        }finally{test?.dispose();simple?.delete();}
       }
-      if(faults)(report.primaryDefects??=[]).push({id:part.id,defects:faults});
+      primaryFaults=faults;if(faults)(report.primaryDefects??=[]).push({id:part.id,defects:faults});
      }
      shell.geometry=result;g.dispose();part.box=result.boundingBox.clone();
      part.triangles+=(result.index.count-g.index.count)/3;report.trimmed.push(part.id)
     }
-    if(cache)next.set(part.id,{input:raw,deps,body,slotKey,chassisCuts,cleanup,fragments,blockedCuts,result:changed?shell.geometry.clone():null});
+    if(cache)next.set(part.id,{input:raw,deps,body,slotKey,chassisCuts,cleanup,fragments,blockedCuts,primaryFaults,result:changed?shell.geometry.clone():null});
     placed.push({body,box:part.box,id:part.id});body=null
    }catch(e){report.unchecked.push(part.id);console.warn('Shell fit',part.id,e.message)}
    finally{body?.delete()}
@@ -7194,6 +7197,18 @@ function v37SeatSlice(surface,p,q,side,skinA,skinB){
  return candidate;
 }
 
+// A concealed collar must terminate on actual reachable retained geometry.
+// Lateral-only sampling fails on steep bumper returns; verify the same
+// candidate against front/rear/upper exterior ray visibility as well.
+function v43SeatExposed(surface,p,side){
+ const ray=new Pz(),dirs=[hA(side,0,0),hA(0,0,p.z>=0?1:-1),hA(0,1,0)];
+ for(const n of dirs){
+  ray.origin.copy(p).addScaledVector(n,2);ray.direction.copy(n).negate();
+  const h=surface.bvh.raycastFirst(ray,2,0,2.02);
+  if(h&&h.point.distanceTo(p)<.0035&&Math.abs(h.face?.normal?.dot(n)||0)>.065)return h.point.clone();
+ }
+ return null;
+}
 function refineSeat(g, path, edge, surface, lateral, side,exact=true) {
   const attr = g.attributes,
     outer = g.userData.outerCount;
@@ -7205,7 +7220,41 @@ function refineSeat(g, path, edge, surface, lateral, side,exact=true) {
   const coords = Array.from(attr.position.array),
     uvs = Array.from(attr.uv.array);
   const xyz = (i) => hA().fromArray(coords, i * 3);
-  let indices = g.index.array;
+  let indices = g.index.array, movedEnds=false;
+  // The old refinement only inserted midpoints; when an ORIGINAL collar
+  // station was already in free space no amount of splitting could seat it.
+  // Move the paired concealed outer/inner row to a nearby actual surface,
+  // keeping the painted attachment edge and the source topology intact.
+  const originalEnds=seam.map(a=>xyz(a.index)),choices=seam.map((a,i)=>{
+   const p=originalEnds[i],near=surface.bvh.closestPointToPoint(p);
+   if(!near||near.distance<.00145||near.distance>.045)return null;
+   const choices=[],add=q=>{
+    if(!q||q.distanceTo(p)>.043||side*(a.skin.x-q.x)<-.0015||q.distanceTo(a.skin)>.19||q.distanceTo(a.skin)<.001)return;
+    const prev=originalEnds[i-1],next=originalEnds[i+1];
+    if(prev&&q.distanceTo(prev)>Math.max(.065,p.distanceTo(prev)*1.8)||next&&q.distanceTo(next)>Math.max(.065,p.distanceTo(next)*1.8))return;
+    if(prev&&next&&q.clone().sub(prev).dot(next.clone().sub(p))<-.00001)return;
+    const d=surface.bvh.closestPointToPoint(q)?.distance??1;if(d>.0014)return;
+    choices.push({q,score:q.distanceTo(p)+d*2});
+   };
+   const direct=lateral(p);if(direct){const q=direct.clone();q.x-=side*.00065;add(q)}
+   add(v43SeatExposed(surface,near.point,side));
+   // A short bounded tangent search across the actual corner. This is an
+   // exterior contact check, not a nearest-point snap to interior geometry.
+   for(const dy of [0,-.008,.008,-.018,.018])for(const dz of [0,-.008,.008,-.018,.018]){
+    if(!dy&&!dz)continue;const probe=p.clone().add(hA(0,dy,dz)),h=surface.bvh.closestPointToPoint(probe);
+    if(h?.distance<.024)add(v43SeatExposed(surface,h.point,side));
+   }
+   choices.sort((a,b)=>a.score-b.score);return choices[0]?.q||null;
+  });
+  for(let i=0;i<seam.length;i++){
+   const q=choices[i];if(!q)continue;
+   const a=seam[i],p=originalEnds[i],delta=q.clone().sub(p);
+   if(delta.length()<.00025)continue;
+   const prev=i?xyz(seam[i-1].index):null,next=i+1<seam.length?(choices[i+1]||originalEnds[i+1]):null;
+   if(prev&&q.distanceTo(prev)<.00045||next&&q.distanceTo(next)<.00045)continue;
+   for(const j of [a.index,a.inside]){const v=xyz(j).add(delta);coords.splice(j*3,3,v.x,v.y,v.z)}
+   movedEnds=true;
+  }
   const pair = (a, b) => Math.min(a, b) * 1000000 + Math.max(a, b);
   for (let it = 0; it < 6; it++) {
     const split = new Map(),
@@ -7239,9 +7288,13 @@ function refineSeat(g, path, edge, surface, lateral, side,exact=true) {
         const direct=sliced?null:lateral(origin);
         let target=sliced?sliced.target.clone():direct?.clone();
         if(target)target.x-=side*.00065;
-        else if(hit.distance<.020&&Math.hypot(hit.point.y-probe.y,hit.point.z-probe.z)<.012){const rayHit=lateral(hit.point);if(rayHit&&rayHit.distanceTo(hit.point)<.003)target=hit.point.clone();}
+        else if(hit.distance<.032&&Math.hypot(hit.point.y-probe.y,hit.point.z-probe.z)<.028){
+         const rayHit=lateral(hit.point);
+         if(rayHit&&rayHit.distanceTo(hit.point)<.003)target=hit.point.clone();
+         else target=v43SeatExposed(surface,hit.point,side);
+        }
         const step=target?.distanceTo(origin);
-        if(target&&step<(sliced?.065:.024)&&step<Math.max(.005,p.distanceTo(q)*(sliced?2.0:1.4))&&side*(skin.x-target.x)>.001&&target.distanceTo(p)>.00035&&target.distanceTo(q)>.00035){
+        if(target&&step<(sliced?.065:.035)&&step<Math.max(.005,p.distanceTo(q)*(sliced?2.0:1.4))&&side*(skin.x-target.x)>-.0015&&target.distanceTo(p)>.00035&&target.distanceTo(q)>.00035){
           const inside=xyz(a.inside).lerp(xyz(b.inside),station).add(target).sub(origin);
           more.push({index:insert(a.index,b.index,target,station),inside:insert(a.inside,b.inside,inside,station),skin});
         }
@@ -7266,7 +7319,7 @@ function refineSeat(g, path, edge, surface, lateral, side,exact=true) {
     }
     indices = next;
   }
-  if (indices !== g.index.array) {
+  if (movedEnds || indices !== g.index.array) {
     g.setAttribute("position", new _A(new Float32Array(coords), 3));
     g.setAttribute("uv", new _A(new Float32Array(uvs), 2));
     g.deleteAttribute("normal");
@@ -8067,18 +8120,42 @@ function measureTires(car) {
       r.kind = "wheel";
     }
   }
-  // Untagged paired lamp materials at the nose of a flattened car.
-  // Keep the broad bumper, undertray, grille and hood out of the lamp set.
-  const f = axles[0];
-  for (const r of car.records) {
-    const b = r.box,
-      sz = b.getSize(hA()),
-      center = b.getCenter(hA());
-    if (r.wheel || b.min.z < f.z + f.radius * 0.45 || b.max.z < car.max.z - L * 0.052 || sz.z > L * 0.16)
-      continue;
-    if (center.y < f.y + f.radius * 0.48 || center.y > H * 0.64 || sz.y > H * 0.155 || sz.y < 0.028) continue;
-    if (Math.max(-b.min.x, b.max.x) < W * 0.315 || sz.x < W * 0.033) continue;
-    r.lensCandidate = true;
+  // Optical protection is based on actual material/part evidence or
+  // bilateral compact geometry. A bounding box alone must never mark
+  // an opaque fascia, paint or door island as a lens.
+  const f=axles[0],pool=[];
+  const optical=/head.?lamp|head.?light|light.?glass|lamp.?glass|lamp.?lens|lens|projector|reflector|optic|fanali|fari|faro|mirror|clear[_ .-]?g/i;
+  const painted=/door|bonnet|hood|fender|quarter|body.?shell|bodywork|bumper|fascia|rocker|sill|interior|undertray|chassis|grill|radiator|intercooler|plate|paint|livery/i;
+  for(const r of car.records){
+   const b=r.box,sz=b.getSize(hA()),center=b.getCenter(hA());
+   if(r.wheel||b.min.z<f.z+f.radius*.45||b.max.z<car.max.z-L*.052||sz.z>L*.16)continue;
+   if(center.y<f.y+f.radius*.48||center.y>H*.64||sz.y>H*.155||sz.y<.028)continue;
+   if(Math.max(-b.min.x,b.max.x)<W*.315||sz.x<W*.033)continue;
+   const mats=Array.isArray(r.o.material)?r.o.material:[r.o.material],label=r.o.name+" "+r.name;
+   const evidence=mats.some(m=>optical.test(m?.name||"")||m?.transmission>.08||m?.transparent&&m.opacity<.93)||optical.test(r.o.name||"");
+   const structural=painted.test(label)||mats.some(m=>painted.test(m?.name||""));
+   if(structural&&!evidence){r.lensEvidence="structural-name";continue}
+   pool.push({r,b,sz,center,evidence});
+  }
+  // A single export can combine both lamp islands into one primitive.
+  // Use actual transformed triangles; an uninterrupted broad paint strip
+  // crossing the center is not two lamps. No per-vehicle lookup.
+  const separate=q=>{
+   if(q.sz.x<W*.44||q.b.min.x>=-W*.17||q.b.max.x<=W*.17)return false;
+   const a=q.r.geom.attributes.position,ix=q.r.geom.index,n=ix?.count||a.count,step=Math.max(3,Math.floor(n/15000/3)*3),areas=[0,0,0],p=hA(),b=hA(),c=hA();
+   for(let i=0;i+2<n;i+=step){p.fromBufferAttribute(a,ix?ix.getX(i):i).applyMatrix4(q.r.m);b.fromBufferAttribute(a,ix?ix.getX(i+1):i+1).applyMatrix4(q.r.m);c.fromBufferAttribute(a,ix?ix.getX(i+2):i+2).applyMatrix4(q.r.m);
+    const x=(p.x+b.x+c.x)/3,area=b.clone().sub(p).cross(c.clone().sub(p)).length()*.5;
+    if(!Number.isFinite(area))continue;areas[x<-W*.15?0:x>W*.15?2:1]+=area;
+   }
+   return Math.min(areas[0],areas[2])>1e-5&&Math.min(areas[0],areas[2])>=Math.max(areas[0],areas[2])*.45&&areas[1]<Math.min(areas[0],areas[2])*.22;
+  };
+  const seeds=pool.filter(q=>q.evidence);
+  for(const q of pool){
+   const {r,b,sz,center}=q;
+   const nearSeed=seeds.some(s=>s!==q&&s.b.clone().expandByScalar(.025).intersectsBox(b)&&Math.abs(s.center.y-center.y)<H*.06);
+   const pair=pool.some(s=>s!==q&&Math.abs(center.x)>W*.18&&Math.abs(s.center.x)>W*.18&&Math.sign(s.center.x)!==Math.sign(center.x)&&Math.abs(s.center.x+center.x)<W*.08&&Math.abs(s.center.y-center.y)<H*.035&&Math.abs(s.center.z-center.z)<L*.045&&Math.abs(s.sz.y-sz.y)<H*.04&&Math.abs(s.sz.x-sz.x)<W*.12);
+   if(q.evidence||nearSeed||pair||separate(q)){r.lensCandidate=true;r.lensEvidence=q.evidence?"material-or-object":nearSeed?"neighbor-optic":pair?"bilateral-pair":"separate-islands";}
+   else r.lensEvidence="ambiguous-unclassified";
   }
 }
 function scanEvidence() {
@@ -8755,13 +8832,165 @@ function v27FairRail(data,count=9,upper=false){
 // painted surface is the independent loft; its concealed flanges are built
 // only at actual, reachable exterior anchors. Open ducts are not treated as
 // imaginary metal, and an unsupported span stays visible in the fit report.
-function v37FasciaMountPlan(car,surface,dir,full,zone,generated=[],removed=new Set()){
+
+// Measured, shared fascia seating. Light geometry is not a structural seat:
+// it constrains the visible upper edge, while retained body/fender triangles
+// are the only allowed mounting contacts. All quantities are calibrated metres.
+const v42ReturnSection=[[0.0, 0.0], [0.03983, 0.00873], [0.34265, 0.24175], [0.47837, 0.35124], [0.69795, 0.52713], [0.933, 0.71203], [0.9608, 0.76411], [0.98891, 0.93591], [1.0, 1.0]];
+function v42ReturnDepth(t){
+ let i=0;while(i+1<v42ReturnSection.length-1&&v42ReturnSection[i+1][0]<t)i++;
+ const a=v42ReturnSection[i],b=v42ReturnSection[i+1];return bA(a[1],b[1],kA((t-a[0])/Math.max(.00001,b[0]-a[0]),0,1));
+}
+function v42LampRail(car,records,surface,primaryY,threshold){
+ if(primaryY==null||!records.length)return null;
+ // A candidate flag alone is not an optical identity. An imported paint or
+ // door mesh can have a compact front triangle island. Explicit body labels
+ // disqualify it unless its actual material identifies an optical surface.
+ const optical=/head.?light|head.?lamp|lamp|lens|light.?glass|glass|projector|reflector|mirror|optic/i;
+ const body=/door|bonnet|hood|fender|quarter|body.?shell|bodywork|bumper|rocker|sill|interior|seat|chassis/i;
+ records=records.filter(r=>{
+  const mats=Array.isArray(r.o.material)?r.o.material:[r.o.material],label=r.o.name+" "+r.name;
+  const actualOptics=mats.some(m=>optical.test(m?.name||"")||m?.transmission>.08||m?.transparent&&m.opacity<.93);
+  return actualOptics||optical.test(label)||r.lensCandidate&&!body.test(label);
+ });
+ if(!records.length)return null;
+ const n=128,tops=Array.from({length:n+1},(_,i)=>surface(i/n,1,false)),xs=tops.map(p=>p.x),bins=xs.map(()=>[]);
+ // Intersect the actual indexed, transformed triangles with transverse
+ // planes; no bounding-box front plane or model-specific override.
+ function first(x){let l=0,h=xs.length;while(l<h){const m=(l+h)>>1;if(xs[m]<x)l=m+1;else h=m}return l}
+ for(const rec of records){
+  const g=rec.geom,a=g.attributes.position,ix=g.index;
+  if(!a||rec.wheel)continue;
+  const pos=Array.from({length:a.count},(_,i)=>hA().fromBufferAttribute(a,i).applyMatrix4(rec.m));
+  const count=ix?.count||pos.length;
+  for(let k=0;k+2<count;k+=3){
+   const tri=[pos[ix?ix.getX(k):k],pos[ix?ix.getX(k+1):k+1],pos[ix?ix.getX(k+2):k+2]];
+   if(tri.every(p=>p.z<threshold)||tri.every(p=>p.y<primaryY-.065)||tri.every(p=>p.y>primaryY+.14))continue;
+   const lo=Math.min(...tri.map(p=>p.x)),hi=Math.max(...tri.map(p=>p.x));
+   for(let j=first(lo);j<=n&&xs[j]<=hi+1e-9;j++){
+    const hit=[],x=xs[j];
+    for(let m=0;m<3;m++){const a=tri[m],b=tri[(m+1)%3];if((a.x>x)!=(b.x>x)){const t=(x-a.x)/(b.x-a.x);hit.push([bA(a.y,b.y,t),bA(a.z,b.z,t)])}}
+    if(hit.length===2){for(let t of [0,.25,.5,.75,1]){const y=bA(hit[0][0],hit[1][0],t),z=bA(hit[0][1],hit[1][1],t);if(y>=primaryY-.065&&y<=primaryY+.14&&z>=threshold)bins[j].push({y,z});}}
+   }
+  }
+ }
+ const targets=bins.map((hits,j)=>{
+  const p=tops[j];if(hits.length<3)return null;
+  const face=Math.max(...hits.map(h=>h.z));
+  const front=hits.filter(h=>h.z>face-.055).sort((a,b)=>a.y-b.y);
+  if(front.length<3)return null;
+  const bottom=front[Math.floor((front.length-1)*.07)],band=front.filter(h=>h.y<=bottom.y+.020);
+  if(!band.length)return null;
+  const z=Math.max(...band.map(h=>h.z))-.007;
+  const y=bottom.y-.0065;
+  const dz=z-p.z,dy=y-p.y;
+  if(dz<.018||dz>.42||Math.abs(dy)>.12)return null;
+  return {dz,dy,guard:[p.x,y+.0065,z+.007],base:p.toArray()};
+ });
+ // Require a contiguous measured run, not a one-ray protrusion. The rail
+ // retains bilateral center and terminal seams. Fair within measured runs,
+ // avoiding interpolation through unrelated optics or open air.
+ let run=0;
+ for(let i=0;i<=n+1;i++){
+  if(i<=n&&targets[i]){run++;continue}
+  if(run>0){const start=i-run;const peak=Math.max(...targets.slice(start,i).map(t=>t.dz));if(run<4||peak<.035)for(let j=start;j<i;j++)targets[j]=null;run=0}
+ }
+ const values=targets.map((t,j)=>{
+  if(!t)return [0,0];
+  let neighbors=targets.slice(Math.max(0,j-2),Math.min(n+1,j+3)).filter(Boolean);
+  const dz=hQ(neighbors.map(x=>x.dz)),dy=hQ(neighbors.map(x=>x.dy));
+  let edge=Math.min(j,n-j),center=Math.abs(j-n/2),left=j,right=j;
+  while(left>0&&targets[left-1])left--;while(right<n&&targets[right+1])right++;
+  const fade=tC((Math.min(j-left,right-j)+1)/4)*tC(edge/6)*tC(center/7);
+  // Do not raise the new skin into the measured lamp. Preserve a 6.5 mm
+  // optical edge allowance; the hidden return closes behind that edge.
+  return [Math.min(dz,t.dz+.006)*fade,Math.min(dy,t.dy+.002)*fade];
+ });
+ return {values,targets};
+}
+function v42ProfileReturn(top,anchor,v,guard,dir){
+ const q=top.clone().lerp(anchor,v);
+ if(dir===1&&anchor.z<top.z&&anchor.y>top.y){
+  q.z=bA(top.z,anchor.z,v42ReturnDepth(v));
+  // The return should retreat before rising behind the optics. Bound
+  // the path by the actual optical edge, not by a fake mounting plane.
+  if(guard&&guard[1]>top.y-.014&&q.y>guard[1]-.008&&v>0&&v<1){
+   const goal=Math.min(q.z,guard[2]-.020);q.z=bA(q.z,goal,tC((q.y-(guard[1]-.008))/.019)*tC((1-v)/.13));
+  }
+ }
+ return q;
+}
+function v42ProspectiveHost(car,des,dir,removed){
+ const previous=car.v6Cuts,regions=(previous||[]).slice();
+ car.v6Cuts=regions;
+ try{v7BumperCut(car,des,dir,0,1,true)}finally{car.v6Cuts=previous}
+ const made=[],records=[];
+ for(const r of (car.bodyRecords||car.records)){
+  if(removed.has(r.o))continue;
+  let geom=v6TrimGeometry(r,regions);
+  if(geom){made.push(geom);if(!geom.index?.count)continue}
+  records.push(geom?{...r,geom}:r);
+ }
+ try{return v34SurfaceIndex(records)}finally{for(const g of made)g.dispose()}
+}
+function v42ReseatMounts(car,parts,Q){
+ const items=parts.filter(p=>p.group.userData.v42ReturnRecipe&&!Q.tweaks?.[p.id]?.x&&!Q.tweaks?.[p.id]?.y&&!Q.tweaks?.[p.id]?.z&&(Q.tweaks?.[p.id]?.gain??100)===100);
+ if(!items.length)return;
+ const fs=parts.filter(p=>/^(Front|Rear)_Fender_[LR]_(Full_Panel|Leading_Return|Shoulder|Trailing_Return)$/.test(p.id));
+ const originals=v34RetainedRecords(car),rawIndex=v34SurfaceIndex(originals.concat(fs.map(p=>{const o=p.group.children[0];return {o,geom:o.geometry,m:o.matrix,generatedSurface:true,name:o.name}})));
+ if(!rawIndex)return;
+ // Use precision-trimmed copies of actual seated primary panels, not the
+ // obsolete pre-seat fender geometry. Only run the copy fit when necessary.
+ let exact=rawIndex,clones=[];
+ const near=p=>exact.bvh.closestPointToPoint(hA(...p));
+ try{
+  if(items.some(p=>p.group.userData.v37MountContacts.some(a=>(near(a)?.distance??1)>.0025))){
+   const prim=parts.filter(p=>/^(Front|Rear)_(Fender_[LR]_(Full_Panel|Leading_Return|Shoulder|Trailing_Return)|Bumper_(Fascia|Center|Corner_[LR]))$|^Front_Lip_Planform$/.test(p.id));
+   clones=prim.map(p=>{const group=new sB;group.userData={...p.group.userData};const o=p.group.children[0].clone();o.geometry=o.geometry.clone();group.add(o);return {...p,box:p.box.clone(),group}});
+   fitShells(clones);
+   const f=clones.filter(p=>fs.some(q=>q.id===p.id)).map(p=>{const o=p.group.children[0];return {o,geom:o.geometry,m:o.matrix,generatedSurface:true,name:o.name}});
+   exact=v34SurfaceIndex(originals.concat(f))||rawIndex;
+  }
+  for(const item of items){
+   const data=item.group.userData.v42ReturnRecipe,old=item.group.userData.v37MountContacts;
+   if(!old.some(p=>(near(p)?.distance??1)>.0025))continue;
+   const top=data.top.map(p=>hA(...p)),a=old.map(p=>hA(...p)),chosen=[];
+   for(let j=0;j<a.length;j++){
+    const p=a[j],t=top[j],gap=near(old[j]);
+    if(gap&&gap.distance<=.0025){chosen.push(p);continue}
+    const pool=[];
+    const admit=v=>{
+     if(v.distanceTo(p)>.078||v.distanceTo(t)>.24||v.y<t.y-.003||data.dir*(v.z-t.z)>.025||Math.abs(v.x-t.x)>.085)return;
+     if(data.guard[j]&&v.y>data.guard[j][1]-.004&&data.dir*(v.z-data.guard[j][2])>-.010)return;
+     const prior=chosen[j-1];if(prior&&prior.distanceTo(v)>.075)return;pool.push(v);
+    };
+    if(gap)admit(gap.point.clone());
+    for(const dy of [0,.008,-.008,.020,.035,.055])for(const dz of [0,-.014,-.030,.014]){
+     const q=p.clone().add(hA(0,dy,dz*data.dir)),hit=exact.bvh.closestPointToPoint(q);
+     if(!hit||hit.distance>.030)continue;
+     admit(hit.point.clone());
+    }
+    pool.sort((a,b)=>a.distanceToSquared(p)-b.distanceToSquared(p));chosen.push(pool[0]||p);
+   }
+   if(!chosen.some((p,j)=>p.distanceTo(a[j])>.0001))continue;
+   // No disconnected new mount, and no extrapolation across an opening.
+   if(chosen.some((p,j)=>j&&p.distanceTo(chosen[j-1])>.085))continue;
+   const sample=(arr,u)=>{let k=kA(u,0,1)*(arr.length-1),i=Math.min(arr.length-2,Math.floor(k));return arr[i].clone().lerp(arr[i+1],k-i)};
+   const fn=(u,v)=>{const t=sample(top,u),a=sample(chosen,u),g=data.guard[Math.round(u*(data.guard.length-1))];return v42ProfileReturn(t,a,v,g,data.dir)};
+   const geo=v6Shell(fn,(u,v)=>fn(u,v).add(hA(0,-data.thickness,0)),hA(0,1,0),Math.max(4,chosen.length-1),10);
+   if(!geo.index?.count||v41PrimaryDefects(geo)){geo.dispose();continue}
+   panelUV(geo);const mesh=item.group.children[0],n=mesh.geometry.index.count;mesh.geometry.dispose();mesh.geometry=geo;item.box.copy(geo.boundingBox);item.triangles+=(geo.index.count-n)/3;item.group.userData.v37MountContacts=chosen.map(p=>p.toArray());
+  }
+ }finally{if(exact!==rawIndex)bo(exact);bo(rawIndex);for(const p of clones)p.group.children[0].geometry.dispose()}
+}
+
+function v37FasciaMountPlan(car,surface,dir,full,zone,generated=[],removed=new Set(),prospective=null){
  const axis=dir>0?"F":"B",rows=[],count=96,reach=Math.min(.22,Math.max(.12,car.L*.042));
  // The outer corners intentionally mate to the generated fender shell.
  // Use those actual triangles as additional support, not arbitrary trim.
  const fenders=generated.filter(p=>p.family===(dir>0?"frontFlare":"rearFlare")&&/Full_Panel|Leading_Return|Shoulder|Trailing_Return/.test(p.id)).map(p=>{const o=p.group.children[0];return {o,geom:o.geometry,m:o.matrix,generatedSurface:true,name:o.name}});
  const jointSurface=fenders.length?v34SurfaceIndex(fenders):null;
- const retained=removed.size?v34SurfaceIndex((car.bodyRecords||car.records).filter(r=>!removed.has(r.o))):null,host=retained||car.body;
+ const retained=prospective||(removed.size?v34SurfaceIndex((car.bodyRecords||car.records).filter(r=>!removed.has(r.o))):null),host=retained||car.body;
  const axesCoord=a=>a==="F"||a==="B"?"z":a==="T"?"y":"x";
  const sign=a=>a==="L"||a==="B"?-1:1;
  const lookup=(index,a,x,y,z)=>v34ExteriorRay(car,a,a==="L"||a==="R"?y:x,a==="T"||a==="L"||a==="R"?z:y,{index,strict:true,minNormal:.065,searchBehind:.012});
@@ -8877,7 +9106,19 @@ function v37AuditMounts(car,parts){
  try{
   for(const item of items){
    const points=item.group.userData.v37MountContacts,miss=[],geo=item.group.children[0].geometry.clone(),mesh=new H8(geo,{strategy:2,indirect:true,maxLeafSize:12});
-   for(const p of points){const v=hA(...p),q=surface.bvh.closestPointToPoint(v),g=mesh.closestPointToPoint(v),distance=Math.max(q?.distance??Infinity,g?.distance??Infinity);if(distance>.003)miss.push({point:p,distanceMm:Number.isFinite(distance)?distance*1000:null,reason:"mount surface or host contact missing after precision fitting"})}
+   const measured=[];
+   for(const p of points){
+    const v=hA(...p),q=surface.bvh.closestPointToPoint(v),g=mesh.closestPointToPoint(v),nominal=Math.max(q?.distance??Infinity,g?.distance??Infinity);
+    // The mounting surface may have been trimmed by an adjoining primary
+    // shell. Measure actual nearby mesh-to-host gap at the surviving edge,
+    // constrained to the same nominal station (8 mm maximum drift).
+    // Beyond that search radius, a missing station is still a failure.
+    const actual=g&&g.distance<=.008?surface.bvh.closestPointToPoint(g.point):null,physical=actual?.distance??Infinity;
+    const distance=nominal<=.003?nominal:q?.distance<=.003&&g?.distance<=.008&&physical<=.003?physical:nominal;
+    measured.push({nominal:p,edge:g?.point.toArray()||null,host:actual?.point.toArray()||q?.point.toArray()||null,driftMm:g?.distance*1000,actualGapMm:Number.isFinite(physical)?physical*1000:null,qualified:distance<=.003});
+    if(distance>.003)miss.push({point:p,distanceMm:Number.isFinite(distance)?distance*1000:null,actualGapMm:Number.isFinite(physical)?physical*1000:null,nominalDriftMm:g?.distance*1000,reason:"mount surface or host contact missing after precision fitting"});
+   }
+   item.group.userData.v42MeasuredMount=measured;
    geo.dispose();
    if(miss.length)car.generationSkipped.push({id:item.id,name:item.name+" · retained contact",coverage:Math.round(100*(points.length-miss.length)/points.length),reason:miss.length+" measured mounting contacts over 3 mm after precision fitting.",issuePoints:miss});
   }
@@ -9019,7 +9260,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[],drawn=
  }
  const rearWidth=full&&!front?kA(p.opening/100*.86+.12,.45,.81):0;
  const warp=(u,v)=>holes.length?aeroWarp(u,v,holes):[u,v];
- let fitEnvelope=null,rearJoin=null,frontLift=0;
+ let fitEnvelope=null,rearJoin=null,frontLift=0,lampRail=null;
  const v31Envelope=(u,v)=>frontLift*Math.sin(Math.PI*v)**2*(1-tC((Math.abs(2*u-1)-.66)/.34));
  function surface(u,v,warped=true){
   if(warped)[u,v]=warp(u,v);
@@ -9045,6 +9286,10 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[],drawn=
    // structural attachment band or the splitter's lower mounting rail.
    const lower=oB(r.bottomJoin||[0,0],a);
    z+=dir*(correction*v*v*(v+(1-v)*tC(dist/.075))+lower*(1-v)*(1-v));
+  }
+  if(lampRail){
+   const f=tC((v-.35)/.65),arr=lampRail.values,k=kA(u,0,1)*(arr.length-1),i=Math.min(arr.length-2,Math.floor(k)),t=k-i;
+   z+=bA(arr[i][0],arr[i+1][0],t)*f;y+=bA(arr[i][1],arr[i+1][1],t)*f;
   }
   if(!front)z+=dir*rearFasciaSection(p,a,v)*(full?1:.62);
   if(profiled&&front){
@@ -9090,6 +9335,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[],drawn=
   if(zone){let b=v13Bounds(zone);x=bA(b[0]+.0005,b[1]-.0005,u);let span=v13Band(zone,x);y=bA(span[0],span[1],v);let measured=sample(x,y);if(measured!==null&&!drawn)z=dir*Math.max(dir*z,measured+.006);}
   return hA(x,y,z)
  }
+ if(front&&full&&!zone&&p.center&&p.corners)lampRail=v42LampRail(car,group,surface,primaryY,dir*axle+radius*.45);
  let ext=[];for(let j=0;j<=12;j++){let u=j/12,need=0;
   for(let v of [.18,.38,.58,.78]){let p=surface(u,v,false),z=sample(p.x,p.y);if(z!=null)need=Math.max(need,kA(z-dir*p.z+.006,0,.045))}
   ext.push(need)
@@ -9120,7 +9366,8 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[],drawn=
  // bumper. Only the hidden mounting rail uses localized samples; the outer
  // class-A fascia remains the continuous authored loft.
  const replaced=full&&!zone&&p.center&&p.corners?v41FullReplacementSources(car,{full,zone,surface,axisThreshold:dir*axle+radius*.55},dir):new Set();
- const mountPlan=v37FasciaMountPlan(car,surface,dir,full,zone,generated,replaced);
+ const prospective=full&&!zone&&p.center&&p.corners?v42ProspectiveHost(car,{surface,full,zone,primaryY,axisThreshold:dir*axle+radius*.55},dir,replaced):null;
+ const mountPlan=v37FasciaMountPlan(car,surface,dir,full,zone,generated,replaced,prospective);
  car.v32FitIssues??={};car.v32FitIssues[family]={id:family,points:[],samples:0,reported:false};
  const normal=(u,v,warped=true)=>{
   // The actual surface normal is evaluated at the warped point in the
@@ -9131,7 +9378,7 @@ function v7BumperDesign(car,mark,dir,p,corners,fit,zone=null,generated=[],drawn=
   let n=du.cross(dv).normalize();if(n.z*dir<0)n.negate();if(n.lengthSq()<.1)n.set(0,0,dir);return n;
  };
  const measured=frontage.length?frontage:samples,support=Dz(measured.length,measured.filter(Boolean).length);
- v13RememberOutline(car,family,(u,v)=>surface(u,v,false),p=>[p.x,p.y]);return {family,front,full,holes,rearWidth,warp,surface,mountPlan,normal,support,centerTopZ,centerBottomZ,floor,topY,zone,primaryY,replaced,axisThreshold:dir*axle+radius*.55}
+ v13RememberOutline(car,family,(u,v)=>surface(u,v,false),p=>[p.x,p.y]);return {family,front,full,holes,rearWidth,warp,surface,mountPlan,normal,support,centerTopZ,centerBottomZ,floor,topY,zone,primaryY,replaced,lampRail,axisThreshold:dir*axle+radius*.55}
 }
 
 // V40: exact planar boundary and independently authored inner loops.
@@ -9278,9 +9525,9 @@ function v37FasciaObstructionCuts(car,d,dir,u0,u1){
   for(let j=0;j<3;j++){const a=tri[j],b=tri[(j+1)%3],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1e-6)return;planes.push([-dy/len,dx/len,0,(dy*a.x-dx*a.y)/len])}
   const region={kind:"fascia-obstruction",axis:"z",side:dir,threshold,planes,poly:tri.map(p=>[p.x,p.y]),x0:Math.min(...tri.map(p=>p.x)),x1:Math.max(...tri.map(p=>p.x)),y0:Math.min(...tri.map(p=>p.y)),y1:Math.max(...tri.map(p=>p.y)),z0:dir>0?threshold:car.min.z-.2,z1:dir>0?car.max.z+.2:-threshold};
   car.v6Cuts.push(region);
-  if(dir>0&&d.full&&!d.zone)car.v6Cuts.push({...region,kind:"bumper-visible-obstruction"});
+  if(d.full&&!d.zone)car.v6Cuts.push({...region,kind:"bumper-visible-obstruction"});
  };
- const dense=dir>0&&d.full&&!d.zone,nu=Math.max(6,Math.round((dense?32:20)*(u1-u0))),nv=dense?10:6;
+ const dense=d.full&&!d.zone,nu=Math.max(6,Math.round((dense?32:20)*(u1-u0))),nv=dense?10:6;
  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
   const a=bA(u0+.001,u1-.001,i/nu),b=bA(u0+.001,u1-.001,(i+1)/nu),c=bA(.008,.985,j/nv),e=bA(.008,.985,(j+1)/nv);
   const p=d.surface(a,c),q=d.surface(b,c),r=d.surface(b,e),s=d.surface(a,e);
@@ -9333,7 +9580,7 @@ function v7BumperCut(car,d,dir,u0,u1,replaceIntake=false){
   const seam=d.full&&!d.zone&&dir===1 ? .002 : -.003;
   const ya=ta.y+seam,yb=tb.y+seam,poly=[[ba.x,d.zone||sideEnd?ba.y-.003:-.06],[bb.x,d.zone||sideEnd?bb.y-.003:-.06],[tb.x,yb],[ta.x,ya]],planes=[[0,0,dir,-depth]];
   for(let k=0;k<4;k++){let A=poly[k],B=poly[(k+1)%4],dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy);planes.push([-dy/len,dx/len,0,(dy*A[0]-dx*A[1])/len])}
-  const region={kind:"bumper-skin",replaceIntake,fullReplacement:dir>0&&d.full&&!d.zone,axis:"z",side:dir,threshold:depth,poly,planes,x0:xa,x1:xb,y0:d.zone||sideEnd?Math.min(ba.y,bb.y)-.003:-.06,y1:Math.max(ya,yb),z0:dir>0?depth:car.min.z-.2,z1:dir>0?car.max.z+.2:-depth};
+  const region={kind:"bumper-skin",replaceIntake,fullReplacement:d.full&&!d.zone,axis:"z",side:dir,threshold:depth,poly,planes,x0:xa,x1:xb,y0:d.zone||sideEnd?Math.min(ba.y,bb.y)-.003:-.06,y1:Math.max(ya,yb),z0:dir>0?depth:car.min.z-.2,z1:dir>0?car.max.z+.2:-depth};
   target.push(region);
   if(d.full&&!d.zone&&d.primaryY!=null){
    // Bumper-mounted lower lamps belong to the removed OEM assembly.
@@ -11316,10 +11563,13 @@ for(let j=0;j<slots.length;j++){
    const plan=v37MountIssue(P,des,[a,b],mountStart,mountEnd);
    audit.points.push(...plan.issues);audit.samples+=plan.samples;
    for(const [j,run] of plan.segments.entries()){
-    const mount=(u,v)=>{const t=bA(run.start,run.end,u),top=des.surface(t,1,false),anchor=run.anchor(t);return top.lerp(anchor,v)};
+    const guard=t=>des.lampRail?.targets?.[Math.round(t*128)]?.guard||null;
+    const mount=(u,v)=>{const t=bA(run.start,run.end,u),top=des.surface(t,1,false),anchor=run.anchor(t);return v42ProfileReturn(top,anchor,v,guard(t),U)};
     const group=o(id+"_Upper_Mount_"+(j+1),des.full?"Molded upper mounting return":"Lip mounting flange",l,mount,hA(0,1,0),W,{nu:Math.max(4,run.nodes.length*2),nv:6,thickness:Math.max(.002,M),minCoverage:20});
     if(group){
-     group.userData.v37MountContacts=Array.from({length:Math.max(3,run.nodes.length*2)},(_,i)=>run.anchor(bA(run.start,run.end,i/(Math.max(3,run.nodes.length*2)-1))).toArray());
+     const count=Math.max(3,run.nodes.length*2),us=Array.from({length:count},(_,i)=>bA(run.start,run.end,i/(count-1)));
+     group.userData.v37MountContacts=us.map(t=>run.anchor(t).toArray());
+     if(des.full&&!des.zone)group.userData.v42ReturnRecipe={dir:U,thickness:Math.max(.002,M),top:us.map(t=>des.surface(t,1,false).toArray()),guard:us.map(guard)};
     }
    }
    if(des.full){if(a===0&&b===1)for(const obj of des.replaced||[])P.v41ReplacementParts.add(obj);v7BumperCut(P,des,U,a,b,front&&T.profile!=="Original"&&hs.some(hole=>hole.id==="Center_Intake"));for(const hole of hs){if(hole.slot){aeroSlot(o,des,hole,T);continue}if(T.profile!=="Original"||!front){aeroInsert(o,des,hole,U,T,fit,i);continue}v7BumperDuct(o,des,hole,U,T,fit,i);if(front&&T.grille)v7Grille(o,des,hole,U,T,fit)}}
@@ -11603,7 +11853,7 @@ function v26WorkerMain(){
     // intersections and edge normals. Final export always waits for those.
     publish(job,'preview');
     car.v6Trimmed=v6ApplyCuts(car,recipe.trimPreview);
-    seatFenders(car,aQ,recipe,job.landmarks);await pause();if(current)continue;
+    seatFenders(car,aQ,recipe,job.landmarks);v42ReseatMounts(car,aQ,recipe);await pause();if(current)continue;
     car.shellFit=fitShells(aQ,solidCache);v37FinalSeatAudit(car,aQ);v37AuditMounts(car,aQ);v37CheckFragments(car);await pause();if(current)continue;
     finishKitSurfaces(aQ,normalCache);v32FinalHandles(aQ,car);await pause();if(current)continue;
     publish(job,'complete');postMessage({id:job.id,phase:'timing',elapsed:performance.now()-started});
@@ -11745,7 +11995,7 @@ function v26Build(){
  DA('status').textContent='Updating geometry…';DA('status').className='';pP=true;
 }
 
-function iP(){v32InvalidateFitMarks();v26Stop();clearTimeout(v6EditTimer);v6EditTimer=0;if(!(!CA||!ZQ))try{v6RestoreCuts(CA);aeroPaint();aeroShadow();let P=al(CA,ZQ,IQ,Xo);nz(),aQ=P;for(let A of aQ)nE.add(A.group);aQ.some(A=>A.id===eP)||(eP=aQ.find(A=>A.family===OP)?.id||aQ[0]?.id||""),QC(),wfRefresh(),CA.v6Trimmed=v6ApplyCuts(CA,IQ.trimPreview),seatFenders(CA,aQ,IQ,ZQ),CA.shellFit=fitShells(aQ),v37FinalSeatAudit(CA,aQ),v37AuditMounts(CA,aQ),v37CheckFragments(CA),finishKitSurfaces(aQ),v32FinalHandles(aQ,CA),v26ExactRecipe=YD(IQ),v32FitValid=true,v26Warm(),az(),(oP==="parts"||oP==="export")&&uC(),AC==="map"&&FD()}catch(P){console.error(P),qQ("Geometry update failed: "+P.message),DA("status").textContent="\u25B3 Geometry update failed",DA("status").className="warn"}}let v6EditTimer=0;
+function iP(){v32InvalidateFitMarks();v26Stop();clearTimeout(v6EditTimer);v6EditTimer=0;if(!(!CA||!ZQ))try{v6RestoreCuts(CA);aeroPaint();aeroShadow();let P=al(CA,ZQ,IQ,Xo);nz(),aQ=P;for(let A of aQ)nE.add(A.group);aQ.some(A=>A.id===eP)||(eP=aQ.find(A=>A.family===OP)?.id||aQ[0]?.id||""),QC(),wfRefresh(),CA.v6Trimmed=v6ApplyCuts(CA,IQ.trimPreview),seatFenders(CA,aQ,IQ,ZQ),v42ReseatMounts(CA,aQ,IQ),CA.shellFit=fitShells(aQ),v37FinalSeatAudit(CA,aQ),v37AuditMounts(CA,aQ),v37CheckFragments(CA),finishKitSurfaces(aQ),v32FinalHandles(aQ,CA),v26ExactRecipe=YD(IQ),v32FitValid=true,v26Warm(),az(),(oP==="parts"||oP==="export")&&uC(),AC==="map"&&FD()}catch(P){console.error(P),qQ("Geometry update failed: "+P.message),DA("status").textContent="\u25B3 Geometry update failed",DA("status").className="warn"}}let v6EditTimer=0;
 async function v11Flip(){if(Ug||!CA||!sP)return;if(!v13ClearForCalibration())return;ag.flip=!ag.flip;const ok=await V8(true);if(ok){UB();qQ("Front/rear flipped 180° • axles and kit regenerated");}else ag.flip=!ag.flip;return !!ok}
 function Jl(){v32InvalidateFitMarks();clearTimeout(v6EditTimer);v6EditTimer=setTimeout(()=>{v6EditTimer=0;v26Build()},160)}function QC(){v31ClearIssue(false);WF.group.visible=!!IQ.wheels?.enabled&&(tP||EI);Tg.visible=tP,Zs.visible=tP||EI,nE.visible=EI,jE.visible=O8;for(let A of aQ){let Q=A.box.getCenter(hA()),B=hA(Q.x,Math.max(.08,Q.y-(CA?.H||1)*.32),Q.z*.43);B.normalize(),A.group.position.copy(B.multiplyScalar(p8*.006)),A.group.visible=IQ.hidden[A.id]!==!0&&(!Rs||A.id===eP),A.group.traverse(C=>{C.isMesh&&(C.material.wireframe=Os)})}let P=aQ.find(A=>A.id===eP);oE.visible=!!P&&EI&&P.group.visible&&oP==="finish",P&&oE.visible&&(oE.box.copy(P.box).translate(P.group.position).expandByScalar(.007),oE.updateMatrixWorld(!0)),DA("sourceToggle").classList.toggle("active",tP),DA("kitToggle").classList.toggle("active",EI),DA("isol").classList.toggle("active",!tP),pP=!0}function bl(P){ms=P,sP?.traverse(A=>{A.isMesh&&(ms?(eE.has(A)||eE.set(A,A.material),A.material=zl):eE.has(A)&&(A.material=eE.get(A)))}),DA("clay").classList.toggle("active",ms),pP=!0}function aeroFitReadout(){if(!CA)return;v32CanardReadout();let dump=DA("hoodDumpInfo");if(dump)dump.textContent=CA.hoodDumpActive?(CA.hoodDumpFit?.length||0)+" fitted hood exits · "+(CA.hoodRearReport?.identifiedFaces||0)+" identified rear exhaust triangles removed.":"No fitted hood exit at this setting.";let el=DA("duckFitInfo"),d=CA.ducktailFit;if(el)el.textContent=d?"Fitted span "+Math.round((d.span[1]-d.span[0])*1000)+" / "+Math.round((d.right-d.left)*1000)+" mm · rise "+Math.round(d.actualRise*1000)+" mm · "+(d.rods?.length||0)+" support rods"+(CA.combinedWingFit?.riseMm?" · wing raised "+CA.combinedWingFit.riseMm+" mm for clearance":""):(IQ.spoiler.type==="Ducktail"||IQ.spoiler.mount==="Chassis"&&IQ.spoiler.duckbill)?"No fitted lid: check generation and Scan.":"";el=DA("canardFitInfo");let b=CA.canardFit||[];if(el){const wraps=b.filter(q=>q.wrap);el.textContent=b.length?b.length+" fitted blades"+(wraps.length?" · "+wraps.length+" wrap onto front fenders · "+Math.round(Math.min(...wraps.map(q=>q.mountLengths.fender))*1000)+" mm minimum fender mount":"")+" · max reach "+Math.round(Math.max(...b.map(q=>q.width))*1000)+" mm":"No fitted blades at this setting."}}function az(){if(!CA)return;aeroFitReadout();if(DA("lampCheck"))DA("lampCheck").textContent=["L","R"].map(side=>side+" "+(CA.lampStatus[side]||"—")).join("  /  ");document.querySelector(".stageTitle h1").textContent=IQ.preset;let P=aQ.length,A=aQ.reduce((I,D)=>I+D.triangles,0),Q=aQ.length?aQ.reduce((I,D)=>I+D.coverage,0)/P:0,B=aQ.filter(I=>I.coverage<65).length,C=CA.generationSkipped?.length||0;C+=CA.shellFit?.unchecked.length||0;DA("polyCount").textContent=kitAssemblies(aQ).size+" ASSEMBLIES  \u2022  "+Math.round(A).toLocaleString()+" TRI",DA("status").textContent=C?"\u25B3 "+C+" fit warnings · inspect Parts":B?"\u25B3 "+B+" parts need fit review":"\u25CF "+Math.round(Q)+"% sampled perimeter support (not collision proof)",DA("status").className=B||C?"warn":"good",DA("projectName").textContent=uP,DA("stageSub").textContent=CA.L.toFixed(2)+" m \xD7 "+CA.W.toFixed(2)+" m  /  "+kitAssemblies(aQ).size+" ASSEMBLIES",DA("legend").innerHTML=(CA.seats?.length?"<b>FENDER SEAM</b>  "+Math.max(...CA.seats.map(a=>a.maxMm)).toFixed(1)+" mm max<br>":"")+(CA.noseStep?"<b>NOSE STEP</b> "+Math.round(1000*CA.noseStep)+" mm · verify lamps<br>":"")+yB(ZQ.mode).toUpperCase()+(CA.v6Cuts?.length?"<br><b>TRACK CUTS:</b> "+(IQ.trimPreview?(CA.v6Trimmed?CA.v6Trimmed+" source triangles clipped":"no supported skin intersections"):"preview off"):"");let g=ZQ.fZ-ZQ.rZ;DA("measure").innerHTML="<b>WHEELBASE</b> "+Math.round(g*1e3)+" mm<br><b>FRONT +</b>"+IQ.frontFlare.widen+" mm \u2022 <b>REAR +</b>"+IQ.rearFlare.widen+" mm"}function q8(){if(!CA)return;let P=hA(0,CA.H*.49,0),A=Math.max(CA.L,CA.W,CA.H),Q=AC==="front",B=AC==="rear",C=AC==="side",g=AC==="top",D=AC==="tail"?hA(-1.04,.19,-1.21):Q?hA(0,0,1):B?hA(0,0,-1):C?hA(1,0,0):g?hA(0,1,.001):AC==="under"?hA(.7,-.7,1):hA(.99,.225,1.19);D.normalize();if(AC==="3d"||AC==="tail")P.z=AC==="tail"?-.29:.28;let w=A*.59;(Q||B)&&(w=Math.max(CA.W,CA.H)*.64),g&&(w=A*.62);let E=MI.aspect,M=w/Math.tan(MI.fov*Math.PI/360)*Math.max(1,1/Math.max(.45,E));if((AC==="3d"||AC==="tail")&&(M*=Math.max(.68,1.025/Math.max(1,E))),uB.isOrthographicCamera){let s=Q||B?CA.W:CA.L,i=g?CA.W:CA.H,t=Math.max(i*.8,s*.64/Math.max(.3,E));uB.left=-t*E,uB.right=t*E,uB.top=t,uB.bottom=-t,uB.zoom=1,uB.updateProjectionMatrix(),M=10}uB.position.copy(P.clone().addScaledVector(D,M)),pC.target.copy(P),uB.up.set(0,1,0),pC.update(),pP=!0}function $o(P){v31ClearIssue();AC=P,uB=P==="3d"||P==="tail"||P==="map"||P==="under"?MI:ez,pC.object=uB,pC.enableRotate=P==="3d"||P==="tail"||P==="under",DA("viewButtons").querySelectorAll("button").forEach(A=>A.classList.toggle("active",A.dataset.view===P)),DA("blueprint").classList.toggle("open",P==="map"),DA("stageTitle").style.display=P==="map"?"none":"",DA("legend").style.display=P==="map"?"none":"",P==="map"?FD():q8()}var u8=null;BC.domElement.addEventListener("pointerdown",P=>{u8=[P.clientX,P.clientY]});BC.domElement.addEventListener("pointerup",P=>{if(!u8||Math.hypot(P.clientX-u8[0],P.clientY-u8[1])>5||!EI)return;let A=BC.domElement.getBoundingClientRect(),Q=new Kw;Q.setFromCamera(new AA((P.clientX-A.left)/A.width*2-1,-(P.clientY-A.top)/A.height*2+1),uB);let B=Q.intersectObjects(nE.children.filter(C=>C.visible),!0)[0];if(B){let C=B.object;for(;C&&!C.userData.partId;)C=C.parent;C?.userData.partId&&Hl(C.userData.partId)}});var gB=(P,A,Q,B,C=1,g="",I="")=>{let D=us(P);return`<div class="control" title="${yB(I||A)}"><div class="lab"><label>${yB(A)}</label><div class="value"><input data-path="${P}" type="number" min="${Q}" max="${B}" step="${C}" value="${Number(D.toFixed?.(3)??D)}"><span class="unit">${g}</span></div></div><input type="range" data-path="${P}" min="${Q}" max="${B}" step="${C}" value="${D}"></div>`},R8=(P,A,Q)=>`<div class="control"><label>${yB(A)}</label><select data-path="${P}">${Q.map(B=>{let C=Array.isArray(B)?B:[B,B];return`<option value="${yB(C[0])}" ${String(us(P))===String(C[0])?"selected":""}>${yB(C[1])}</option>`}).join("")}</select></div>`,uo=(P,A)=>`<div class="row"><label>${yB(A)}</label><input type="checkbox" data-path="${P}" ${us(P)?"checked":""}></div>`,LD=(P,A="")=>`<div class="head">${P}<span>${A}</span></div>`,VQ=(P,A,Q="")=>`<div class="block">${LD(P,Q)}${A}</div>`;function fl(P){let[A,...Q]=P.split(".");return[A==="p"?IQ:A==="l"?ZQ:A==="a"?ag:null,Q]}function us(P){let[A,Q]=fl(P);for(let B of Q)A=A?.[B];return A??0}function Uz(P,A){let[Q,B]=fl(P);for(let C=0;C<B.length-1;C++)Q[B[C]]??={},Q=Q[B[C]];Q[B.at(-1)]=A}function kz(P){aeroFitReadout();P.querySelectorAll("[data-path]").forEach(A=>{let Q=A.dataset.path;
  if(Q.startsWith("p.rearBumper.")){
